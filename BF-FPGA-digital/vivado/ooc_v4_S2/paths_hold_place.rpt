@@ -1,0 +1,202 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date              : Wed Sep 16 23:36:48 2026
+| Host              : DESKTOP-D2C814G running 64-bit major release  (build 9200)
+| Command           : report_timing -delay_type min -max_paths 5 -nworst 1 -sort_by slack -input_pins -file C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/ooc_v4_S2/paths_hold_place.rpt
+| Design            : bf_s2_kernel
+| Device            : xcvu13p-fhga2104
+| Speed File        : -3  PRODUCTION 1.23 10-29-2018
+| Temperature Grade : E
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.027ns  (arrival time - required time)
+  Source:                 u_as/codes_pack_reg[4]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            best_codes_reg[4]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.074ns  (logic 0.039ns (52.703%)  route 0.035ns (47.297%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6744, unset)         0.000     0.000    u_as/clk
+    SLICE_X193Y446       FDCE                                         r  u_as/codes_pack_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X193Y446       FDCE (Prop_HFF_SLICEL_C_Q)
+                                                      0.039     0.039 r  u_as/codes_pack_reg[4]/Q
+                         net (fo=1, estimated)        0.035     0.074    as_codes[4]
+    SLICE_X193Y446       FDCE                                         r  best_codes_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6744, unset)         0.000     0.000    clk
+    SLICE_X193Y446       FDCE                                         r  best_codes_reg[4]/C
+                         clock pessimism              0.000     0.000    
+    SLICE_X193Y446       FDCE (Hold_HFF2_SLICEL_C_D)
+                                                      0.047     0.047    best_codes_reg[4]
+  -------------------------------------------------------------------
+                         required time                         -0.047    
+                         arrival time                           0.074    
+  -------------------------------------------------------------------
+                         slack                                  0.027    
+
+Slack (MET) :             0.033ns  (arrival time - required time)
+  Source:                 u_as/codes_pack_reg[29]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            best_codes_reg[29]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.080ns  (logic 0.039ns (48.750%)  route 0.041ns (51.250%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6744, unset)         0.000     0.000    u_as/clk
+    SLICE_X184Y445       FDCE                                         r  u_as/codes_pack_reg[29]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X184Y445       FDCE (Prop_HFF_SLICEM_C_Q)
+                                                      0.039     0.039 r  u_as/codes_pack_reg[29]/Q
+                         net (fo=1, estimated)        0.041     0.080    as_codes[29]
+    SLICE_X184Y445       FDCE                                         r  best_codes_reg[29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6744, unset)         0.000     0.000    clk
+    SLICE_X184Y445       FDCE                                         r  best_codes_reg[29]/C
+                         clock pessimism              0.000     0.000    
+    SLICE_X184Y445       FDCE (Hold_HFF2_SLICEM_C_D)
+                                                      0.047     0.047    best_codes_reg[29]
+  -------------------------------------------------------------------
+                         required time                         -0.047    
+                         arrival time                           0.080    
+  -------------------------------------------------------------------
+                         slack                                  0.033    
+
+Slack (MET) :             0.046ns  (arrival time - required time)
+  Source:                 u_as/codes_pack_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            best_codes_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.093ns  (logic 0.039ns (41.935%)  route 0.054ns (58.065%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6744, unset)         0.000     0.000    u_as/clk
+    SLICE_X195Y445       FDCE                                         r  u_as/codes_pack_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X195Y445       FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.039     0.039 r  u_as/codes_pack_reg[0]/Q
+                         net (fo=1, estimated)        0.054     0.093    as_codes[0]
+    SLICE_X195Y445       FDCE                                         r  best_codes_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6744, unset)         0.000     0.000    clk
+    SLICE_X195Y445       FDCE                                         r  best_codes_reg[0]/C
+                         clock pessimism              0.000     0.000    
+    SLICE_X195Y445       FDCE (Hold_DFF2_SLICEL_C_D)
+                                                      0.047     0.047    best_codes_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -0.047    
+                         arrival time                           0.093    
+  -------------------------------------------------------------------
+                         slack                                  0.046    
+
+Slack (MET) :             0.046ns  (arrival time - required time)
+  Source:                 u_as/codes_pack_reg[14]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            best_codes_reg[14]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.093ns  (logic 0.039ns (41.935%)  route 0.054ns (58.065%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6744, unset)         0.000     0.000    u_as/clk
+    SLICE_X190Y445       FDCE                                         r  u_as/codes_pack_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X190Y445       FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.039     0.039 r  u_as/codes_pack_reg[14]/Q
+                         net (fo=1, estimated)        0.054     0.093    as_codes[14]
+    SLICE_X190Y445       FDCE                                         r  best_codes_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6744, unset)         0.000     0.000    clk
+    SLICE_X190Y445       FDCE                                         r  best_codes_reg[14]/C
+                         clock pessimism              0.000     0.000    
+    SLICE_X190Y445       FDCE (Hold_DFF2_SLICEL_C_D)
+                                                      0.047     0.047    best_codes_reg[14]
+  -------------------------------------------------------------------
+                         required time                         -0.047    
+                         arrival time                           0.093    
+  -------------------------------------------------------------------
+                         slack                                  0.046    
+
+Slack (MET) :             0.046ns  (arrival time - required time)
+  Source:                 u_as/codes_pack_reg[15]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            best_codes_reg[15]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.093ns  (logic 0.039ns (41.935%)  route 0.054ns (58.065%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6744, unset)         0.000     0.000    u_as/clk
+    SLICE_X190Y446       FDCE                                         r  u_as/codes_pack_reg[15]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X190Y446       FDCE (Prop_DFF_SLICEL_C_Q)
+                                                      0.039     0.039 r  u_as/codes_pack_reg[15]/Q
+                         net (fo=1, estimated)        0.054     0.093    as_codes[15]
+    SLICE_X190Y446       FDCE                                         r  best_codes_reg[15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=6744, unset)         0.000     0.000    clk
+    SLICE_X190Y446       FDCE                                         r  best_codes_reg[15]/C
+                         clock pessimism              0.000     0.000    
+    SLICE_X190Y446       FDCE (Hold_DFF2_SLICEL_C_D)
+                                                      0.047     0.047    best_codes_reg[15]
+  -------------------------------------------------------------------
+                         required time                         -0.047    
+                         arrival time                           0.093    
+  -------------------------------------------------------------------
+                         slack                                  0.046    
+
+
+
+

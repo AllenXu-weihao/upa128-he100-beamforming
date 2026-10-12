@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S2：算法 ↔ 硬件资源</title>
+  <style>
+    :root {
+      --bg:#f2efe8; --ink:#191714; --muted:#6a655c; --line:#d8d1c4; --paper:#fffdf8;
+      --p:#3d6b8c; --div:#8a4a3a; --sel:#5a6b3a; --alpha:#8a6a22; --ff:#5c4a78;
+      --bram:#8a5a2b; --dsp:#c45c26; --gap:#8a3a2a;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); }
+    .wrap { max-width:1120px; margin:0 auto; padding:28px 16px 80px; }
+    h1 { font-size:1.42rem; margin:0 0 6px; }
+    h2 { font-size:1.06rem; margin:0 0 10px; }
+    .sub { color:var(--muted); margin:0 0 18px; }
+    .card { background:var(--paper); border:1px solid var(--line); padding:16px; margin-bottom:16px; }
+    .note { background:#f7f0e4; padding:10px 12px; font-size:14px; margin:10px 0 0; }
+    .gap { background:#f8ece8; border:1px solid #e8cfc8; padding:10px 12px; font-size:14px; margin:10px 0 0; }
+    .steps { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
+    .steps button {
+      border:1px solid var(--line); background:#fff; padding:8px 11px; cursor:pointer;
+      font:inherit; color:var(--muted);
+    }
+    .steps button.on { color:#fff; border-color:transparent; }
+    .steps button[data-k="fill"].on { background:var(--p); }
+    .steps button[data-k="user"].on { background:var(--sel); }
+    .steps button[data-k="div"].on { background:var(--div); }
+    .steps button[data-k="assign"].on { background:var(--alpha); }
+    .eq { font-family:Consolas,"Cascadia Mono",monospace; font-size:14px; background:#f4f0e8; padding:10px 12px; margin:8px 0; }
+    .grid2 { display:grid; grid-template-columns:1.15fr 0.85fr; gap:16px; }
+    @media (max-width:900px) { .grid2 { grid-template-columns:1fr; } }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    code { font-size:13px; background:#eeeae3; padding:0 4px; }
+    a { color:#1f5f8a; }
+    .pgrid { display:grid; grid-template-columns:28px repeat(32, 1fr); gap:1px; align-items:center; }
+    .plab { font-size:10px; color:var(--muted); }
+    .pcell { height:10px; background:var(--p); opacity:0.22; }
+    .pcell.on { opacity:0.95; }
+    .pcell.sel { outline:1px solid var(--sel); opacity:1; background:var(--sel); }
+    .divgrid { display:grid; grid-template-columns:repeat(32, 1fr); gap:2px; }
+    .dcell { height:14px; background:var(--div); opacity:0.35; }
+    .dcell.on { opacity:1; }
+    .ulab { font-size:11px; color:var(--muted); margin:6px 0 3px; }
+    .bars { display:flex; flex-direction:column; gap:8px; }
+    .bar-row { display:grid; grid-template-columns:150px 1fr 90px; gap:8px; align-items:center; font-size:13px; }
+    .bar { height:18px; background:#eee; }
+    .bar > i { display:block; height:100%; font-style:normal; }
+    .bram-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .bram-pack { border:1px solid var(--line); padding:6px; }
+    .bram-pack .t { font-size:11px; color:var(--muted); margin-bottom:4px; }
+    .tiles { display:grid; grid-template-columns:repeat(3, 18px); gap:2px; }
+    .tile { height:14px; background:var(--bram); }
+    .pipe { display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; text-align:center; font-size:12px; }
+    .box { padding:10px 6px; border:1px solid var(--line); min-height:64px; }
+    .box.fill { background:#e7f0f6; }
+    .box.user { background:#eef3e4; }
+    .box.div { background:#f6e8e4; }
+    .box.as { background:#f6efd8; }
+    .box.out { background:#f3e8f6; }
+    .reschip { display:inline-block; font-size:11px; padding:1px 6px; margin:2px 2px 0 0; color:#fff; }
+    .r-lut { background:#5a6b3a; } .r-ff { background:var(--ff); } .r-bram { background:var(--bram); } .r-dsp { background:var(--dsp); }
+    .hl { outline:2px solid var(--ink); outline-offset:1px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>阶段二：算法怎么落到硬件，资源花在哪</h1>
+    <p class="sub">OOC <code>bf_s2_kernel</code>（版本1，100 MHz）：LUT 65283（3.78%）· FF 100476（2.91%）· DSP 14 · BRAM tile 27。点下面步骤，看这一拍在算什么、对应哪块硅。</p>
+    <p>完整交互页请打开 <a href="../../bf_ooc_100mhz/rtl_flow/s2_algo_hw.html">bf_ooc_100mhz/rtl_flow/s2_algo_hw.html</a>（与本文件同内容）。若本副本未同步，以 ooc 目录为准。</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version2/bf_addtree8.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bf_addtree8
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version2/bf_cmac_pe.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bf_cmac_pe
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version2/bf_hf_core.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bf_hf_core
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version2/bf_power_est.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bf_power_est
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version2/bf_s1_kernel.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bf_s1_kernel
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version2/bf_s2_kernel.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bf_s2_kernel
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version2/bf_s3_kernel.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bf_s3_kernel
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version2/bf_s6_select.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bf_s6_select
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version2/bf_slnr_div.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bf_slnr_div
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version2/bf_stage3_beamform.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bf_stage3_beamform
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version2/bf_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module bf_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/sim/tb_bf_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module tb_bf_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/gui_v2_full/bf_v2_ooc.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

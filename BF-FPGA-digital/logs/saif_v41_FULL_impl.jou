@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Thu Sep 17 10:14:58 2026
+# Process ID: 28148
+# Current directory: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital
+# Command line: vivado.exe -mode batch -notrace -source tcl\read_saif_power_v41.tcl -log logs\saif_v41_FULL_impl.log -journal logs\saif_v41_FULL_impl.jou
+# Log file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/logs/saif_v41_FULL_impl.log
+# Journal file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital\logs\saif_v41_FULL_impl.jou
+#-----------------------------------------------------------
+source {tcl\read_saif_power_v41.tcl} -notrace

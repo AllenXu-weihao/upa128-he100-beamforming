@@ -1,0 +1,20 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  -i "../../../../../../rtl-version2" -i "../../../../../../sim" --include "../../../../../../sim" -d "NO_VCD=" \
+"../../../../../../rtl-version2/bf_addtree8.v" \
+"../../../../../../rtl-version2/bf_cmac_pe.v" \
+"../../../../../../rtl-version2/bf_hf_core.v" \
+"../../../../../../rtl-version2/bf_power_est.v" \
+"../../../../../../rtl-version2/bf_s1_kernel.v" \
+"../../../../../../rtl-version2/bf_s2_kernel.v" \
+"../../../../../../rtl-version2/bf_s3_kernel.v" \
+"../../../../../../rtl-version2/bf_s6_select.v" \
+"../../../../../../rtl-version2/bf_slnr_div.v" \
+"../../../../../../rtl-version2/bf_stage3_beamform.v" \
+"../../../../../../rtl-version2/bf_top.v" \
+"../../../../../../sim/tb_bf_top.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

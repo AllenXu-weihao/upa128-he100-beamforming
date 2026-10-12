@@ -1,0 +1,132 @@
+# S3 already closed @100 MHz. Re-run S2 (bit-width fix) + S1 (BRAM F / 2D H).
+set_param general.maxThreads 8
+set root [file normalize [file join [file dirname [info script]] ..]]
+source [file join $root tcl rtl_ver.tcl]
+set part xcvu13p-fhga2104-3-e
+set clk_ns 10.000
+set rtl  [file join $root $rtl_ver]
+set xdc  [file join $root constr ooc_clk_100mhz.xdc]
+set logd [file join $root logs]
+set rptroot [file join $root vivado]
+file mkdir $logd
+file mkdir $rptroot
+set stamp [clock format [clock seconds] -format "%Y%m%d_%H%M%S"]
+set csv   [file join $logd "exp_${stamp}.csv"]
+set md    [file join $logd "exp_${stamp}.md"]
+set sumcsv [file join $logd experiment_log.csv]
+
+proc grep1 {pat txt def} {
+    if {[regexp $pat $txt -> v]} { return $v }
+    return $def
+}
+
+proc run_stage {name top files cycles_est rtl xdc part rptroot} {
+    puts "=============================================================="
+    puts " STAGE $name OOC START  top=$top"
+    puts "=============================================================="
+    set out [file join $rptroot "ooc_$name"]
+    file mkdir $out
+    set t0 [clock seconds]
+    set status FAIL
+    set wns NA
+    set tns NA
+    set lut NA
+    set ff NA
+    set dsp NA
+    set bram NA
+    set pw NA
+    catch {close_design}
+    if {[catch {
+        set_part $part
+        foreach f $files { read_verilog $f }
+        read_xdc $xdc
+        synth_design -top $top -part $part -mode out_of_context -include_dirs $rtl
+        opt_design
+        place_design
+        route_design
+        write_checkpoint -force [file join $out routed.dcp]
+        report_utilization    -file [file join $out util.rpt]
+        report_timing_summary -file [file join $out timing.rpt]
+        report_power          -file [file join $out power.rpt]
+        set tp [get_timing_paths -setup -max_paths 1]
+        if {[llength $tp]} {
+            set wns [format %.3f [get_property SLACK $tp]]
+        }
+        set fu [open [file join $out util.rpt] r]
+        set utxt [read $fu]
+        close $fu
+        set lut  [grep1 {CLB LUTs[[:space:]]*\|[[:space:]]*([0-9,]+)} $utxt NA]
+        set ff   [grep1 {CLB Registers[[:space:]]*\|[[:space:]]*([0-9,]+)} $utxt NA]
+        set dsp  [grep1 {DSP48E2[[:space:]]*\|[[:space:]]*([0-9,]+)} $utxt NA]
+        if {$dsp eq "NA"} { set dsp [grep1 {DSPs[[:space:]]*\|[[:space:]]*([0-9,]+)} $utxt NA] }
+        set bram [grep1 {Block RAM Tile[[:space:]]*\|[[:space:]]*([0-9.,]+)} $utxt NA]
+        set fp [open [file join $out power.rpt] r]
+        set ptxt [read $fp]
+        close $fp
+        set pw [grep1 {Total On-Chip Power[^\|]*\|[[:space:]]*([0-9.]+)} $ptxt NA]
+        set status PASS
+        catch {close_design}
+    } err]} {
+        puts "STAGE $name ERROR: $err"
+        set status "FAIL: $err"
+        catch {close_design}
+    }
+    set dt [expr {[clock seconds] - $t0}]
+    dict set ::R $name [dict create status $status wns $wns tns $tns lut $lut ff $ff dsp $dsp bram $bram power $pw cycles $cycles_est sec $dt]
+    puts "STAGE $name OOC DONE status=$status wns=$wns power=$pw lut=$lut dsp=$dsp bram=$bram time=${dt}s"
+    return $status
+}
+
+set files_s2 [list \
+    [file join $rtl bf_power_est.v] \
+    [file join $rtl bf_slnr_div.v] \
+    [file join $rtl bf_s6_select.v] \
+    [file join $rtl bf_s2_kernel.v]]
+set files_s1 [list \
+    [file join $rtl bf_addtree8.v] \
+    [file join $rtl bf_cmac_pe.v] \
+    [file join $rtl bf_hf_core.v] \
+    [file join $rtl bf_s1_kernel.v]]
+
+set ::R [dict create]
+run_stage S2 bf_s2_kernel $files_s2 7800 $rtl $xdc $part $rptroot
+run_stage S1 bf_s1_kernel $files_s1 2432 $rtl $xdc $part $rptroot
+
+proc energy {pw cyc} {
+    if {![string is double -strict $pw]} { return NA }
+    return [format %.4f [expr {$pw * double($cyc) / 100.0}]]
+}
+
+set hdr "timestamp,stage,part,clk_ns,mode,status,wns_ns,tns_ns,lut,ff,dsp,bram,power_w,cycles_est,energy_uJ,runtime_s"
+if {![file exists $sumcsv]} {
+    set f [open $sumcsv w]
+    puts $f $hdr
+    close $f
+}
+set fcsv [open $csv w]
+puts $fcsv $hdr
+set fmd [open $md w]
+puts $fmd "# OOC experiment $stamp (S2+S1 re-run, BRAM F)"
+puts $fmd ""
+puts $fmd "| Stage | Status | WNS (ns) | LUT | FF | DSP | BRAM | Power (W) | Cycles | Energy (uJ) | Runtime (s) |"
+puts $fmd "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
+foreach st {S1 S2} {
+    if {![dict exists $::R $st]} { continue }
+    set d [dict get $::R $st]
+    set en [energy [dict get $d power] [dict get $d cycles]]
+    set line [join [list $stamp $st $part $clk_ns OOC \
+        [string map {, ;} [dict get $d status]] \
+        [dict get $d wns] [dict get $d tns] \
+        [dict get $d lut] [dict get $d ff] [dict get $d dsp] [dict get $d bram] \
+        [dict get $d power] [dict get $d cycles] $en [dict get $d sec]] ","]
+    puts $fcsv $line
+    set fa [open $sumcsv a]
+    puts $fa $line
+    close $fa
+    puts $fmd "| $st | [dict get $d status] | [dict get $d wns] | [dict get $d lut] | [dict get $d ff] | [dict get $d dsp] | [dict get $d bram] | [dict get $d power] | [dict get $d cycles] | $en | [dict get $d sec] |"
+}
+close $fcsv
+close $fmd
+puts "EXP LOG $md"
+puts "OOC ALL DONE"
+exit 0

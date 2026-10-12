@@ -1,0 +1,27 @@
+$date
+   Mon Sep 14 16:31:52 2026
+$end
+$version
+  2018.3
+$end
+$timescale
+  1ps
+$end
+$scope module tb_s2_kernel $end
+$var reg 1 ! clk $end
+$var reg 1 " start $end
+$var wire 32 % users_flat [31:0] $end
+$var wire 56 & codes_flat [55:0] $end
+$var wire 1 # busy $end
+$var wire 1 $ done $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+0!
+0"
+x#
+x$
+bx %
+bx &
+$end

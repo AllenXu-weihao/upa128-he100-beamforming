@@ -1,0 +1,16 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Fri Sep 11 22:46:37 2026
+# Process ID: 30304
+# Current directory: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital
+# Command line: vivado.exe -mode batch -notrace -source C:\Users\123\Desktop\boshufuxing\BF-FPGA-digital\tcl\create_gui_project.tcl -log C:\Users\123\Desktop\boshufuxing\BF-FPGA-digital\logs\create_gui.log -journal C:\Users\123\Desktop\boshufuxing\BF-FPGA-digital\logs\create_gui.jou
+# Log file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/logs/create_gui.log
+# Journal file: C:\Users\123\Desktop\boshufuxing\BF-FPGA-digital\logs\create_gui.jou
+#-----------------------------------------------------------
+source {C:\Users\123\Desktop\boshufuxing\BF-FPGA-digital\tcl\create_gui_project.tcl} -notrace
+GUI_PROJECT C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/gui_v2_full/bf_v2_ooc.xpr
+Part xcvu13p-fhga2104-3-e  top bf_top  synth -mode out_of_context
+Do not Generate Bitstream. No package pins.
+INFO: [Common 17-206] Exiting Vivado at Fri Sep 11 22:46:45 2026...

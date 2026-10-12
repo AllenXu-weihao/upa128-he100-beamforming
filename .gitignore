@@ -6,9 +6,24 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# 10GB+ FPGA / Vivado trees stay local
-BF-FPGA-digital/
+# FPGA sources go up; generated caches/checkpoints stay local
 bf_ooc_100mhz/
+BF-FPGA-digital/.Xil/
+BF-FPGA-digital/xsim.dir/
+BF-FPGA-digital/**/*.dcp
+BF-FPGA-digital/**/*.bit
+BF-FPGA-digital/**/*funcsim.v
+BF-FPGA-digital/**/*timesim.v
+BF-FPGA-digital/**/*.wdb
+BF-FPGA-digital/**/*.ltx
+BF-FPGA-digital/**/*.pb
+BF-FPGA-digital/sim/saif/
+BF-FPGA-digital/sim/saif_v3/
+BF-FPGA-digital/sim/saif_v41/
+BF-FPGA-digital/*.backup.log
+BF-FPGA-digital/*.backup.jou
+BF-FPGA-digital/webtalk*
+BF-FPGA-digital/vivado_pid*.str
 
 # papers are not this repo
 literature/

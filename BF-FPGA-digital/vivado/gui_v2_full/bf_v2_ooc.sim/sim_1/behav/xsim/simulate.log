@@ -1,0 +1,6 @@
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+BFTOP users 7 2 11 9 15 6 12 10
+BFTOP codes 109 6 107 5 53 37 7 92
+BFTOP PASS
+$finish called at time : 4711265 ns : File "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/sim/tb_bf_top.v" Line 121

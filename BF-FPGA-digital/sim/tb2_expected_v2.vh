@@ -1,0 +1,19 @@
+// v2 gold: swap_pass=1, leakage over K=8, full-int |HF|^2. 1-based.
+localparam integer ALPHA2Q = 41943;
+localparam integer NOISE_Q = 2848;
+localparam integer EXP2_U0 = 8;
+localparam integer EXP2_U1 = 3;
+localparam integer EXP2_U2 = 12;
+localparam integer EXP2_U3 = 10;
+localparam integer EXP2_U4 = 16;
+localparam integer EXP2_U5 = 7;
+localparam integer EXP2_U6 = 13;
+localparam integer EXP2_U7 = 11;
+localparam integer EXP2_C0 = 110;
+localparam integer EXP2_C1 = 7;
+localparam integer EXP2_C2 = 108;
+localparam integer EXP2_C3 = 6;
+localparam integer EXP2_C4 = 54;
+localparam integer EXP2_C5 = 38;
+localparam integer EXP2_C6 = 8;
+localparam integer EXP2_C7 = 93;

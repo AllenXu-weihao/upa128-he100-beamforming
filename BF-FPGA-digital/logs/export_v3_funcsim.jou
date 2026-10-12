@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Wed Sep 16 10:42:30 2026
+# Process ID: 42848
+# Current directory: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital
+# Command line: vivado.exe -mode batch -notrace -source tcl\export_v3_funcsim.tcl -log logs\export_v3_funcsim.log -journal logs\export_v3_funcsim.jou
+# Log file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/logs/export_v3_funcsim.log
+# Journal file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital\logs\export_v3_funcsim.jou
+#-----------------------------------------------------------
+source {tcl\export_v3_funcsim.tcl} -notrace

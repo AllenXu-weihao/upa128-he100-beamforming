@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>2026-09-13-OOC模式-整体 · 算法–硬件–吞吐</title>
+<style>
+  :root {
+    --ink: #1a2332;
+    --muted: #5c6b7a;
+    --line: #d5dde6;
+    --paper: #f7f5f0;
+    --card: #fff;
+    --par: #0d6e56;
+    --ser: #9a4a12;
+    --bot: #a32020;
+    --opt: #1e4d8c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font: 15px/1.55 "Segoe UI", "Source Han Sans SC", "Noto Sans SC", sans-serif;
+    color: var(--ink); background: var(--paper);
+  }
+  header {
+    background: #1a2332; color: #f7f5f0; padding: 28px 24px 22px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 22px; font-weight: 650; }
+  header p { margin: 0; color: #c5d0dc; font-size: 13.5px; max-width: 920px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 18px 64px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+  h3 { font-size: 15px; margin: 18px 0 8px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 13.5px; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .legend span { display: inline-block; margin: 0 12px 8px 0; font-size: 13px; }
+  .tag { display: inline-block; padding: 1px 7px; border-radius: 3px; font-size: 12px; font-weight: 600; color: #fff; }
+  .t-par { background: var(--par); }
+  .t-ser { background: var(--ser); }
+  .t-bot { background: var(--bot); }
+  .t-opt { background: var(--opt); }
+  .flow {
+    display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 10px 0 16px;
+  }
+  .box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    padding: 10px 12px; min-width: 148px; flex: 1 1 160px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.04);
+  }
+  .box.bot { border-left: 4px solid var(--bot); }
+  .box.par { border-left: 4px solid var(--par); }
+  .box.ser { border-left: 4px solid var(--ser); }
+  .box .k { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+  .box .t { font-weight: 650; margin: 2px 0 6px; }
+  .box .d { font-size: 12.5px; color: #334; }
+  .arrow { align-self: center; color: var(--muted); font-size: 20px; flex: 0 0 auto; }
+  .barwrap { background: #e6ebf0; height: 28px; border-radius: 4px; position: relative; overflow: hidden; }
+  .bar { height: 100%; display: flex; font-size: 12px; color: #fff; font-weight: 600; }
+  .b1 { background: #2f6f9f; width: 0.54%; }
+  .b2 { background: #a32020; width: 99.2%; }
+  .b3 { background: #0d6e56; width: 0.23%; }
+  .note { font-size: 13px; color: var(--muted); }
+  code { font-family: Consolas, "Sarasa Mono SC", monospace; font-size: 12.5px; background: #eee8df; padding: 0 4px; border-radius: 3px; }
+  .eq { background: #fff; border: 1px dashed var(--line); padding: 10px 14px; font-family: Consolas, monospace; font-size: 13px; overflow-x: auto; }
+  footer { margin-top: 28px; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>2026-09-13 · OOC模式 · 整体</h1>
+  <p>
+    同一套口径：MATLAB / Python 金标算法 → <code>rtl-version2</code> 硬件 → 100&nbsp;MHz 拍数吞吐。
+    器件 xcvu13p-fhga2104-3-e，无管脚 OOC，顶层 <code>bf_top</code>。金标 <code>.m/.py</code> 不随 RTL 改。
+  </p>
+</header>
+<main>
+
+<div class="legend">
+  <span><span class="tag t-par">并行</span> 同一拍多份硬件</span>
+  <span><span class="tag t-ser">串行</span> 时间上排队</span>
+  <span><span class="tag t-bot">卡点</span> 墙钟主导</span>
+  <span><span class="tag t-opt">优化</span> 动 RTL 须 <code>tb_* PASS</code></span>
+</div>
+
+<h2>0. 参数对齐（算法符号 = 宏 = 硬件）</h2>
+<table>
+  <thead>
+    <tr><th>算法</th><th>宏 <code>bf_params.vh</code></th><th>值</th><th>硬件落点</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>总用户 B（H 的行）</td><td><code>BF_B</code></td><td class="num">16</td><td>S1 用户维全并行；不是选出的 K</td></tr>
+    <tr><td>天线 / tap Nt</td><td><code>BF_NT</code></td><td class="num">128</td><td>S1 按 P=8 切 16 组累加；S3 128 路复乘</td></tr>
+    <tr><td>码字 Nc</td><td><code>BF_NC</code></td><td class="num">128</td><td>S1 按 CPAR=8 切 16 批；S2 度量 8×128</td></tr>
+    <tr><td>选出用户 K</td><td><code>BF_K</code></td><td class="num">8</td><td>仅 S2 贪心 + S3 TDM</td></tr>
+    <tr><td>H 量化</td><td><code>BF_NB_H</code></td><td class="num">8 bit</td><td>S1 寄存器阵列 <code>h_r/h_i</code></td></tr>
+    <tr><td>F 量化</td><td><code>BF_NB_W</code></td><td class="num">4 bit</td><td>S1 分 bank BRAM；S3 Fs 寄存器</td></tr>
+    <tr><td>纵向展开 P</td><td><code>BF_P</code></td><td class="num">8</td><td>每拍 8 tap 进 <code>bf_cmac_pe</code></td></tr>
+    <tr><td>码并行 CPAR</td><td><code>BF_CPAR</code></td><td class="num">8</td><td>每拍同时算 8 个码字列</td></tr>
+    <tr><td>除法并行 NDIV</td><td><code>BF_NDIV</code></td><td class="num">32</td><td>K×NDIV = <b>256</b> 个 <code>bf_slnr_div</code></td></tr>
+    <tr><td>换人精炼</td><td><code>BF_SWAP_PASS</code></td><td class="num">1</td><td>S2 对每个槽位串行试探候选用户</td></tr>
+    <tr><td>SLNR 小数</td><td><code>BF_Q</code></td><td class="num">16</td><td>除法迭代 48+16=64 拍/次启动</td></tr>
+  </tbody>
+</table>
+<p class="note">矩阵：H 16×128 复，F 128×128 复，P=H·F 16×128 复，选出 (U,S) 各 8，发射 y=F<sub>s</sub>x（128 复）。</p>
+
+<h2>1. 整片墙钟（S1 与 S2 同拍 start）</h2>
+<p class="eq">T_frame ≈ T_S2 &nbsp;&nbsp;// S1 的 2432 拍被 S2 FILL 重叠吃掉；之后拷 Fs ≈1024 拍、S3 一组 x 约 8+流水，相对 45 万拍可忽略<br>
+吞吐_选码 ≈ 1 / 4.51 ms ≈ 222 帧/s @100 MHz &nbsp;&nbsp;// tb_s2_kernel 451157 拍</p>
+<div class="barwrap" title="相对长度示意，非精确比例截断">
+  <div class="bar">
+    <div class="b1" title="S1 计算"></div>
+    <div class="b2">S2 选码 4.51 ms（卡点）</div>
+    <div class="b3"></div>
+  </div>
+</div>
+<p class="note">红条为 S2。S1 若单独算 P=H·F，约 24 μs（≈2432 拍），但整片不等 S1 做完再开 S2。</p>
+
+<div class="flow">
+  <div class="box par">
+    <div class="k">bf_top · IDLE</div>
+    <div class="t">同拍启动</div>
+    <div class="d">mac_start 与 s2_start 同一拍，否则 S2 错过 acc 流。<br>DSP 合计 4622 = 4096+14+512</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="box par">
+    <div class="k">S_MAC ∥ FILL</div>
+    <div class="t">S1 算 · S2 收</div>
+    <div class="d">S1 吐 acc_valid；S2 power_est 2 拍后写 p_mem。墙钟 ≈ max(S1结束, 收满 2048 点)</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="box bot">
+    <div class="k">S_WAIT2</div>
+    <div class="t">等 s2_done</div>
+    <div class="d">版本2 SWAP 循环在这里烧时间。整片帧率由此决定。</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="box ser">
+    <div class="k">S_FS</div>
+    <div class="t">拷 F<sub>s</sub></div>
+    <div class="d">Nt×K=1024 点，影子码本 BRAM 1 拍/点 → S3 寄存器。≈10.2 μs</div>
+  </div>
+  <div class="arrow">→</div>
+  <div class="box par">
+    <div class="k">S_READY / S3</div>
+    <div class="t">y = F<sub>s</sub> x</div>
+    <div class="d">外部送 8 拍 x。不进入选码墙钟。</div>
+  </div>
+</div>
+
+<h2>2. 阶段1 · P = H·F（<code>bf_hf_core</code> / <code>bf_cmac_pe</code>）</h2>
+<p><b>算法</b>：对每个码字 c，16 个用户同时做 128 tap 复内积，得到 P(:,c)。<br>
+<b>不要用旧 EXP-001 的「1 lane × 1 码 = 19 拍」当版本2 主口径。</b> 旧 lane 是 R 路扫码；这里是 CPAR 批处理 + 串行卸数。</p>
+<table>
+  <thead>
+    <tr><th>流程</th><th>并 / 串</th><th>硬件</th><th>时间 @100 MHz</th><th>卡点 / 优化</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>乘加阵列</td>
+      <td><span class="tag t-par">并行</span></td>
+      <td>16 用户 × 8 码 × 8 tap × 4 实乘 = <b>4096 DSP</b>（<code>use_dsp</code>）。加法树 <code>bf_addtree8</code> 3 拍 LUT。</td>
+      <td class="num">每批抽头 16 拍（Nt/P）+ drain 7 拍量级</td>
+      <td>算力峰值 4096 乘/拍 = 409.6 G 实乘/s。DSP 已铺满这类 MAC，再加 P/CPAR 要更多 DSP。</td>
+    </tr>
+    <tr>
+      <td>H 存储</td>
+      <td><span class="tag t-par">并行读</span></td>
+      <td>寄存器 <code>h_r/h_i[16][128]</code>，每拍 16×8 个 8bit</td>
+      <td class="num">1 拍对齐天线组</td>
+      <td>吃 FF，不是墙钟。</td>
+    </tr>
+    <tr>
+      <td>F 存储</td>
+      <td><span class="tag t-par">8×8 bank</span></td>
+      <td>每引擎每 tap 一块 BRAM（re/im）。S1 批处理 BRAM ≈64 tile</td>
+      <td class="num">读口打 1 拍</td>
+      <td>bank 数 = CPAR×P，与并行度绑定。</td>
+    </tr>
+    <tr class="bot">
+      <td>卸数 UNLOAD</td>
+      <td><span class="tag t-ser">串行</span> <span class="tag t-bot">卡点·S1</span></td>
+      <td>单口 <code>acc_re/im</code> 接到 S2。每批 16×8=128 点 × 16 批 = <b>2048</b> 拍</td>
+      <td class="num">2048 拍 = 20.48 μs（卸数本身）</td>
+      <td>S1 墙钟主要在「算完排队吐给 S2」，不是 MAC。加宽总线要改 S2 FILL。</td>
+    </tr>
+    <tr>
+      <td>16 批扫码</td>
+      <td><span class="tag t-ser">串行批</span></td>
+      <td>NBAT = Nc/CPAR = 16。批间 <code>pe_clear</code></td>
+      <td class="num">合计口径 <b>≈2432 拍 = 24.32 μs</b></td>
+      <td>与能量文档 S1 周期一致。CPAR 再加倍 → DSP 再 ×2，卸数拍数减半。</td>
+    </tr>
+  </tbody>
+</table>
+<p class="eq">实乘/帧（S1）= B × Nt × Nc × 4 = 16×128×128×4 = 1,048,576<br>
+S1 单独吞吐 ≈ 1.05e6 / 24.32e-6 ≈ 43.1 G 实乘/s（与旧 EXP-001 峰值同一量级，硬件是 4096 路不是 512 路）</p>
+
+<div class="flow">
+  <div class="box par"><div class="k">S_CLEAR</div><div class="t">清 PE</div><div class="d">1 拍</div></div>
+  <div class="arrow">→</div>
+  <div class="box par"><div class="k">S_FEED</div><div class="t">16 组 × 8 tap</div><div class="d">4096 DSP 在跳</div></div>
+  <div class="arrow">→</div>
+  <div class="box ser"><div class="k">S_DRAIN</div><div class="t">排空树</div><div class="d">DRAIN=6</div></div>
+  <div class="arrow">→</div>
+  <div class="box bot"><div class="k">S_UNLOAD</div><div class="t">吐 128 点</div><div class="d">给 S2 单口</div></div>
+  <div class="arrow">↻</div>
+  <div class="box ser"><div class="k">下一批码</div><div class="t">×16</div><div class="d">直至 Nc</div></div>
+</div>
+
+<h2>3. 阶段2 · 选用户 + SLNR + 配码（<code>bf_s2_kernel</code>）</h2>
+<p><b>算法</b>：用 |P|² 挑 K=8 用户 → 只对这 8 人做列和（泄漏）→ Q16 SLNR 度量 → S6 贪心配码 → 用 Π(2¹⁶+m<sub>k</sub>) 打分 → <code>SWAP_PASS</code> 换人再算，直到 8 个槽位试完。<br>
+<b>仿真锚点</b>：<code>tb_s2_kernel</code> <b>451157 拍 = 4.51 ms</b> → 选码 222 帧/s。</p>
+
+<h3>3.1 一轮试验内部（COLSUM → 除法 → S6 → 分数）</h3>
+<table>
+  <thead>
+    <tr><th>状态</th><th>并 / 串</th><th>硬件</th><th>约多少拍 / 轮</th><th>卡点 / 优化</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FILL</td>
+      <td><span class="tag t-ser">跟 S1 流</span></td>
+      <td>DSP×2 平方（<code>bf_power_est</code>）+ <code>p_mem</code> BRAM + rowmax</td>
+      <td class="num">2048 + 2 拍对齐；与 S1 重叠</td>
+      <td>整片里几乎不单算。S2 核仿真要自己灌 2048 点。</td>
+    </tr>
+    <tr>
+      <td>USER</td>
+      <td><span class="tag t-ser">扫 16 人</span></td>
+      <td>比较器 + taken 掩码，LUT</td>
+      <td class="num">约 8×16 ≈ 128 拍</td>
+      <td>可忽略。</td>
+    </tr>
+    <tr>
+      <td>COLSUM</td>
+      <td><span class="tag t-ser">单口累加</span></td>
+      <td>每拍读 1 个 p_mem[k,c]；分布式 <code>colsum[128]</code></td>
+      <td class="num">K×Nc ≈ <b>1024</b> 拍</td>
+      <td>每轮试验都重来。多口并行累加可压到 ~128 拍，金标不变。</td>
+    </tr>
+    <tr>
+      <td>LOAD / DIV / WR</td>
+      <td><span class="tag t-par">256 除法</span> <span class="tag t-ser">4 批</span></td>
+      <td>8×32 个 <code>bf_slnr_div</code>，<b>LUT 迭代除法不是 DSP</b>。S2 仅约 14 DSP。</td>
+      <td class="num">每批启动后 ~64 拍（48+16）；4 批 + 装填 ≈ 0.5k 拍/轮</td>
+      <td>NDIV 已是 32。再加倍：DSP 不变、LUT 涨、每轮只少一两百拍，相对 4.51 ms 几乎看不见。</td>
+    </tr>
+    <tr>
+      <td>S6 配码</td>
+      <td><span class="tag t-ser">扫列</span> <span class="tag t-bot">轮内卡点</span></td>
+      <td><code>bf_s6_select</code>：比较树 3 拍 + 每列 4 相位；阻塞乘 <code>alpha2q</code></td>
+      <td class="num">约数千拍/轮（8 人 × 扫 128 列 × 相位）</td>
+      <td>一轮里最重的一块。多列并行扫描可降，须保持贪心顺序才能过金标。</td>
+    </tr>
+    <tr>
+      <td>SCORE / MUL</td>
+      <td><span class="tag t-ser">位移加</span></td>
+      <td>25×25 串行乘，7 次连乘 Π(2¹⁶+m)</td>
+      <td class="num">约 7×25 ≈ 175 拍</td>
+      <td>可换 DSP 一拍乘。相对 S6 仍小。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>3.2 真正的墙钟：换人试验串行套圈</h3>
+<div class="flow">
+  <div class="box par"><div class="k">首次</div><div class="t">rowmax 的 8 人</div><div class="d">1 次 COLSUM+DIV+S6</div></div>
+  <div class="arrow">→</div>
+  <div class="box bot"><div class="k">SWAP</div><div class="t">spos=0..7</div><div class="d">每个槽位 cand 扫 0..15，已占用则跳过；否则整轮重算</div></div>
+  <div class="arrow">→</div>
+  <div class="box ser"><div class="k">最坏次数</div><div class="t">≈ 1+8×8</div><div class="d">≈65 轮试验。451157/65 ≈ 6900 拍/轮，与上表相加同量级</div></div>
+</div>
+<table>
+  <thead>
+    <tr><th>优化</th><th>预估时间</th><th>功能风险</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="tag t-opt">加大 NDIV</span> 32→64/128</td>
+      <td>每轮少 ~0.1–0.3k 拍，帧时间几乎不动</td>
+      <td>度量相同则金标可保持</td>
+    </tr>
+    <tr>
+      <td><span class="tag t-opt">COLSUM / S6 加宽</span></td>
+      <td>每轮可从 ~7k 打到更低；65 轮仍在</td>
+      <td>调度变，必须 <code>tb_s2</code> 同组 users/codes</td>
+    </tr>
+    <tr>
+      <td><span class="tag t-opt">多候选并行试验</span></td>
+      <td>可接近「一轮时间 ×1」而不是 ×65</td>
+      <td>架构大；须与现有串行贪心同序，否则选码变</td>
+    </tr>
+    <tr>
+      <td><span class="tag t-bot">SWAP_PASS=0</span></td>
+      <td>可回到数万拍量级（旧 EXP-003 那一档）</td>
+      <td><b>选码会变</b>，对不上现在 <code>tb2_expected_v2.vh</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. 阶段3 · y = F<sub>s</sub> x（<code>bf_stage3_beamform</code>）</h2>
+<table>
+  <thead>
+    <tr><th>流程</th><th>并 / 串</th><th>硬件</th><th>时间</th><th>卡点 / 优化</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>128 天线复乘</td>
+      <td><span class="tag t-par">并行</span></td>
+      <td>128×4 = <b>512 DSP</b>。Fs 在寄存器，按 kcnt 选列。</td>
+      <td class="num">每用户 1 拍乘加</td>
+      <td>选码墙钟与 S3 无关。</td>
+    </tr>
+    <tr>
+      <td>K=8 用户</td>
+      <td><span class="tag t-ser">TDM</span></td>
+      <td>同一 512 DSP 轮转 8 个 x[k]</td>
+      <td class="num">8 拍输入 + 乘/累加流水 ≈ 0.08 μs+</td>
+      <td>若 8 用户全并行要 4096 DSP，和 S1 抢资源，换不来帧率（帧率在 S2）。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>5. 资源对照（批处理 OOC，勿覆盖 <code>ooc_FULL</code>）</h2>
+<table>
+  <thead>
+    <tr><th>模块</th><th>LUT</th><th>FF</th><th>DSP</th><th>BRAM</th><th>vectorless 功耗</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>S1 单独 OOC</td><td class="num">68600</td><td class="num">67228</td><td class="num">4096</td><td class="num">64</td><td>9.62 W（不可与整片相加）</td></tr>
+    <tr><td>S2 单独 OOC</td><td class="num">77533</td><td class="num">120490</td><td class="num">14</td><td class="num">30</td><td>4.09 W</td></tr>
+    <tr><td>S3 单独 OOC</td><td class="num">15759</td><td class="num">16484</td><td class="num">512</td><td class="num">0</td><td>3.93 W</td></tr>
+    <tr><td><b>整片 bf_top</b></td><td class="num"><b>161861</b></td><td class="num"><b>204408</b></td><td class="num"><b>4622</b></td><td class="num"><b>98</b></td><td><b>6.62 W</b>（动 3.47 / 静 3.15），WNS +0.430</td></tr>
+  </tbody>
+</table>
+<p class="note">GUI <code>synth_2</code>：LUT 188291 / FF 208672 / DSP 4622 / BRAM 98。实现后 LUT 应收近 16.2 万。三核瓦数不能相加。</p>
+
+<p class="eq">能耗粗算（选码帧）：E ≈ P_dyn,full × T_S2 = 3.47 W × 4.51 ms ≈ 15.6 mJ<br>
+GUI Power 默认 vectorless，与 SAIF 不同口径。</p>
+
+<h2>6. 吞吐三句话（对外口径）</h2>
+<ol>
+  <li><b>选码帧率</b>（整片有用吞吐）= 100 MHz / 451157 ≈ <b>222 帧/s</b>，卡在 S2 换人套圈，不是 DSP 不够。</li>
+  <li><b>S1 MAC 能力</b> = 4096 实乘/拍；卸数 2048 拍/帧。单独算 P 矩阵 ≈ 41k 帧/s，整片用不上。</li>
+  <li><b>S3</b> 512 实乘/拍 × 8 TDM；一组 x 百纳秒级，在选码之后。</li>
+</ol>
+
+<footer>
+  源码：<code>BF-FPGA-digital/rtl-version2/</code> · 简化笔记见同目录 Markdown · 不要 Generate Bitstream · 不要改 gold 去凑 GUI。
+</footer>
+</main>
+</body>
+</html>

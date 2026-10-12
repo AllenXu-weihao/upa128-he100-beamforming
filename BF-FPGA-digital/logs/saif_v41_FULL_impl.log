@@ -1,0 +1,68 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Thu Sep 17 10:14:58 2026
+# Process ID: 28148
+# Current directory: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital
+# Command line: vivado.exe -mode batch -notrace -source tcl\read_saif_power_v41.tcl -log logs\saif_v41_FULL_impl.log -journal logs\saif_v41_FULL_impl.jou
+# Log file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/logs/saif_v41_FULL_impl.log
+# Journal file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital\logs\saif_v41_FULL_impl.jou
+#-----------------------------------------------------------
+source {tcl\read_saif_power_v41.tcl} -notrace
+SAIF_READ dcp=C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/ooc_v41_FULL/routed.dcp saif=C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/sim/saif_v41/full_impl.saif strip=tb_bf_top/dut
+Command: open_checkpoint C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/ooc_v41_FULL/routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.014 . Memory (MB): peak = 247.742 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 62092 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 16 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.3
+INFO: [Device 21-403] Loading part xcvu13p-fhga2104-3-e
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 8232.871 ; gain = 729.562
+Restored from archive | CPU: 23.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 8232.871 ; gain = 729.562
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.045 . Memory (MB): peak = 8232.871 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 4646 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD_DATA, DSP_PREADD): 4646 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2018.3 (64-bit) build 2405991
+open_checkpoint: Time (s): cpu = 00:01:24 ; elapsed = 00:01:22 . Memory (MB): peak = 8232.871 ; gain = 7985.129
+INFO: [Power 33-167] Parsing SAIF file C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/sim/saif_v41/full_impl.saif
+WARNING: [Power 33-395] Could not find -strip_path argument "tb_bf_top/dut" in net(s).
+WARNING: [Power 33-288] Design net 'f_ti_reg_bram_0_n_136' is in 'X' state more than 50% of simulation time.  If this is not desired, please provide correct activity rates for better power accuracy.
+WARNING: [Power 33-288] Design net 'f_ti_reg_bram_0_n_137' is in 'X' state more than 50% of simulation time.  If this is not desired, please provide correct activity rates for better power accuracy.
+WARNING: [Power 33-288] Design net 'f_ti_reg_bram_0_n_138' is in 'X' state more than 50% of simulation time.  If this is not desired, please provide correct activity rates for better power accuracy.
+WARNING: [Power 33-288] Design net 'f_ti_reg_bram_0_n_139' is in 'X' state more than 50% of simulation time.  If this is not desired, please provide correct activity rates for better power accuracy.
+WARNING: [Power 33-288] Design net 'f_tr_reg_bram_0_n_136' is in 'X' state more than 50% of simulation time.  If this is not desired, please provide correct activity rates for better power accuracy.
+WARNING: [Power 33-288] Design net 'f_tr_reg_bram_0_n_137' is in 'X' state more than 50% of simulation time.  If this is not desired, please provide correct activity rates for better power accuracy.
+WARNING: [Power 33-288] Design net 'f_tr_reg_bram_0_n_138' is in 'X' state more than 50% of simulation time.  If this is not desired, please provide correct activity rates for better power accuracy.
+WARNING: [Power 33-288] Design net 'f_tr_reg_bram_0_n_139' is in 'X' state more than 50% of simulation time.  If this is not desired, please provide correct activity rates for better power accuracy.
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/sim/saif_v41/full_impl.saif
+INFO: [Power 33-26] Design nets matched = 204010 of 445514
+read_saif: Time (s): cpu = 00:00:54 ; elapsed = 00:00:19 . Memory (MB): peak = 8242.543 ; gain = 9.672
+Command: report_power -file C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/ooc_v41_FULL/power_saif_impl.rpt
+46% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "rst_n" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+14 Infos, 12 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+report_power: Time (s): cpu = 00:04:11 ; elapsed = 00:01:17 . Memory (MB): peak = 10349.879 ; gain = 2107.336
+SAIF_POWER_DONE_V41 file=C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/ooc_v41_FULL/power_saif_impl.rpt
+close_design: Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 10349.879 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Thu Sep 17 10:18:11 2026...

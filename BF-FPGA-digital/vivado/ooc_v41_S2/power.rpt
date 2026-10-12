@@ -1,0 +1,165 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date             : Thu Sep 17 00:06:16 2026
+| Host             : DESKTOP-D2C814G running 64-bit major release  (build 9200)
+| Command          : report_power -file C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/ooc_v41_S2/power.rpt
+| Design           : bf_s2_kernel
+| Device           : xcvu13p-fhga2104-3-e
+| Design State     : routed
+| Grade            : extended
+| Process          : typical
+| Characterization : Production
+-----------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+
+1. Summary
+----------
+
++--------------------------+--------------+
+| Total On-Chip Power (W)  | 3.392        |
+| Design Power Budget (W)  | Unspecified* |
+| Power Budget Margin (W)  | NA           |
+| Dynamic (W)              | 0.319        |
+| Device Static (W)        | 3.073        |
+| Effective TJA (C/W)      | 0.5          |
+| Max Ambient (C)          | 98.2         |
+| Junction Temperature (C) | 26.8         |
+| Confidence Level         | Medium       |
+| Setting File             | ---          |
+| Simulation Activity File | ---          |
+| Design Nets Matched      | NA           |
++--------------------------+--------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++----------------+-----------+----------+-----------+-----------------+
+| On-Chip        | Power (W) | Used     | Available | Utilization (%) |
++----------------+-----------+----------+-----------+-----------------+
+| Clocks         |     0.049 |        3 |       --- |             --- |
+| CLB Logic      |     0.090 |   109860 |       --- |             --- |
+|   LUT as Logic |     0.087 |    58641 |   1728000 |            3.39 |
+|   Register     |     0.002 |    10015 |   3456000 |            0.29 |
+|   CARRY8       |     0.001 |      300 |    216000 |            0.14 |
+|   Others       |     0.000 |       62 |       --- |             --- |
+|   F7/F8 Muxes  |     0.000 |    39155 |   1728000 |            2.27 |
+| Signals        |     0.166 |    28010 |       --- |             --- |
+| DSPs           |     0.014 |       38 |     12288 |            0.31 |
+| Static Power   |     3.073 |          |           |                 |
+| Total          |     3.392 |          |           |                 |
++----------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++------------+-------------+-----------+-------------+------------+
+| Source     | Voltage (V) | Total (A) | Dynamic (A) | Static (A) |
++------------+-------------+-----------+-------------+------------+
+| Vccint     |       0.900 |     1.556 |       0.355 |      1.202 |
+| Vccint_io  |       0.900 |     0.147 |       0.000 |      0.147 |
+| Vccbram    |       0.900 |     0.021 |       0.000 |      0.021 |
+| Vccaux     |       1.800 |     0.886 |       0.000 |      0.886 |
+| Vccaux_io  |       1.800 |     0.104 |       0.000 |      0.104 |
+| Vcco33     |       3.300 |     0.000 |       0.000 |      0.000 |
+| Vcco25     |       2.500 |     0.000 |       0.000 |      0.000 |
+| Vcco18     |       1.800 |     0.000 |       0.000 |      0.000 |
+| Vcco15     |       1.500 |     0.000 |       0.000 |      0.000 |
+| Vcco135    |       1.350 |     0.000 |       0.000 |      0.000 |
+| Vcco12     |       1.200 |     0.000 |       0.000 |      0.000 |
+| Vcco10     |       1.000 |     0.000 |       0.000 |      0.000 |
+| Vccadc     |       1.800 |     0.032 |       0.000 |      0.032 |
+| MGTYAVcc   |       0.900 |     0.000 |       0.000 |      0.000 |
+| MGTYAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |
+| MGTYVccaux |       1.800 |     0.000 |       0.000 |      0.000 |
++------------+-------------+-----------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| User Input Data             | Confidence | Details                                        | Action                                                                                                     |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+| Design implementation state | High       | Design is routed                               |                                                                                                            |
+| Clock nodes activity        | High       | User specified more than 95% of clocks         |                                                                                                            |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |                                                                                                            |
+| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
+| Device models               | High       | Device models are Production                   |                                                                                                            |
+|                             |            |                                                |                                                                                                            |
+| Overall confidence level    | Medium     |                                                |                                                                                                            |
++-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+--------------------------+
+| Ambient Temp (C)      | 25.0                     |
+| ThetaJA (C/W)         | 0.5                      |
+| Airflow (LFM)         | 250                      |
+| Heat Sink             | medium (Medium Profile)  |
+| ThetaSA (C/W)         | 0.7                      |
+| Board Selection       | medium (10"x10")         |
+| # of Board Layers     | 12to15 (12 to 15 Layers) |
+| Board Temperature (C) | 25.0                     |
++-----------------------+--------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++-------+--------+-----------------+
+| Clock | Domain | Constraint (ns) |
++-------+--------+-----------------+
+| clk   | clk    |            10.0 |
++-------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++------------------+-----------+
+| Name             | Power (W) |
++------------------+-----------+
+| bf_s2_kernel     |     0.319 |
+|   u_as           |     0.064 |
+|     u_keep       |     0.001 |
+|     u_scan       |     0.034 |
+|       G_C[0].u_b |     0.002 |
+|       G_C[1].u_b |     0.001 |
+|       G_C[2].u_b |     0.001 |
+|       u01        |     0.003 |
+|       u03        |     0.003 |
+|       u07        |     0.003 |
+|       u23        |     0.002 |
+|       u45        |     0.002 |
+|       u47        |     0.002 |
+|       u67        |     0.001 |
+|   u_p            |     0.012 |
+|   u_top8         |     0.151 |
++------------------+-----------+
+
+

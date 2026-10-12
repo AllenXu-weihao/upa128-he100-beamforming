@@ -1,0 +1,30 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/sim/tb_bf_top.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_bf_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_power_est.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_power_est
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_imp_frac_cmp.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_imp_frac_cmp
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_imp_log2.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_imp_log2
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_imp_scan8.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_imp_scan8
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_imp_top8_pack.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_imp_top8_pack
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_imp_assign_par.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_imp_assign_par
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_s2_kernel.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_s2_kernel
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_addtree8.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_addtree8
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_cmac_pe.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_cmac_pe
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_hf_core.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_hf_core
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_s1_kernel.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_s1_kernel
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_stage3_beamform.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_stage3_beamform
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_s3_kernel.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_s3_kernel
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/rtl-version4.1/bf_top.v" into library work
+INFO: [VRFC 10-311] analyzing module bf_top

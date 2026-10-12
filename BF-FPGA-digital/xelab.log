@@ -1,0 +1,25 @@
+Vivado Simulator 2018.3
+Copyright 1986-1999, 2001-2018 Xilinx, Inc. All Rights Reserved.
+Running: E:/Vivado_2018.3/Vivado/2018.3/bin/unwrapped/win64.o/xelab.exe tb_bf_top -debug typical -snapshot topsnap_v41 
+Multi-threading is on. Using 22 slave threads.
+Starting static elaboration
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.bf_addtree8(W=12)
+Compiling module work.bf_cmac_pe_default
+Compiling module work.bf_hf_core_default
+Compiling module work.bf_s1_kernel
+Compiling module work.bf_power_est
+Compiling module work.bf_imp_top8_pack
+Compiling module work.bf_imp_frac_cmp
+Compiling module work.bf_imp_scan8_default
+Compiling module work.bf_imp_log2
+Compiling module work.bf_imp_assign_par
+Compiling module work.bf_s2_kernel
+Compiling module work.bf_stage3_beamform_default
+Compiling module work.bf_s3_kernel
+Compiling module work.bf_top
+Compiling module work.tb_bf_top
+Built simulation snapshot topsnap_v41

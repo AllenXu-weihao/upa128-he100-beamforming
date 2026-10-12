@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>v4.1 波束赋形 · 结构图对照 RTL</title>
+<style>
+  :root {
+    --ink:#191714; --muted:#6a655c; --line:#d8d1c4; --paper:#f2efe8; --card:#fffdf8;
+    --s1:#3d6b8c; --s2:#8a4a3a; --s3:#5a6b3a; --mem:#8a6a22; --pipe:#5c4a78;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--paper); }
+  header { background:#191714; color:#f2efe8; padding:28px 24px 22px; }
+  header h1 { margin:0 0 8px; font-size:1.35rem; font-weight:650; }
+  header p { margin:0; color:#c8c0b4; font-size:14px; max-width:860px; }
+  header a { color:#9ec4e8; }
+  main { max-width:1080px; margin:0 auto; padding:22px 18px 72px; }
+  h2 { font-size:1.08rem; margin:28px 0 10px; border-bottom:2px solid var(--ink); padding-bottom:4px; }
+  h3 { font-size:0.98rem; margin:18px 0 8px; }
+  .lead { font-size:1.02rem; }
+  table { width:100%; border-collapse:collapse; background:var(--card); font-size:13.5px; }
+  th, td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+  th { background:#eeeae3; }
+  code { font:12.5px/1.4 Consolas,"Sarasa Mono SC",monospace; background:#eeeae3; padding:0 4px; }
+  .note { background:#f7f0e4; border:1px solid var(--line); padding:10px 12px; font-size:14px; }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin:12px 0; }
+  .box { background:var(--card); border:1px solid var(--line); padding:10px 12px; flex:1 1 160px; min-width:150px; }
+  .box .k { font-size:11px; color:var(--muted); letter-spacing:.04em; }
+  .box .t { font-weight:650; margin:3px 0 6px; }
+  .box .d { font-size:12.5px; }
+  .box .ev { font-size:11.5px; color:#3d5a73; margin-top:6px; font-family:Consolas,monospace; }
+  .s1 { border-left:4px solid var(--s1); }
+  .s2 { border-left:4px solid var(--s2); }
+  .s3 { border-left:4px solid var(--s3); }
+  .mem { border-left:4px solid var(--mem); }
+  .pipe { border-left:4px solid var(--pipe); }
+  .arrow { align-self:center; color:var(--muted); flex:0 0 auto; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:860px) { .cols { grid-template-columns:1fr; } }
+  .unit { display:flex; flex-direction:column; gap:0; max-width:420px; }
+  .stage {
+    background:var(--card); border:1px solid var(--line); padding:10px 12px; position:relative;
+  }
+  .stage + .stage { border-top:0; }
+  .stage .lv { position:absolute; right:10px; top:10px; font-size:11px; color:#fff; background:var(--pipe); padding:1px 6px; }
+  .stage.s1 .lv { background:var(--s1); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:860px) { .two { grid-template-columns:1fr; } }
+  footer { margin-top:32px; font-size:12.5px; color:var(--muted); }
+  .mermaid { background:var(--card); border:1px solid var(--line); padding:12px; overflow-x:auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI 写完波束赋形 RTL，先看它画的硬件结构图</h1>
+  <p>
+    对照 <a href="https://mp.weixin.qq.com/s/VubnZwG6FIXd_wKKSRHg7w">这篇微信</a> 的用法：每个方块绑 <code>file:line</code>。对象是 <code>rtl-version4.1</code>。
+    Markdown：[V41_算法结构对照_微信体.md](V41_算法结构对照_微信体.md)
+  </p>
+</header>
+<main>
+
+<p class="lead"><b>先说结论——</b> v4.1 是一台只做三件事的机器：看清楚、选 8 人 8 码、按这 8 列发射。数据走哪条路，决定了格子和拍数。路写在几个文件里是散的，画在一张图上才一眼。</p>
+
+<h2>0. 配置（对不上先别往下看）</h2>
+<table>
+  <tr><th>项</th><th>值</th><th>evidence</th></tr>
+  <tr><td>器件 / 时钟</td><td>xcvu13p-fhga2104-3-e，10 ns</td><td><code>constr/ooc_clk_100mhz.xdc</code></td></tr>
+  <tr><td>B / NT / NC / K</td><td>16 / 128 / 128 / 8</td><td><code>bf_params.vh:6-9</code></td></tr>
+  <tr><td>H / F 位宽</td><td>8bit / 4bit</td><td><code>bf_params.vh:10-11</code></td></tr>
+  <tr><td>阶段2</td><td>Top-8 / M=3，0 除法器</td><td><code>bf_s2_kernel.v:4-6</code></td></tr>
+  <tr><td>拆拍</td><td>瓷砖 1 + scan8 2</td><td><code>bf_s2_kernel.v:5</code> · <code>bf_imp_assign_par.v:3-4</code></td></tr>
+  <tr><td>阵列</td><td>金标 16×8 UPA；RTL 只看见 128 维</td><td><code>UPA128_IMP.m:18</code></td></tr>
+</table>
+<p class="note">顶层实例必须是 <code>bf_top</code> 的 <code>u_s1</code> / <code>u_s2</code> / <code>u_s3</code>（<code>bf_top.v:47</code>、<code>:56</code>、<code>:88</code>）。Netlist 若是 <code>bf_s2_kernel</code>，你打开的是阶段2 核，不是整片。</p>
+
+<h2>0.1 存储位宽不是计算位宽</h2>
+<p><b>存储</b>是表里每个格子几比特，决定 FF / BRAM。<b>计算</b>是这一拍乘法器、加法器端口几比特，决定进不进 DSP、会不会变成 48bit 除法。乘完变宽；累加再变宽；阶段2 再砍回 16bit 才能住进便签本。</p>
+
+<h3>三本账（只存）</h3>
+<table>
+  <tr><th>表</th><th>每格</th><th>形状</th><th>大约比特</th><th>住哪</th><th>evidence</th></tr>
+  <tr><td>信道 H</td><td>有符号 <b>8</b> × 实/虚</td><td>16×128</td><td>32768（4 KB）</td><td>寄存器</td><td><code>bf_hf_core.v:39-40</code></td></tr>
+  <tr><td>菜谱 F</td><td>有符号 <b>4</b> × 实/虚</td><td>128×128</td><td>131072（16 KB）</td><td>一维 BRAM，按引擎×抽头复印</td><td><code>bf_hf_core.v:71-74</code></td></tr>
+  <tr><td>影子 F</td><td>同 4</td><td>同上</td><td>再 16 KB</td><td>BRAM，给阶段3 拷列</td><td><code>bf_top.v:65-66</code></td></tr>
+  <tr><td>便签本 Top-8</td><td>功率 <b>16</b> + 列号 7</td><td>16×8</td><td>2944</td><td>FF</td><td><code>bf_imp_top8_pack.v:16-17</code></td></tr>
+  <tr><td>列和 colsum</td><td><b>20</b></td><td>128</td><td>2560</td><td>FF</td><td><code>bf_s2_kernel.v:88</code></td></tr>
+  <tr><td>发射 Fs</td><td>有符号 <b>4</b> × 实/虚</td><td>128×8</td><td>8192</td><td>寄存器（128 口）</td><td><code>bf_stage3_beamform.v:28-29</code></td></tr>
+  <tr><td>符号 x</td><td>有符号 <b>8</b></td><td>每拍 1 复数</td><td>—</td><td>端口</td><td><code>bf_top.v:11,28-29</code></td></tr>
+  <tr><td>天线 y</td><td>有符号 <b>16</b></td><td>128</td><td>4096</td><td>端口</td><td><code>bf_top.v:12,32-33</code></td></tr>
+</table>
+<p class="note">H 必须寄存器（一拍 16 人×8 抽头齐读）。F 必须 BRAM（禁止三维数组）。成绩单不准存成 16×128×48bit 八门齐开。阶段2 只留每人 8 个 16bit。</p>
+
+<h3>三条计算链（乘完变宽）</h3>
+<p>有符号 n bit × m bit，乘积 <b>n+m</b> bit。后面每加一摊数，再补 log2(项数) 那么多 bit。</p>
+<div class="two">
+  <div class="box s1">
+    <div class="k">阶段1</div>
+    <div class="t">8 × 4 → 12 → 树 16 → 累加 32</div>
+    <div class="d">一次实乘 12bit（<code>NW=NB_H+NB_W</code>）。复数乘 = 四次实乘。8 抽头收成 16bit，再沿 16 组天线累进 32bit <code>acc</code>。</div>
+    <div class="ev">bf_cmac_pe.v:21-22 · :39-42 · :82-88</div>
+  </div>
+  <div class="box s2">
+    <div class="k">功率 → 阶段2</div>
+    <div class="t">32×32 → 64，留 48，砍 16；然后 16×16 → 32</div>
+    <div class="d"><code>acc²</code> 内部 64，记下 48，右移 16 位进便签本。列和 16 加进 20。交叉乘 16×16 得 32，只比大小，不出商。旧除法才是 48/16。</div>
+    <div class="ev">bf_power_est.v:15-28 · bf_s2_kernel.v:47 · frac_cmp.v:11-13 · colsum 20bit :88</div>
+  </div>
+</div>
+<div class="box s3" style="margin-top:12px">
+  <div class="k">阶段3</div>
+  <div class="t">4 × 8 → 12 → 累加 16</div>
+  <div class="d">Fs 仍是 4bit，x 是 8bit，和阶段1 同类窄乘。8 用户 TDM 累进 16bit 的 y。</div>
+  <div class="ev">bf_stage3_beamform.v:7-11 · :54 · :93</div>
+</div>
+<pre class="eq" style="margin-top:14px; background:#fff; border:1px dashed var(--line); padding:12px; font:13px/1.45 Consolas,monospace; overflow-x:auto;">仓库:  H 8    F 4    便签本 16    Fs 4    x 8    y 16
+         \    /         |              \    /
+计算:     8×4 → 12 → 树16 → 累加32
+                    \→ 平方48 → 砍16 → 交叉乘 16×16 → 32
+                                     Fs×x: 4×8 → 12 → 累加16</pre>
+<p>不要说「芯片全是 8bit」。8 和 4 只是 H/F <b>仓库</b>。乘加内部是 12/16/32；选择题比较是 16；只有旧除法才是 48。</p>
+
+<h2>1. 整片：采样走哪条路</h2>
+<p>阶段1 和阶段2 <b>同拍 start</b>。卸成绩的 2048 拍里便签本已经在填。帧时间不是三段相加。</p>
+<div class="flow">
+  <div class="box mem"><div class="k">账本</div><div class="t">H 寄存器</div><div class="d">16×128×8bit，广播给 8 个引擎。不是脉动传递。</div><div class="ev">bf_hf_core.v:39-47</div></div>
+  <div class="arrow">→</div>
+  <div class="box s1"><div class="k">阶段1</div><div class="t">16×8 CMAC</div><div class="d">8bit×4bit DSP。256 拍乘，2048 拍卸。</div><div class="ev">bf_hf_core.v:101-113 · :180-185</div></div>
+  <div class="arrow">→</div>
+  <div class="box s2"><div class="k">阶段2</div><div class="t">16×8 便签本</div><div class="d">不住 16×128 多口。交叉乘，无除法器。</div><div class="ev">bf_imp_top8_pack.v:16-17</div></div>
+  <div class="arrow">→</div>
+  <div class="box s3"><div class="k">阶段3</div><div class="t">y = Fs x</div><div class="d">128×8，TDM-8，512 DSP。8 次 MVM = 64 拍。</div><div class="ev">bf_stage3_beamform.v:28-36 · :60-86</div></div>
+</div>
+<div class="flow">
+  <div class="box mem"><div class="k">账本</div><div class="t">F 一维 BRAM</div><div class="d">按（引擎,抽头）分 bank。禁止三维数组。</div><div class="ev">bf_hf_core.v:69-79</div></div>
+  <div class="box mem"><div class="k">账本</div><div class="t">顶层影子 F</div><div class="d">选完码后按列拷进 Fs。</div><div class="ev">bf_top.v:65-71 · :117-124</div></div>
+  <div class="box pipe"><div class="k">顶层 FSM</div><div class="t">S_IDLE → MAC ∥ S2 → FS → READY</div><div class="d">start 同时拉 mac_start 和 s2_start。</div><div class="ev">bf_top.v:38 · :110-123</div></div>
+</div>
+<p>H 的写口、影子 F 的写口、便签本的插入，分属三个文件。图上是三本账、三种住法。</p>
+
+<div class="mermaid">
+flowchart LR
+  HWE[h_we] --> HREG[H寄存器]
+  FWE[f_we] --> FBRAM[F_BRAM]
+  FWE --> FSHAD[影子F]
+  ST[start] --> PE[16x8_CMAC]
+  ST --> T8[便签本]
+  HREG --> PE
+  FBRAM --> PE
+  PE --> UN[卸2048]
+  UN --> T8 --> TILE[瓷砖打拍] --> AS[贪心scan8]
+  AS --> FSHAD --> FS[Fs寄存器] --> Y[TDM发射]
+</div>
+
+<h2>2. 阶段2：两种走法</h2>
+<p>同样选 8 对。差别不在 <code>K=8</code>，在列和与比较走哪条路。</p>
+<div class="two">
+  <div class="box s2">
+    <div class="k">v2 / v3</div>
+    <div class="t">采样走除法工厂</div>
+    <div class="d">先铺 8×128 漏光比整表，一场 1024 次 48/16 恢复除法，每次约 64 拍。本树没有 <code>bf_slnr_div</code>。</div>
+  </div>
+  <div class="box pipe">
+    <div class="k">v4.1</div>
+    <div class="t">采样走便签本 + 交叉乘</div>
+    <div class="d">每人只看 Top-8。比较 a/b 与 c/d 改成 a×d 对 c×b。v4 想一拍走完 mux+DSP+锦标赛，布局 −7.685 ns；v4.1 切开。</div>
+    <div class="ev">bf_imp_frac_cmp.v:11-13 · bf_s2_kernel.v:120-137 · bf_imp_scan8.v:70</div>
+  </div>
+</div>
+
+<h2>3. 放大 scan8：图画出来的每一级 = 这一级开着</h2>
+<p>厂商 DSP 用 AREG / MREG / PREG。这里名字不同，规则一样：<b>漏画一级，就是把时序说错。</b></p>
+<div class="unit">
+  <div class="stage">
+    <span class="lv">组合</span>
+    <div class="t">打包 + 分母 + round-1 DSP</div>
+    <div class="d"><code>p_row / cs_row</code> 按当前用户行取出。分母 <code>cs+noise−p</code>。8 路上界剪枝 + 4 路第一轮交叉乘，还没有寄存器。</div>
+    <div class="ev">assign_par.v:47-50 · scan8.v:41-68 · frac_cmp.v:11-13</div>
+  </div>
+  <div class="stage pipe">
+    <span class="lv">拍 A · MREG</span>
+    <div class="t">p_r / den_r / lin_r / cmp01_r</div>
+    <div class="d">注释写明：mux / denom / DSP 不许打到最终 CE。最差路径后来停在 <code>lin_r → win_n</code>，WNS +1.269 ns。</div>
+    <div class="ev">scan8.v:70-107</div>
+  </div>
+  <div class="stage pipe">
+    <span class="lv">拍 B · PREG</span>
+    <div class="t">锦标赛 → win_n</div>
+    <div class="d"><code>better()</code> 两两比，写出 <code>found / win_idx / win_n / win_col</code>。</div>
+    <div class="ev">scan8.v:126-181</div>
+  </div>
+  <div class="stage s2">
+    <span class="lv">外壳</span>
+    <div class="t">ST_ISSUE → ST_PIPE → ST_TAKE</div>
+    <div class="d">等两拍。8 次贪心串行：<code>ST_COMMIT</code> 才改 <code>available</code> 掩码。并行的是 8 道菜，不是 8 个人同时交卷。</div>
+    <div class="ev">assign_par.v:24-27 · :113-133</div>
+  </div>
+</div>
+
+<h2>4. 放大一个 CMAC（阶段1）</h2>
+<div class="unit">
+  <div class="stage s1">
+    <span class="lv">A</span>
+    <div class="t">H 广播 · F 从 BRAM 流出</div>
+    <div class="d">一拍搬 8 个抽头上 <code>hbus/fbus</code>。16 人共享同一根 <code>tap_valid</code>。</div>
+    <div class="ev">bf_hf_core.v:90 · :155-165</div>
+  </div>
+  <div class="stage s1">
+    <span class="lv">M</span>
+    <div class="t">4 路实乘进 DSP</div>
+    <div class="d"><code>prr=hr*fr</code> 等四项。<code>use_dsp=yes</code>。8 抽头 × 4 = 32 DSP / PE。</div>
+    <div class="ev">bf_cmac_pe.v:23-44</div>
+  </div>
+  <div class="stage">
+    <span class="lv">树</span>
+    <div class="t">addtree8</div>
+    <div class="d">8 个部分和收成 1 个。</div>
+    <div class="ev">bf_cmac_pe.v:69-79</div>
+  </div>
+  <div class="stage s1">
+    <span class="lv">P</span>
+    <div class="t">acc_re / acc_im</div>
+    <div class="d">16 拍天线累加后，按人、按码卸 2048 拍。</div>
+    <div class="ev">bf_cmac_pe.v:82-88 · bf_hf_core.v:180-185</div>
+  </div>
+</div>
+<p class="note">整片最差建立在 <code>u_s1/u_mac/tap_valid_reg_rep</code>（1 级 LUT，线约 9.4 ns），不在 scan8。图上要画出这根使能网。</p>
+
+<h2>5. 阶段3 为什么 64 拍</h2>
+<p>矩阵已经是 128×8。每拍 128 根天线 × 4 实乘 = 512 DSP，用户维 TDM 8 拍 = 1 次 MVM。测试台 8 个符号 = 8 次 MVM = 64 拍。</p>
+<table>
+  <tr><th>方块</th><th>状态</th><th>evidence</th></tr>
+  <tr><td><code>fs_r/fs_i</code></td><td>128×8 寄存器，禁止单口 BRAM</td><td><code>bf_stage3_beamform.v:28-36</code></td></tr>
+  <tr><td><code>kcnt</code></td><td>0…7</td><td><code>:41-50</code></td></tr>
+  <tr><td><code>G_MUL</code></td><td>128 路 DSP</td><td><code>:54-86</code></td></tr>
+  <tr><td>吐 y</td><td>第 8 拍 <code>last_p</code></td><td><code>:96-120</code></td></tr>
+</table>
+
+<h2>6. 清单：每个方块的出处</h2>
+<table>
+  <tr><th>id</th><th>kind</th><th>state</th><th>clk / enable</th><th>evidence</th></tr>
+  <tr><td><code>u_s1</code></td><td>阶段1</td><td>H、F 流、4096 DSP</td><td><code>mac_start</code></td><td><code>bf_top.v:47-54</code></td></tr>
+  <tr><td><code>u_s2</code></td><td>阶段2</td><td>便签本、列和、scan8</td><td>与 S1 同拍 <code>s2_start</code></td><td><code>bf_top.v:56-63 · :110-111</code></td></tr>
+  <tr><td><code>u_s3</code></td><td>阶段3</td><td>Fs、512 DSP</td><td><code>x_valid &amp; S_READY</code></td><td><code>bf_top.v:86-94</code></td></tr>
+  <tr><td><code>h_r</code></td><td>寄存器文件</td><td>16×128×8bit×2</td><td><code>h_we</code></td><td><code>bf_hf_core.v:39-47</code></td></tr>
+  <tr><td><code>mem_r</code></td><td>BRAM</td><td>每引擎每抽头 1D</td><td><code>f_we &amp;&amp; f_tap==gt</code></td><td><code>bf_hf_core.v:69-79</code></td></tr>
+  <tr><td><code>u_pe</code></td><td>DSP 阵列</td><td>8 抽头 CMAC</td><td><code>tap_valid</code></td><td><code>bf_hf_core.v:101-113</code> · <code>bf_cmac_pe.v:35-44</code></td></tr>
+  <tr><td><code>slot_p</code></td><td>便签本 FF</td><td>16×8×16bit</td><td><code>in_valid &amp;&amp; at&lt;8</code></td><td><code>bf_imp_top8_pack.v:16 · :48-66</code></td></tr>
+  <tr><td><code>p_tile_r</code></td><td>流水拍 1</td><td>冻结 8×8 桌</td><td>每拍刷新</td><td><code>bf_s2_kernel.v:120-137</code></td></tr>
+  <tr><td><code>u_scan</code></td><td>流水拍 2–3</td><td><code>lin_r</code>→<code>win_n</code></td><td><code>clk</code></td><td><code>assign_par.v:68-75</code> · <code>scan8.v:81,166</code></td></tr>
+  <tr><td><code>u_b</code></td><td>交叉乘</td><td><code>a*d</code> vs <code>c*b</code></td><td>组合进 DSP</td><td><code>bf_imp_frac_cmp.v:11-13</code></td></tr>
+  <tr><td><code>colsum</code></td><td>列和</td><td>只加便签本出现过的列</td><td><code>ST_COLSUM</code></td><td><code>bf_s2_kernel.v:88 · :225-226</code></td></tr>
+  <tr><td><code>fs_r</code></td><td>发射账</td><td>128×8×4bit</td><td><code>fs_we</code></td><td><code>bf_stage3_beamform.v:28-36</code></td></tr>
+</table>
+<p class="note">图上能核四件事：① 配置是不是 Top-8 / 无除法器（有 <code>bf_slnr_div</code> 就是 v2）；② 成绩单在便签本还是 16×128 多口；③ 流水几级；④ 任一格的行号。该画没画的（<code>tap_valid</code> 扇出、影子 F、贪心掩码）检查脚本看不见，要人看图。</p>
+
+<h2>7. 和波形怎么对</h2>
+<p><code>sim\run_wave_v41.bat</code>，Zoom Fit 之后：</p>
+<table>
+  <tr><th>波形</th><th>图上哪一段</th></tr>
+  <tr><td>0～184 µs <code>start=0</code></td><td>写 H/F，核还没 start</td></tr>
+  <tr><td><code>start</code> 细刺</td><td><code>bf_top.v:110-111</code> 同拍拉两个核</td></tr>
+  <tr><td><code>busy</code> 绿带 ≈104 µs</td><td><code>S_MAC</code> 等到 <code>S_FS</code> 拷完，<code>:113-123</code></td></tr>
+  <tr><td><code>users_flat = f0321497</code></td><td>7 9 4 1 2 3 0 15</td></tr>
+  <tr><td>最右边 8 次 <code>y_valid</code></td><td>8 次 MVM，<code>bf_stage3_beamform.v:103</code></td></tr>
+</table>
+
+<footer>
+  源码树 <code>rtl-version4.1/</code>。OOC 报告 <code>vivado/ooc_v41_S2</code>、<code>ooc_v41_FULL</code>。行号随文件改过就当图过期。
+</footer>
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Wed Sep 16 10:42:30 2026
+# Process ID: 42848
+# Current directory: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital
+# Command line: vivado.exe -mode batch -notrace -source tcl\export_v3_funcsim.tcl -log logs\export_v3_funcsim.log -journal logs\export_v3_funcsim.jou
+# Log file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/logs/export_v3_funcsim.log
+# Journal file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital\logs\export_v3_funcsim.jou
+#-----------------------------------------------------------
+source {tcl\export_v3_funcsim.tcl} -notrace
+EXPORT_FUNCSIM dcp=C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/ooc_v3_FULL/routed.dcp
+Command: open_checkpoint C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/ooc_v3_FULL/routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 243.531 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 58281 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 16 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.3
+INFO: [Device 21-403] Loading part xcvu13p-fhga2104-3-e
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF File: Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 9974.867 ; gain = 1083.879
+Restored from archive | CPU: 40.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 9974.867 ; gain = 1083.879
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.125 . Memory (MB): peak = 9974.867 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 4628 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD_DATA, DSP_PREADD): 4628 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2018.3 (64-bit) build 2405991
+open_checkpoint: Time (s): cpu = 00:02:01 ; elapsed = 00:02:06 . Memory (MB): peak = 9974.867 ; gain = 9731.336
+write_verilog: Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 9974.867 ; gain = 0.000
+EXPORT_FUNCSIM_DONE C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/ooc_v3_FULL/bf_top_funcsim.v
+close_design: Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 9974.867 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Wed Sep 16 10:45:12 2026...

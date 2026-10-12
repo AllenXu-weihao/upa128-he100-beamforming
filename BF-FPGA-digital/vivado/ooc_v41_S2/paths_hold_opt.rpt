@@ -1,0 +1,192 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date              : Wed Sep 16 23:58:26 2026
+| Host              : DESKTOP-D2C814G running 64-bit major release  (build 9200)
+| Command           : report_timing -delay_type min -max_paths 5 -nworst 1 -sort_by slack -input_pins -file C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/ooc_v41_S2/paths_hold_opt.rpt
+| Design            : bf_s2_kernel
+| Device            : xcvu13p-fhga2104
+| Speed File        : -3  PRODUCTION 1.23 10-29-2018
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.066ns  (arrival time - required time)
+  Source:                 u_as/codes_pack_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            best_codes_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.112ns  (logic 0.038ns (33.929%)  route 0.074ns (66.071%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=10038, unset)        0.000     0.000    u_as/clk
+                         FDCE                                         r  u_as/codes_pack_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_FDCE_C_Q)         0.038     0.038 r  u_as/codes_pack_reg[0]/Q
+                         net (fo=1, unplaced)         0.074     0.112    as_codes[0]
+                         FDCE                                         r  best_codes_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=10038, unset)        0.000     0.000    clk
+                         FDCE                                         r  best_codes_reg[0]/C
+                         clock pessimism              0.000     0.000    
+                         FDCE (Hold_FDCE_C_D)         0.046     0.046    best_codes_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -0.046    
+                         arrival time                           0.112    
+  -------------------------------------------------------------------
+                         slack                                  0.066    
+
+Slack (MET) :             0.066ns  (arrival time - required time)
+  Source:                 u_as/codes_pack_reg[10]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            best_codes_reg[10]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.112ns  (logic 0.038ns (33.929%)  route 0.074ns (66.071%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=10038, unset)        0.000     0.000    u_as/clk
+                         FDCE                                         r  u_as/codes_pack_reg[10]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_FDCE_C_Q)         0.038     0.038 r  u_as/codes_pack_reg[10]/Q
+                         net (fo=1, unplaced)         0.074     0.112    as_codes[10]
+                         FDCE                                         r  best_codes_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=10038, unset)        0.000     0.000    clk
+                         FDCE                                         r  best_codes_reg[10]/C
+                         clock pessimism              0.000     0.000    
+                         FDCE (Hold_FDCE_C_D)         0.046     0.046    best_codes_reg[10]
+  -------------------------------------------------------------------
+                         required time                         -0.046    
+                         arrival time                           0.112    
+  -------------------------------------------------------------------
+                         slack                                  0.066    
+
+Slack (MET) :             0.066ns  (arrival time - required time)
+  Source:                 u_as/codes_pack_reg[11]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            best_codes_reg[11]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.112ns  (logic 0.038ns (33.929%)  route 0.074ns (66.071%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=10038, unset)        0.000     0.000    u_as/clk
+                         FDCE                                         r  u_as/codes_pack_reg[11]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_FDCE_C_Q)         0.038     0.038 r  u_as/codes_pack_reg[11]/Q
+                         net (fo=1, unplaced)         0.074     0.112    as_codes[11]
+                         FDCE                                         r  best_codes_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=10038, unset)        0.000     0.000    clk
+                         FDCE                                         r  best_codes_reg[11]/C
+                         clock pessimism              0.000     0.000    
+                         FDCE (Hold_FDCE_C_D)         0.046     0.046    best_codes_reg[11]
+  -------------------------------------------------------------------
+                         required time                         -0.046    
+                         arrival time                           0.112    
+  -------------------------------------------------------------------
+                         slack                                  0.066    
+
+Slack (MET) :             0.066ns  (arrival time - required time)
+  Source:                 u_as/codes_pack_reg[12]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            best_codes_reg[12]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.112ns  (logic 0.038ns (33.929%)  route 0.074ns (66.071%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=10038, unset)        0.000     0.000    u_as/clk
+                         FDCE                                         r  u_as/codes_pack_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_FDCE_C_Q)         0.038     0.038 r  u_as/codes_pack_reg[12]/Q
+                         net (fo=1, unplaced)         0.074     0.112    as_codes[12]
+                         FDCE                                         r  best_codes_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=10038, unset)        0.000     0.000    clk
+                         FDCE                                         r  best_codes_reg[12]/C
+                         clock pessimism              0.000     0.000    
+                         FDCE (Hold_FDCE_C_D)         0.046     0.046    best_codes_reg[12]
+  -------------------------------------------------------------------
+                         required time                         -0.046    
+                         arrival time                           0.112    
+  -------------------------------------------------------------------
+                         slack                                  0.066    
+
+Slack (MET) :             0.066ns  (arrival time - required time)
+  Source:                 u_as/codes_pack_reg[13]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            best_codes_reg[13]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.112ns  (logic 0.038ns (33.929%)  route 0.074ns (66.071%))
+  Logic Levels:           0  
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=10038, unset)        0.000     0.000    u_as/clk
+                         FDCE                                         r  u_as/codes_pack_reg[13]/C
+  -------------------------------------------------------------------    -------------------
+                         FDCE (Prop_FDCE_C_Q)         0.038     0.038 r  u_as/codes_pack_reg[13]/Q
+                         net (fo=1, unplaced)         0.074     0.112    as_codes[13]
+                         FDCE                                         r  best_codes_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=10038, unset)        0.000     0.000    clk
+                         FDCE                                         r  best_codes_reg[13]/C
+                         clock pessimism              0.000     0.000    
+                         FDCE (Hold_FDCE_C_D)         0.046     0.046    best_codes_reg[13]
+  -------------------------------------------------------------------
+                         required time                         -0.046    
+                         arrival time                           0.112    
+  -------------------------------------------------------------------
+                         slack                                  0.066    
+
+
+
+

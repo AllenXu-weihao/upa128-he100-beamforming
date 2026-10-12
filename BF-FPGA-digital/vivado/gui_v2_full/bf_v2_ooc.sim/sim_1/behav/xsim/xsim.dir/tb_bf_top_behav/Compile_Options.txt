@@ -1,0 +1,1 @@
+-wto "84138bb7b5864bfeb25b84b733190f10" --incr --debug "typical" --relax --mt "2" -d "NO_VCD=" -L "xil_defaultlib" -L "unisims_ver" -L "unimacro_ver" -L "secureip" --snapshot "tb_bf_top_behav" "xil_defaultlib.tb_bf_top" "xil_defaultlib.glbl" -log "elaborate.log" 

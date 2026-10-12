@@ -1,0 +1,5 @@
+timestamp,stage,part,clk_ns,mode,status,wns_ns,tns_ns,lut,ff,dsp,bram,power_w,cycles_est,energy_uJ,runtime_s
+20260911_105416,S1,xcvu13p-fhga2104-3-e,10.000,OOC,PASS,0.455,NA,68600,67228,4096,64,,2432,NA,4860
+20260911_105416,S2,xcvu13p-fhga2104-3-e,10.000,OOC,FAIL: ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details
+,NA,NA,NA,NA,NA,NA,NA,7800,NA,3
+20260911_105416,S3,xcvu13p-fhga2104-3-e,10.000,OOC,PASS,1.133,NA,15759,16484,512,0,,8,NA,568

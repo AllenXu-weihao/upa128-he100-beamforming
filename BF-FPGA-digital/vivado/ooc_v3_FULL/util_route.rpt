@@ -1,0 +1,336 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date         : Tue Sep 15 22:51:19 2026
+| Host         : DESKTOP-D2C814G running 64-bit major release  (build 9200)
+| Command      : report_utilization -file C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/ooc_v3_FULL/util_route.rpt
+| Design       : bf_top
+| Device       : xcvu13pfhga2104-3
+| Design State : Fully Placed
+-----------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. CLB Logic
+1.1 Summary of Registers by Type
+2. CLB Logic Distribution
+3. BLOCKRAM
+4. ARITHMETIC
+5. I/O
+6. CLOCK
+7. ADVANCED
+8. CONFIGURATION
+9. Primitives
+10. Black Boxes
+11. Instantiated Netlists
+12. SLR Connectivity
+13. SLR Connectivity Matrix
+14. SLR CLB Logic and Dedicated Block Utilization
+15. SLR IO Utilization
+
+1. CLB Logic
+------------
+
++----------------------------+--------+-------+-----------+-------+
+|          Site Type         |  Used  | Fixed | Available | Util% |
++----------------------------+--------+-------+-----------+-------+
+| CLB LUTs                   | 320244 |     0 |   1728000 | 18.53 |
+|   LUT as Logic             | 320116 |     0 |   1728000 | 18.53 |
+|   LUT as Memory            |    128 |     0 |    791040 |  0.02 |
+|     LUT as Distributed RAM |      0 |     0 |           |       |
+|     LUT as Shift Register  |    128 |     0 |           |       |
+| CLB Registers              | 329933 |     0 |   3456000 |  9.55 |
+|   Register as Flip Flop    | 329933 |     0 |   3456000 |  9.55 |
+|   Register as Latch        |      0 |     0 |   3456000 |  0.00 |
+| CARRY8                     |  18034 |     0 |    216000 |  8.35 |
+| F7 Muxes                   |  28789 |     0 |    864000 |  3.33 |
+| F8 Muxes                   |   6830 |     0 |    432000 |  1.58 |
+| F9 Muxes                   |      0 |     0 |    216000 |  0.00 |
++----------------------------+--------+-------+-----------+-------+
+
+
+1.1 Summary of Registers by Type
+--------------------------------
+
++--------+--------------+-------------+--------------+
+|  Total | Clock Enable | Synchronous | Asynchronous |
++--------+--------------+-------------+--------------+
+| 0      |            _ |           - |            - |
+| 0      |            _ |           - |          Set |
+| 0      |            _ |           - |        Reset |
+| 0      |            _ |         Set |            - |
+| 0      |            _ |       Reset |            - |
+| 0      |          Yes |           - |            - |
+| 2      |          Yes |           - |          Set |
+| 168541 |          Yes |           - |        Reset |
+| 0      |          Yes |         Set |            - |
+| 161390 |          Yes |       Reset |            - |
++--------+--------------+-------------+--------------+
+
+
+2. CLB Logic Distribution
+-------------------------
+
++--------------------------------------------+--------+-------+-----------+-------+
+|                  Site Type                 |  Used  | Fixed | Available | Util% |
++--------------------------------------------+--------+-------+-----------+-------+
+| CLB                                        |  65905 |     0 |    216000 | 30.51 |
+|   CLBL                                     |  34896 |     0 |           |       |
+|   CLBM                                     |  31009 |     0 |           |       |
+| LUT as Logic                               | 320116 |     0 |   1728000 | 18.53 |
+|   using O5 output only                     |    428 |       |           |       |
+|   using O6 output only                     | 221514 |       |           |       |
+|   using O5 and O6                          |  98174 |       |           |       |
+| LUT as Memory                              |    128 |     0 |    791040 |  0.02 |
+|   LUT as Distributed RAM                   |      0 |     0 |           |       |
+|   LUT as Shift Register                    |    128 |     0 |           |       |
+|     using O5 output only                   |      0 |       |           |       |
+|     using O6 output only                   |    128 |       |           |       |
+|     using O5 and O6                        |      0 |       |           |       |
+| CLB Registers                              | 329933 |     0 |   3456000 |  9.55 |
+|   Register driven from within the CLB      | 172228 |       |           |       |
+|   Register driven from outside the CLB     | 157705 |       |           |       |
+|     LUT in front of the register is unused |  84285 |       |           |       |
+|     LUT in front of the register is used   |  73420 |       |           |       |
+| Unique Control Sets                        |   7386 |       |    432000 |  1.71 |
++--------------------------------------------+--------+-------+-----------+-------+
+* Note: Available Control Sets calculated as CLB Registers / 8, Review the Control Sets Report for more information regarding control sets.
+
+
+3. BLOCKRAM
+-----------
+
++-------------------+------+-------+-----------+-------+
+|     Site Type     | Used | Fixed | Available | Util% |
++-------------------+------+-------+-----------+-------+
+| Block RAM Tile    |  122 |     0 |      2688 |  4.54 |
+|   RAMB36/FIFO*    |   58 |     0 |      2688 |  2.16 |
+|     RAMB36E2 only |   58 |       |           |       |
+|   RAMB18          |  128 |     0 |      5376 |  2.38 |
+|     RAMB18E2 only |  128 |       |           |       |
+| URAM              |    0 |     0 |      1280 |  0.00 |
++-------------------+------+-------+-----------+-------+
+* Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E2 or one FIFO18E2. However, if a FIFO18E2 occupies a Block RAM Tile, that tile can still accommodate a RAMB18E2
+
+
+4. ARITHMETIC
+-------------
+
++----------------+------+-------+-----------+-------+
+|    Site Type   | Used | Fixed | Available | Util% |
++----------------+------+-------+-----------+-------+
+| DSPs           | 4628 |     0 |     12288 | 37.66 |
+|   DSP48E2 only | 4628 |       |           |       |
++----------------+------+-------+-----------+-------+
+
+
+5. I/O
+------
+
++------------------+------+-------+-----------+-------+
+|     Site Type    | Used | Fixed | Available | Util% |
++------------------+------+-------+-----------+-------+
+| Bonded IOB       |    0 |     0 |       832 |  0.00 |
+| HPIOB_M          |    0 |     0 |       384 |  0.00 |
+| HPIOB_S          |    0 |     0 |       384 |  0.00 |
+| HPIOB_SNGL       |    0 |     0 |        64 |  0.00 |
+| HPIOBDIFFINBUF   |    0 |     0 |       384 |  0.00 |
+| HPIOBDIFFOUTBUF  |    0 |     0 |       384 |  0.00 |
+| BITSLICE_CONTROL |    0 |     0 |       128 |  0.00 |
+| BITSLICE_RX_TX   |    0 |     0 |       832 |  0.00 |
+| BITSLICE_TX      |    0 |     0 |       128 |  0.00 |
+| RIU_OR           |    0 |     0 |        64 |  0.00 |
++------------------+------+-------+-----------+-------+
+
+
+6. CLOCK
+--------
+
++----------------------+------+-------+-----------+-------+
+|       Site Type      | Used | Fixed | Available | Util% |
++----------------------+------+-------+-----------+-------+
+| GLOBAL CLOCK BUFFERs |    4 |     0 |      1344 |  0.30 |
+|   BUFGCE             |    4 |     0 |       384 |  1.04 |
+|   BUFGCE_DIV         |    0 |     0 |        64 |  0.00 |
+|   BUFG_GT            |    0 |     0 |       768 |  0.00 |
+|   BUFGCTRL*          |    0 |     0 |       128 |  0.00 |
+| PLL                  |    0 |     0 |        32 |  0.00 |
+| MMCM                 |    0 |     0 |        16 |  0.00 |
++----------------------+------+-------+-----------+-------+
+* Note: Each used BUFGCTRL counts as two global buffer resources. This table does not include global clocking resources, only buffer cell usage. See the Clock Utilization Report (report_clock_utilization) for detailed accounting of global clocking resource availability.
+
+
+7. ADVANCED
+-----------
+
++-----------------+------+-------+-----------+-------+
+|    Site Type    | Used | Fixed | Available | Util% |
++-----------------+------+-------+-----------+-------+
+| CMACE4          |    0 |     0 |        12 |  0.00 |
+| GTYE4_CHANNEL   |    0 |     0 |        52 |  0.00 |
+| GTYE4_COMMON    |    0 |     0 |        13 |  0.00 |
+| ILKNE4          |    0 |     0 |         8 |  0.00 |
+| OBUFDS_GTE4     |    0 |     0 |        26 |  0.00 |
+| OBUFDS_GTE4_ADV |    0 |     0 |        26 |  0.00 |
+| PCIE40E4        |    0 |     0 |         4 |  0.00 |
+| SYSMONE4        |    0 |     0 |         4 |  0.00 |
++-----------------+------+-------+-----------+-------+
+
+
+8. CONFIGURATION
+----------------
+
++-------------+------+-------+-----------+-------+
+|  Site Type  | Used | Fixed | Available | Util% |
++-------------+------+-------+-----------+-------+
+| BSCANE2     |    0 |     0 |        16 |  0.00 |
+| DNA_PORTE2  |    0 |     0 |         4 |  0.00 |
+| EFUSE_USR   |    0 |     0 |         4 |  0.00 |
+| FRAME_ECCE4 |    0 |     0 |         4 |  0.00 |
+| ICAPE3      |    0 |     0 |         8 |  0.00 |
+| MASTER_JTAG |    0 |     0 |         4 |  0.00 |
+| STARTUPE3   |    0 |     0 |         4 |  0.00 |
++-------------+------+-------+-----------+-------+
+
+
+9. Primitives
+-------------
+
++----------+--------+---------------------+
+| Ref Name |  Used  | Functional Category |
++----------+--------+---------------------+
+| FDCE     | 168541 |            Register |
+| FDRE     | 161390 |            Register |
+| LUT2     | 139505 |                 CLB |
+| LUT6     | 133087 |                 CLB |
+| LUT3     |  66654 |                 CLB |
+| LUT4     |  64550 |                 CLB |
+| MUXF7    |  28789 |                 CLB |
+| CARRY8   |  18034 |                 CLB |
+| LUT5     |  12162 |                 CLB |
+| MUXF8    |   6830 |                 CLB |
+| DSP48E2  |   4628 |          Arithmetic |
+| LUT1     |   2332 |                 CLB |
+| SRL16E   |    128 |                 CLB |
+| RAMB18E2 |    128 |           Block Ram |
+| RAMB36E2 |     58 |           Block Ram |
+| BUFGCE   |      4 |               Clock |
+| FDPE     |      2 |            Register |
++----------+--------+---------------------+
+
+
+10. Black Boxes
+---------------
+
++----------+------+
+| Ref Name | Used |
++----------+------+
+
+
+11. Instantiated Netlists
+-------------------------
+
++----------+------+
+| Ref Name | Used |
++----------+------+
+
+
+12. SLR Connectivity
+--------------------
+
++----------------------------------+------+-------+-----------+-------+
+|                                  | Used | Fixed | Available | Util% |
++----------------------------------+------+-------+-----------+-------+
+| SLR3 <-> SLR2                    |    0 |       |     23040 |  0.00 |
+|   SLR2 -> SLR3                   |    0 |       |           |  0.00 |
+|     Using TX_REG only            |    0 |     0 |           |       |
+|     Using RX_REG only            |    0 |     0 |           |       |
+|     Using Both TX_REG and RX_REG |    0 |     0 |           |       |
+|   SLR3 -> SLR2                   |    0 |       |           |  0.00 |
+|     Using TX_REG only            |    0 |     0 |           |       |
+|     Using RX_REG only            |    0 |     0 |           |       |
+|     Using Both TX_REG and RX_REG |    0 |     0 |           |       |
+| SLR2 <-> SLR1                    |   46 |       |     23040 |  0.20 |
+|   SLR1 -> SLR2                   |   40 |       |           |  0.17 |
+|     Using TX_REG only            |    0 |     0 |           |       |
+|     Using RX_REG only            |    0 |     0 |           |       |
+|     Using Both TX_REG and RX_REG |    0 |     0 |           |       |
+|   SLR2 -> SLR1                   |    6 |       |           |  0.03 |
+|     Using TX_REG only            |    0 |     0 |           |       |
+|     Using RX_REG only            |    0 |     0 |           |       |
+|     Using Both TX_REG and RX_REG |    0 |     0 |           |       |
+| SLR1 <-> SLR0                    | 2830 |       |     23040 | 12.28 |
+|   SLR0 -> SLR1                   | 2551 |       |           | 11.07 |
+|     Using TX_REG only            |    0 |     0 |           |       |
+|     Using RX_REG only            |    0 |     0 |           |       |
+|     Using Both TX_REG and RX_REG |    0 |     0 |           |       |
+|   SLR1 -> SLR0                   |  279 |       |           |  1.21 |
+|     Using TX_REG only            |    0 |     0 |           |       |
+|     Using RX_REG only            |    0 |     0 |           |       |
+|     Using Both TX_REG and RX_REG |    0 |     0 |           |       |
++----------------------------------+------+-------+-----------+-------+
+| Total SLLs Used                  | 2876 |       |           |       |
++----------------------------------+------+-------+-----------+-------+
+
+
+13. SLR Connectivity Matrix
+---------------------------
+
++------+------+------+------+------+
+|      | SLR3 | SLR2 | SLR1 | SLR0 |
++------+------+------+------+------+
+| SLR3 |    0 |    0 |    0 |    0 |
+| SLR2 |    0 |    0 |    6 |    0 |
+| SLR1 |    0 |   40 |    0 |  279 |
+| SLR0 |    0 |   29 | 2551 |    0 |
++------+------+------+------+------+
+
+
+14. SLR CLB Logic and Dedicated Block Utilization
+-------------------------------------------------
+
++----------------------------+-------+--------+-------+------+--------+--------+--------+--------+
+|          Site Type         |  SLR0 |  SLR1  |  SLR2 | SLR3 | SLR0 % | SLR1 % | SLR2 % | SLR3 % |
++----------------------------+-------+--------+-------+------+--------+--------+--------+--------+
+| CLB                        | 11521 |  49874 |  4510 |    0 |  21.34 |  92.36 |   8.35 |   0.00 |
+|   CLBL                     |  5520 |  27069 |  2307 |    0 |  18.85 |  92.45 |   7.88 |   0.00 |
+|   CLBM                     |  6001 |  22805 |  2203 |    0 |  24.28 |  92.25 |   8.91 |   0.00 |
+| CLB LUTs                   | 43308 | 261151 | 15785 |    0 |  10.03 |  60.45 |   3.65 |   0.00 |
+|   LUT as Logic             | 43231 | 261100 | 15785 |    0 |  10.01 |  60.44 |   3.65 |   0.00 |
+|   LUT as Memory            |    77 |     51 |     0 |    0 |   0.04 |   0.03 |   0.00 |   0.00 |
+|     LUT as Distributed RAM |     0 |      0 |     0 |    0 |   0.00 |   0.00 |   0.00 |   0.00 |
+|     LUT as Shift Register  |    77 |     51 |     0 |    0 |   0.04 |   0.03 |   0.00 |   0.00 |
+| CLB Registers              | 52282 | 261119 | 16532 |    0 |   6.05 |  30.22 |   1.91 |   0.00 |
+| CARRY8                     |  4896 |  12626 |   512 |    0 |   9.07 |  23.38 |   0.95 |   0.00 |
+| F7 Muxes                   |  4736 |  23029 |  1024 |    0 |   2.19 |  10.66 |   0.47 |   0.00 |
+| F8 Muxes                   |  2336 |   4494 |     0 |    0 |   2.16 |   4.16 |   0.00 |   0.00 |
+| F9 Muxes                   |     0 |      0 |     0 |    0 |   0.00 |   0.00 |   0.00 |   0.00 |
+| Block RAM Tile             |    40 |     78 |     4 |    0 |   5.95 |  11.61 |   0.60 |   0.00 |
+|   RAMB36/FIFO              |     0 |     54 |     4 |    0 |   0.00 |   8.04 |   0.60 |   0.00 |
+|   RAMB18                   |    80 |     48 |     0 |    0 |   5.95 |   3.57 |   0.00 |   0.00 |
+| URAM                       |     0 |      0 |     0 |    0 |   0.00 |   0.00 |   0.00 |   0.00 |
+| DSPs                       |  2304 |   1812 |   512 |    0 |  75.00 |  58.98 |  16.67 |   0.00 |
+| PLL                        |     0 |      0 |     0 |    0 |   0.00 |   0.00 |   0.00 |   0.00 |
+| MMCM                       |     0 |      0 |     0 |    0 |   0.00 |   0.00 |   0.00 |   0.00 |
+| Unique Control Sets        |  2138 |   2941 |  2328 |    0 |   1.98 |   2.72 |   2.16 |   0.00 |
++----------------------------+-------+--------+-------+------+--------+--------+--------+--------+
+* Note: Available Control Sets based on CLB Registers / 8
+
+
+15. SLR IO Utilization
+----------------------
+
++-----------+-------------+---------+--------------+----------+--------------+----------+-----+
+| SLR Index | Bonded IOBs | (%)IOBs | Bonded IPADs | (%)IPADs | Bonded OPADs | (%)OPADs | GTs |
++-----------+-------------+---------+--------------+----------+--------------+----------+-----+
+| SLR3      |           0 |    0.00 |            0 |     0.00 |            0 |     0.00 |   0 |
+| SLR2      |           0 |    0.00 |            0 |     0.00 |            0 |     0.00 |   0 |
+| SLR1      |           0 |    0.00 |            0 |     0.00 |            0 |     0.00 |   0 |
+| SLR0      |           0 |    0.00 |            0 |     0.00 |            0 |     0.00 |   0 |
++-----------+-------------+---------+--------------+----------+--------------+----------+-----+
+| Total     |           0 |         |            0 |          |            0 |          |   0 |
++-----------+-------------+---------+--------------+----------+--------------+----------+-----+
+
+

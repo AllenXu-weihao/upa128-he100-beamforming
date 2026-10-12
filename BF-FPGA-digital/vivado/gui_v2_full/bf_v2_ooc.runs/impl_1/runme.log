@@ -1,0 +1,287 @@
+
+*** Running vivado
+    with args -log bf_top.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source bf_top.tcl -notrace
+
+
+****** Vivado v2018.3 (64-bit)
+  **** SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+  **** IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+    ** Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+
+source bf_top.tcl -notrace
+Command: link_design -top bf_top -part xcvu13p-fhga2104-3-e
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Netlist 29-17] Analyzing 34641 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 15 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2018.3
+INFO: [Device 21-403] Loading part xcvu13p-fhga2104-3-e
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/constr/ooc_clk_100mhz.xdc]
+Finished Parsing XDC File [C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/constr/ooc_clk_100mhz.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.070 . Memory (MB): peak = 4180.516 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 4757 instances were transformed.
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD_DATA, DSP_PREADD): 4622 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 135 instances
+
+7 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:59 ; elapsed = 00:01:02 . Memory (MB): peak = 4180.516 ; gain = 3855.453
+Command: opt_design -directive Explore
+INFO: [Vivado_Tcl 4-136] Directive used for opt_design is: Explore
+Attempting to get a license for feature 'Implementation' and/or device 'xcvu13p'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvu13p'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 4247.043 ; gain = 66.527
+
+Starting Logic Optimization Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 1 Retarget
+INFO: [Opt 31-138] Pushed 14 inverter(s) to 109339 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 1 Retarget | Checksum: e6942544
+
+Time (s): cpu = 00:03:05 ; elapsed = 00:01:51 . Memory (MB): peak = 6926.996 ; gain = 2679.953
+INFO: [Opt 31-389] Phase Retarget created 0 cells and removed 3 cells
+
+Phase 2 Constant propagation
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Phase 2 Constant propagation | Checksum: 1367bb4e7
+
+Time (s): cpu = 00:03:07 ; elapsed = 00:01:53 . Memory (MB): peak = 6926.996 ; gain = 2679.953
+INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 0 cells
+
+Phase 3 Sweep
+Phase 3 Sweep | Checksum: 5be5f2a8
+
+Time (s): cpu = 00:03:13 ; elapsed = 00:01:59 . Memory (MB): peak = 6926.996 ; gain = 2679.953
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 0 cells
+
+Phase 4 BUFG optimization
+INFO: [Opt 31-129] Inserted BUFG to drive high-fanout reset|set|enable net. BUFG cell: rst_n_IBUF_BUFG_inst, Net: rst_n_IBUF
+Phase 4 BUFG optimization | Checksum: 10b1be8ed
+
+Time (s): cpu = 00:03:41 ; elapsed = 00:02:28 . Memory (MB): peak = 6926.996 ; gain = 2679.953
+INFO: [Opt 31-662] Phase BUFG optimization created 1 cells of which 1 are BUFGs and removed 0 cells.
+
+Phase 5 Shift Register Optimization
+Phase 5 Shift Register Optimization | Checksum: 1c4a2084
+
+Time (s): cpu = 00:03:57 ; elapsed = 00:02:44 . Memory (MB): peak = 6926.996 ; gain = 2679.953
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 6 Post Processing Netlist
+Phase 6 Post Processing Netlist | Checksum: ebe34ac8
+
+Time (s): cpu = 00:04:02 ; elapsed = 00:02:49 . Memory (MB): peak = 6926.996 ; gain = 2679.953
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |               0  |               3  |                                              0  |
+|  Constant propagation         |               0  |               0  |                                              0  |
+|  Sweep                        |               0  |               0  |                                              0  |
+|  BUFG optimization            |               1  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                              0  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.543 . Memory (MB): peak = 6926.996 ; gain = 0.000
+Ending Logic Optimization Task | Checksum: ed2302ae
+
+Time (s): cpu = 00:04:03 ; elapsed = 00:02:50 . Memory (MB): peak = 6926.996 ; gain = 2679.953
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: ed2302ae
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 6926.996 ; gain = 0.000
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.067 . Memory (MB): peak = 6926.996 ; gain = 0.000
+Ending Netlist Obfuscation Task | Checksum: ed2302ae
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.067 . Memory (MB): peak = 6926.996 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+24 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:04:14 ; elapsed = 00:02:59 . Memory (MB): peak = 6926.996 ; gain = 2746.480
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.068 . Memory (MB): peak = 6926.996 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.097 . Memory (MB): peak = 6926.996 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/gui_v2_full/bf_v2_ooc.runs/impl_1/bf_top_opt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:01:02 ; elapsed = 00:00:58 . Memory (MB): peak = 6926.996 ; gain = 0.000
+INFO: [runtcl-4] Executing : report_drc -file bf_top_drc_opted.rpt -pb bf_top_drc_opted.pb -rpx bf_top_drc_opted.rpx
+Command: report_drc -file bf_top_drc_opted.rpt -pb bf_top_drc_opted.pb -rpx bf_top_drc_opted.rpx
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'E:/Vivado_2018.3/Vivado/2018.3/data/ip'.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Coretcl 2-168] The results of DRC are in file C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/gui_v2_full/bf_v2_ooc.runs/impl_1/bf_top_drc_opted.rpt.
+report_drc completed successfully
+report_drc: Time (s): cpu = 00:01:23 ; elapsed = 00:00:45 . Memory (MB): peak = 6926.996 ; gain = 0.000
+Command: place_design -directive Explore
+Attempting to get a license for feature 'Implementation' and/or device 'xcvu13p'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xcvu13p'
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+Starting Placer Task
+INFO: [Place 46-5] The placer was invoked with the 'Explore' directive.
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 2 CPUs
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.068 . Memory (MB): peak = 6926.996 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 08864071
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.169 . Memory (MB): peak = 6926.996 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.070 . Memory (MB): peak = 6926.996 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+ERROR: [Place 30-415] IO Placement failed due to overutilization. This design contains 4322 I/O ports
+ while the target  device: xcvu13p package: fhga2104, contains only 1094 available user I/O. The target device has 1094 usable I/O pins of which 0 are already occupied by user-locked I/Os.
+ To rectify this issue:
+ 1. Ensure you are targeting the correct device and package.  Select a larger device or different package if necessary.
+ 2. Check the top-level ports of the design to ensure the correct number of ports are specified.
+ 3. Consider design changes to reduce the number of I/Os necessary.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+ERROR: [Place 30-68] Instance alpha2q_IBUF[0]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[0]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[10]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[10]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[11]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[11]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[12]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[12]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[13]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[13]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[14]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[14]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[15]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[15]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[16]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[16]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[17]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[17]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[18]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[18]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[19]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[19]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[1]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[1]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[20]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[20]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[21]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[21]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[22]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[22]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[23]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[23]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[24]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[24]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[25]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[25]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[26]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[26]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[27]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[27]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[28]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[28]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[29]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[29]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[2]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[2]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[30]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[30]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[31]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[31]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[3]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[3]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[4]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[4]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[5]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[5]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[6]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[6]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[7]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[7]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[8]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[8]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[9]_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance alpha2q_IBUF[9]_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance busy_OBUF_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance clk_IBUF_BUFG_inst (BUFGCE) is not placed
+ERROR: [Place 30-68] Instance clk_IBUF_inst/IBUFCTRL_INST (IBUFCTRL) is not placed
+ERROR: [Place 30-68] Instance clk_IBUF_inst/INBUF_INST (INBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[0]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[10]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[11]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[12]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[13]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[14]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[15]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[16]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[17]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[18]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[19]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[1]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[20]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[21]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[22]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[23]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[24]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[25]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[26]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[27]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[28]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[29]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[2]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[30]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[31]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[32]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[33]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[34]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[35]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[36]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[37]_inst (OBUF) is not placed
+ERROR: [Place 30-68] Instance codes_flat_OBUF[38]_inst (OBUF) is not placed
+INFO: [Common 17-14] Message 'Place 30-68' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: f4053221
+
+Time (s): cpu = 00:02:36 ; elapsed = 00:02:33 . Memory (MB): peak = 8945.953 ; gain = 2018.957
+Phase 1 Placer Initialization | Checksum: f4053221
+
+Time (s): cpu = 00:02:36 ; elapsed = 00:02:33 . Memory (MB): peak = 8945.953 ; gain = 2018.957
+ERROR: [Place 30-99] Placer failed with error: 'IO Clock Placer failed'
+Please review all ERROR, CRITICAL WARNING, and WARNING messages during placement to understand the cause for failure.
+Ending Placer Task | Checksum: f4053221
+
+Time (s): cpu = 00:02:36 ; elapsed = 00:02:33 . Memory (MB): peak = 8945.953 ; gain = 2018.957
+INFO: [Common 17-83] Releasing license: Implementation
+44 Infos, 0 Warnings, 0 Critical Warnings and 103 Errors encountered.
+place_design failed
+ERROR: [Common 17-69] Command failed: Placer could not place all instances
+INFO: [Common 17-206] Exiting Vivado at Sun Sep 13 15:54:18 2026...

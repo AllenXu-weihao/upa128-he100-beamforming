@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S1：LUT / 触发器 / BRAM 在干什么</title>
+  <style>
+    :root { --bg:#f3efe6; --ink:#1a1814; --muted:#6b655a; --line:#d9d1c3; --paper:#fffdf8;
+      --h:#3d6b8c; --f:#8a5a2b; --lut:#5a6b3a; --ff:#6b4a7a; --dsp:#c45c26; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; color: var(--ink); background: var(--bg); }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 16px 72px; }
+    h1 { font-size: 1.4rem; margin: 0 0 8px; }
+    h2 { font-size: 1.08rem; margin: 0 0 10px; }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    .card { background: var(--paper); border: 1px solid var(--line); padding: 16px; margin-bottom: 16px; }
+    .note { background: #f7f0e4; padding: 10px 12px; font-size: 14px; margin: 12px 0 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+    .hgrid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 1px; }
+    .hcell { height: 7px; background: var(--h); opacity: 0.75; }
+    .bram-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+    .eng { border: 1px solid var(--line); padding: 6px; }
+    .eng-t { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .taps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+    .tap { background: var(--f); color: #fff; font-size: 10px; text-align: center; padding: 4px 1px; line-height: 1.2; }
+    .bars { display: flex; flex-direction: column; gap: 8px; }
+    .bar-row { display: grid; grid-template-columns: 140px 1fr 72px; gap: 8px; align-items: center; font-size: 13px; }
+    .bar { height: 18px; background: #eee; }
+    .bar > span { display: block; height: 100%; }
+    .ff { background: var(--ff); } .lut { background: var(--lut); }
+    .pe-pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; font-size: 12px; text-align: center; }
+    .box { padding: 10px 6px; border: 1px solid var(--line); }
+    .box.dsp { background: #fde8dc; }
+    .box.lut { background: #eef3e4; }
+    .box.ff { background: #f3e8f6; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+    code { font-size: 13px; background: #eeeae3; padding: 0 4px; }
+    a { color: #1f5f8a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>阶段一：查找表、触发器、BRAM 各干什么</h1>
+    <p class="sub">OOC S1：LUT 68624 · FF 67224 · BRAM tile 64（里面是 128 个 RAMB18）· DSP 4096。乘在 DSP 上，不占这 6.9 万 LUT。</p>
+
+    <div class="card">
+      <h2>能确定的 / 推不精确的</h2>
+      <p><strong>能确定：</strong>信道 H 在寄存器；码本 F 在块 RAM；乘法在 DSP；8 抽头先用组合加减再进加法树；累加器在触发器。这些都写在 <code>bf_hf_core.v</code> / <code>bf_cmac_pe.v</code> 里。</p>
+      <p><strong>分析不出精确到「每一千个 LUT 属于哪一段」：</strong>没有按实例拆开的利用率层次报告。下面触发器数量是按源码位宽估算，和 67224 同量级；LUT 只能说「主要是加减、选天线、卸出多路选择」，不能写成官方分项表。</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>触发器在干什么（信道住在 FF 里）</h2>
+        <p>16 用户 × 128 天线 × 实/虚 × 8 bit ≈ <strong>32768</strong> 个触发器，就是整张 <code>H</code>。这是 FF 的大头。下图每一小条是一根天线的实或虚（示意密度，不是按 bit 画满）。</p>
+        <div class="hgrid" id="hgrid"></div>
+        <p class="legend" style="font-size:13px;color:var(--muted);margin-top:8px;">纵意：用户；横意：天线。综合不会把 H 推进 BRAM，因为一拍要同时抽出 16 人 × 8 根天线。</p>
+        <table>
+          <tr><th>估算来源</th><th>约多少 FF</th><th>功能</th></tr>
+          <tr><td>H 寄存器堆</td><td>~32768</td><td>存量化信道</td></tr>
+          <tr><td>128 个 PE 累加器</td><td>~8192</td><td>16 拍点积的 32 bit 实/虚 acc</td></tr>
+          <tr><td>256 棵 8 输入加法树流水</td><td>~2.5 万</td><td>8 个抽头和，3 拍</td></tr>
+          <tr><td>H/F 总线寄存、BRAM 读口</td><td>几千</td><td>对齐一拍延迟</td></tr>
+        </table>
+        <p class="note">DSP 里的乘积寄存器一般算在 DSP48 里，<strong>不计入</strong> 67224 个 CLB 触发器。利用率里约 3.3 万同步复位寄存器与无复位的 H 堆同量级；约 3.4 万异步复位寄存器对得上 PE 流水（<code>rst_n</code>）。</p>
+      </div>
+      <div class="card">
+        <h2>查找表在干什么（乘以外的算术和选择）</h2>
+        <div class="pe-pipe">
+          <div class="box dsp">DSP<br/>4 实乘</div>
+          <div class="box lut">LUT<br/>Re=prr−pii<br/>Im=pri+pir</div>
+          <div class="box lut">LUT+进位链<br/>8 路加树</div>
+          <div class="box ff">FF<br/>acc +=</div>
+          <div class="box lut">LUT<br/>卸出 16×8 选 1</div>
+        </div>
+        <p>报告里 LUT2 特别多（约 5.4 万），符合「大量 1 bit 加减 / 二选一」。进位块 CARRY8 = 8704，对得上加法树和 32 bit 累加。F7 Mux = 5185、F8 Mux = 2560，说明有较宽的 CLB 多路选择（信道按天线组抽出、卸出时 16×8 选 1），不是猜测出来的空数字。</p>
+        <p>码本 F 各引擎有自己的 BRAM，读口几乎不用大 mux。LUT as Memory = 128 且全是移位寄存器，<strong>Distributed RAM = 0</strong>：码本不在 LUTRAM 里。</p>
+        <p class="note">无法从现有 rpt 拆出「mux 占多少、加树占多少」。只能说：LUT 不是用来存 H/F，也不是用来乘。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>码本 F 怎么拆进 BRAM（存储实现）</h2>
+      <p>软件里 F 是一张 128 天线 × 128 码字的表。硬件要同一拍给 8 个引擎、每个引擎 8 个抽头各读实部和虚部，所以拆成：</p>
+      <p><code>8 引擎 × 8 抽头 × 2（实/虚）= 128 个小存储器</code> → 综合成 <strong>128 个 RAMB18</strong> = 利用率表上的 <strong>64 个 BRAM tile</strong>（一格 tile 可放两个 RAMB18）。</p>
+      <p>每个小存储器深度 <code>128 码 × 16 天线组 = 2048</code>，数据宽 4 bit。点引擎看对应 8 个抽头（每格实+虚两片 18Kb）。</p>
+      <div class="bram-grid" id="brams"></div>
+      <p style="font-size:13px;color:var(--muted);margin-top:8px;">横：引擎 0–7（并行码字列）。每引擎 8 个抽头 = 天线号 <code>8×组 + 抽头</code>。写入时用天线号低 3 位选中哪一个抽头的 RAM。</p>
+    </div>
+
+    <div class="card">
+      <h2>和「6.9 万 / 6.7 万 / 64 块」对上号</h2>
+      <div class="bars">
+        <div class="bar-row"><span>DSP（乘）</span><div class="bar"><span class="dsp" style="width:33.3%;background:var(--dsp);"></span></div><span>4096</span></div>
+        <div class="bar-row"><span>FF（H+流水+acc）</span><div class="bar"><span class="ff" style="width:12%;"></span></div><span>67224</span></div>
+        <div class="bar-row"><span>LUT（加减/选择）</span><div class="bar"><span class="lut" style="width:20%;"></span></div><span>68624</span></div>
+        <div class="bar-row"><span>BRAM tile（F）</span><div class="bar"><span style="width:7%;background:var(--f);height:100%;display:block;"></span></div><span>64</span></div>
+      </div>
+      <p class="note">条宽只为示意相对「芯片容量」的占用，不是三种资源互相百分比。</p>
+    </div>
+    <p style="font-size:13px;color:var(--muted);"><a href="s1_dsp_4096.html">4096 DSP 可视化</a> · <a href="04_bf_hf_core.md">bf_hf_core</a></p>
+  </div>
+  <script>
+    const hg = document.getElementById("hgrid");
+    for (let i = 0; i < 16 * 16; i++) {
+      const d = document.createElement("div");
+      d.className = "hcell";
+      hg.appendChild(d);
+    }
+    const bg = document.getElementById("brams");
+    for (let e = 0; e < 8; e++) {
+      const col = document.createElement("div");
+      col.className = "eng";
+      col.innerHTML = '<div class="eng-t">引擎 ' + e + '</div>';
+      const taps = document.createElement("div");
+      taps.className = "taps";
+      for (let t = 0; t < 8; t++) {
+        const x = document.createElement("div");
+        x.className = "tap";
+        x.textContent = "抽头" + t + "\n实|虚";
+        x.title = "引擎 " + e + " 抽头 " + t + "：两片 RAMB18（Fr/Fi 各一），共占 1 个 BRAM tile";
+        taps.appendChild(x);
+      }
+      col.appendChild(taps);
+      bg.appendChild(col);
+    }
+  </script>
+</body>
+</html>

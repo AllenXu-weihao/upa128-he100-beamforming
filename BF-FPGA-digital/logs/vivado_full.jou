@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Fri Sep 11 15:03:28 2026
+# Process ID: 9224
+# Current directory: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital
+# Command line: vivado.exe -mode batch -notrace -source tcl\run_full_ooc.tcl -log logs\vivado_full.log -journal logs\vivado_full.jou
+# Log file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/logs/vivado_full.log
+# Journal file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital\logs\vivado_full.jou
+#-----------------------------------------------------------
+source {tcl\run_full_ooc.tcl} -notrace

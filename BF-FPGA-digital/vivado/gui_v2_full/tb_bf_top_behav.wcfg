@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_bf_top_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_bf_top" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="4710007000000fs"></ZoomStartTime>
+      <ZoomEndTime time="4711517000001fs"></ZoomEndTime>
+      <Cursor1Time time="4711265000000fs"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="175"></NameColumnWidth>
+      <ValueColumnWidth column_width="145"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="68" />
+   <wvobject fp_name="/tb_bf_top/done" type="logic">
+      <obj_property name="ElementShortName">done</obj_property>
+      <obj_property name="ObjectShortName">done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/busy" type="logic">
+      <obj_property name="ElementShortName">busy</obj_property>
+      <obj_property name="ObjectShortName">busy</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/start" type="logic">
+      <obj_property name="ElementShortName">start</obj_property>
+      <obj_property name="ObjectShortName">start</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/users_flat" type="array">
+      <obj_property name="ElementShortName">users_flat[31:0]</obj_property>
+      <obj_property name="ObjectShortName">users_flat[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/codes_flat" type="array">
+      <obj_property name="ElementShortName">codes_flat[55:0]</obj_property>
+      <obj_property name="ObjectShortName">codes_flat[55:0]</obj_property>
+      <wvobject fp_name="/tb_bf_top/codes_flat[55]" type="logic">
+         <obj_property name="ElementShortName">[55]</obj_property>
+         <obj_property name="ObjectShortName">[55]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[54]" type="logic">
+         <obj_property name="ElementShortName">[54]</obj_property>
+         <obj_property name="ObjectShortName">[54]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[53]" type="logic">
+         <obj_property name="ElementShortName">[53]</obj_property>
+         <obj_property name="ObjectShortName">[53]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[52]" type="logic">
+         <obj_property name="ElementShortName">[52]</obj_property>
+         <obj_property name="ObjectShortName">[52]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[51]" type="logic">
+         <obj_property name="ElementShortName">[51]</obj_property>
+         <obj_property name="ObjectShortName">[51]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[50]" type="logic">
+         <obj_property name="ElementShortName">[50]</obj_property>
+         <obj_property name="ObjectShortName">[50]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[49]" type="logic">
+         <obj_property name="ElementShortName">[49]</obj_property>
+         <obj_property name="ObjectShortName">[49]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[48]" type="logic">
+         <obj_property name="ElementShortName">[48]</obj_property>
+         <obj_property name="ObjectShortName">[48]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[47]" type="logic">
+         <obj_property name="ElementShortName">[47]</obj_property>
+         <obj_property name="ObjectShortName">[47]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[46]" type="logic">
+         <obj_property name="ElementShortName">[46]</obj_property>
+         <obj_property name="ObjectShortName">[46]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[45]" type="logic">
+         <obj_property name="ElementShortName">[45]</obj_property>
+         <obj_property name="ObjectShortName">[45]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[44]" type="logic">
+         <obj_property name="ElementShortName">[44]</obj_property>
+         <obj_property name="ObjectShortName">[44]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[43]" type="logic">
+         <obj_property name="ElementShortName">[43]</obj_property>
+         <obj_property name="ObjectShortName">[43]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[42]" type="logic">
+         <obj_property name="ElementShortName">[42]</obj_property>
+         <obj_property name="ObjectShortName">[42]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[41]" type="logic">
+         <obj_property name="ElementShortName">[41]</obj_property>
+         <obj_property name="ObjectShortName">[41]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[40]" type="logic">
+         <obj_property name="ElementShortName">[40]</obj_property>
+         <obj_property name="ObjectShortName">[40]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[39]" type="logic">
+         <obj_property name="ElementShortName">[39]</obj_property>
+         <obj_property name="ObjectShortName">[39]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[38]" type="logic">
+         <obj_property name="ElementShortName">[38]</obj_property>
+         <obj_property name="ObjectShortName">[38]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[37]" type="logic">
+         <obj_property name="ElementShortName">[37]</obj_property>
+         <obj_property name="ObjectShortName">[37]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[36]" type="logic">
+         <obj_property name="ElementShortName">[36]</obj_property>
+         <obj_property name="ObjectShortName">[36]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[35]" type="logic">
+         <obj_property name="ElementShortName">[35]</obj_property>
+         <obj_property name="ObjectShortName">[35]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[34]" type="logic">
+         <obj_property name="ElementShortName">[34]</obj_property>
+         <obj_property name="ObjectShortName">[34]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[33]" type="logic">
+         <obj_property name="ElementShortName">[33]</obj_property>
+         <obj_property name="ObjectShortName">[33]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[32]" type="logic">
+         <obj_property name="ElementShortName">[32]</obj_property>
+         <obj_property name="ObjectShortName">[32]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[31]" type="logic">
+         <obj_property name="ElementShortName">[31]</obj_property>
+         <obj_property name="ObjectShortName">[31]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[30]" type="logic">
+         <obj_property name="ElementShortName">[30]</obj_property>
+         <obj_property name="ObjectShortName">[30]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[29]" type="logic">
+         <obj_property name="ElementShortName">[29]</obj_property>
+         <obj_property name="ObjectShortName">[29]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[28]" type="logic">
+         <obj_property name="ElementShortName">[28]</obj_property>
+         <obj_property name="ObjectShortName">[28]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[27]" type="logic">
+         <obj_property name="ElementShortName">[27]</obj_property>
+         <obj_property name="ObjectShortName">[27]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[26]" type="logic">
+         <obj_property name="ElementShortName">[26]</obj_property>
+         <obj_property name="ObjectShortName">[26]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[25]" type="logic">
+         <obj_property name="ElementShortName">[25]</obj_property>
+         <obj_property name="ObjectShortName">[25]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[24]" type="logic">
+         <obj_property name="ElementShortName">[24]</obj_property>
+         <obj_property name="ObjectShortName">[24]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[23]" type="logic">
+         <obj_property name="ElementShortName">[23]</obj_property>
+         <obj_property name="ObjectShortName">[23]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[22]" type="logic">
+         <obj_property name="ElementShortName">[22]</obj_property>
+         <obj_property name="ObjectShortName">[22]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[21]" type="logic">
+         <obj_property name="ElementShortName">[21]</obj_property>
+         <obj_property name="ObjectShortName">[21]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[20]" type="logic">
+         <obj_property name="ElementShortName">[20]</obj_property>
+         <obj_property name="ObjectShortName">[20]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[19]" type="logic">
+         <obj_property name="ElementShortName">[19]</obj_property>
+         <obj_property name="ObjectShortName">[19]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[18]" type="logic">
+         <obj_property name="ElementShortName">[18]</obj_property>
+         <obj_property name="ObjectShortName">[18]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[17]" type="logic">
+         <obj_property name="ElementShortName">[17]</obj_property>
+         <obj_property name="ObjectShortName">[17]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[16]" type="logic">
+         <obj_property name="ElementShortName">[16]</obj_property>
+         <obj_property name="ObjectShortName">[16]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[15]" type="logic">
+         <obj_property name="ElementShortName">[15]</obj_property>
+         <obj_property name="ObjectShortName">[15]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[14]" type="logic">
+         <obj_property name="ElementShortName">[14]</obj_property>
+         <obj_property name="ObjectShortName">[14]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[13]" type="logic">
+         <obj_property name="ElementShortName">[13]</obj_property>
+         <obj_property name="ObjectShortName">[13]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[12]" type="logic">
+         <obj_property name="ElementShortName">[12]</obj_property>
+         <obj_property name="ObjectShortName">[12]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[11]" type="logic">
+         <obj_property name="ElementShortName">[11]</obj_property>
+         <obj_property name="ObjectShortName">[11]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[10]" type="logic">
+         <obj_property name="ElementShortName">[10]</obj_property>
+         <obj_property name="ObjectShortName">[10]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[9]" type="logic">
+         <obj_property name="ElementShortName">[9]</obj_property>
+         <obj_property name="ObjectShortName">[9]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[8]" type="logic">
+         <obj_property name="ElementShortName">[8]</obj_property>
+         <obj_property name="ObjectShortName">[8]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[7]" type="logic">
+         <obj_property name="ElementShortName">[7]</obj_property>
+         <obj_property name="ObjectShortName">[7]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[6]" type="logic">
+         <obj_property name="ElementShortName">[6]</obj_property>
+         <obj_property name="ObjectShortName">[6]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[5]" type="logic">
+         <obj_property name="ElementShortName">[5]</obj_property>
+         <obj_property name="ObjectShortName">[5]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[4]" type="logic">
+         <obj_property name="ElementShortName">[4]</obj_property>
+         <obj_property name="ObjectShortName">[4]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[3]" type="logic">
+         <obj_property name="ElementShortName">[3]</obj_property>
+         <obj_property name="ObjectShortName">[3]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[2]" type="logic">
+         <obj_property name="ElementShortName">[2]</obj_property>
+         <obj_property name="ObjectShortName">[2]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[1]" type="logic">
+         <obj_property name="ElementShortName">[1]</obj_property>
+         <obj_property name="ObjectShortName">[1]</obj_property>
+      </wvobject>
+      <wvobject fp_name="/tb_bf_top/codes_flat[0]" type="logic">
+         <obj_property name="ElementShortName">[0]</obj_property>
+         <obj_property name="ObjectShortName">[0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/h_we" type="logic">
+      <obj_property name="ElementShortName">h_we</obj_property>
+      <obj_property name="ObjectShortName">h_we</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/f_we" type="logic">
+      <obj_property name="ElementShortName">f_we</obj_property>
+      <obj_property name="ObjectShortName">f_we</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/x_valid" type="logic">
+      <obj_property name="ElementShortName">x_valid</obj_property>
+      <obj_property name="ObjectShortName">x_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/y_valid" type="logic">
+      <obj_property name="ElementShortName">y_valid</obj_property>
+      <obj_property name="ObjectShortName">y_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/rst_n" type="logic">
+      <obj_property name="ElementShortName">rst_n</obj_property>
+      <obj_property name="ObjectShortName">rst_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/h_waddr" type="array">
+      <obj_property name="ElementShortName">h_waddr[10:0]</obj_property>
+      <obj_property name="ObjectShortName">h_waddr[10:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/f_waddr" type="array">
+      <obj_property name="ElementShortName">f_waddr[13:0]</obj_property>
+      <obj_property name="ObjectShortName">f_waddr[13:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/h_wdata_re" type="array">
+      <obj_property name="ElementShortName">h_wdata_re[7:0]</obj_property>
+      <obj_property name="ObjectShortName">h_wdata_re[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/h_wdata_im" type="array">
+      <obj_property name="ElementShortName">h_wdata_im[7:0]</obj_property>
+      <obj_property name="ObjectShortName">h_wdata_im[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/f_wdata_re" type="array">
+      <obj_property name="ElementShortName">f_wdata_re[3:0]</obj_property>
+      <obj_property name="ObjectShortName">f_wdata_re[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/f_wdata_im" type="array">
+      <obj_property name="ElementShortName">f_wdata_im[3:0]</obj_property>
+      <obj_property name="ObjectShortName">f_wdata_im[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/alpha2q" type="array">
+      <obj_property name="ElementShortName">alpha2q[31:0]</obj_property>
+      <obj_property name="ObjectShortName">alpha2q[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/noise_q" type="array">
+      <obj_property name="ElementShortName">noise_q[31:0]</obj_property>
+      <obj_property name="ObjectShortName">noise_q[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/x_re" type="array">
+      <obj_property name="ElementShortName">x_re[7:0]</obj_property>
+      <obj_property name="ObjectShortName">x_re[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/x_im" type="array">
+      <obj_property name="ElementShortName">x_im[7:0]</obj_property>
+      <obj_property name="ObjectShortName">x_im[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/users_flat" type="array">
+      <obj_property name="ElementShortName">users_flat[31:0]</obj_property>
+      <obj_property name="ObjectShortName">users_flat[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/codes_flat" type="array">
+      <obj_property name="ElementShortName">codes_flat[55:0]</obj_property>
+      <obj_property name="ObjectShortName">codes_flat[55:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/y_re" type="array">
+      <obj_property name="ElementShortName">y_re[2047:0]</obj_property>
+      <obj_property name="ObjectShortName">y_re[2047:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/y_im" type="array">
+      <obj_property name="ElementShortName">y_im[2047:0]</obj_property>
+      <obj_property name="ObjectShortName">y_im[2047:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/y_valid" type="logic">
+      <obj_property name="ElementShortName">y_valid</obj_property>
+      <obj_property name="ObjectShortName">y_valid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/busy" type="logic">
+      <obj_property name="ElementShortName">busy</obj_property>
+      <obj_property name="ObjectShortName">busy</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/done" type="logic">
+      <obj_property name="ElementShortName">done</obj_property>
+      <obj_property name="ObjectShortName">done</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/hre" type="array">
+      <obj_property name="ElementShortName">hre[0:2047][7:0]</obj_property>
+      <obj_property name="ObjectShortName">hre[0:2047][7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/him" type="array">
+      <obj_property name="ElementShortName">him[0:2047][7:0]</obj_property>
+      <obj_property name="ObjectShortName">him[0:2047][7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/fre" type="array">
+      <obj_property name="ElementShortName">fre[0:16383][3:0]</obj_property>
+      <obj_property name="ObjectShortName">fre[0:16383][3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/fim" type="array">
+      <obj_property name="ElementShortName">fim[0:16383][3:0]</obj_property>
+      <obj_property name="ObjectShortName">fim[0:16383][3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/xr" type="array">
+      <obj_property name="ElementShortName">xr[0:63][7:0]</obj_property>
+      <obj_property name="ObjectShortName">xr[0:63][7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/xi" type="array">
+      <obj_property name="ElementShortName">xi[0:63][7:0]</obj_property>
+      <obj_property name="ObjectShortName">xi[0:63][7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/errs" type="array">
+      <obj_property name="ElementShortName">errs[31:0]</obj_property>
+      <obj_property name="ObjectShortName">errs[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/wc" type="array">
+      <obj_property name="ElementShortName">wc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">wc[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/u" type="array">
+      <obj_property name="ElementShortName">u[31:0]</obj_property>
+      <obj_property name="ObjectShortName">u[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/c" type="array">
+      <obj_property name="ElementShortName">c[31:0]</obj_property>
+      <obj_property name="ObjectShortName">c[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/n" type="array">
+      <obj_property name="ElementShortName">n[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/k" type="array">
+      <obj_property name="ElementShortName">k[31:0]</obj_property>
+      <obj_property name="ObjectShortName">k[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/s" type="array">
+      <obj_property name="ElementShortName">s[31:0]</obj_property>
+      <obj_property name="ObjectShortName">s[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/g_re" type="array">
+      <obj_property name="ElementShortName">g_re[31:0]</obj_property>
+      <obj_property name="ObjectShortName">g_re[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/g_im" type="array">
+      <obj_property name="ElementShortName">g_im[31:0]</obj_property>
+      <obj_property name="ObjectShortName">g_im[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/d_re" type="array">
+      <obj_property name="ElementShortName">d_re[31:0]</obj_property>
+      <obj_property name="ObjectShortName">d_re[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/d_im" type="array">
+      <obj_property name="ElementShortName">d_im[31:0]</obj_property>
+      <obj_property name="ObjectShortName">d_im[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/B" type="array">
+      <obj_property name="ElementShortName">B[31:0]</obj_property>
+      <obj_property name="ObjectShortName">B[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/NT" type="array">
+      <obj_property name="ElementShortName">NT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">NT[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/NC" type="array">
+      <obj_property name="ElementShortName">NC[31:0]</obj_property>
+      <obj_property name="ObjectShortName">NC[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/K" type="array">
+      <obj_property name="ElementShortName">K[31:0]</obj_property>
+      <obj_property name="ObjectShortName">K[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/NSAMP" type="array">
+      <obj_property name="ElementShortName">NSAMP[31:0]</obj_property>
+      <obj_property name="ObjectShortName">NSAMP[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/ALPHA2Q" type="array">
+      <obj_property name="ElementShortName">ALPHA2Q[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ALPHA2Q[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/NOISE_Q" type="array">
+      <obj_property name="ElementShortName">NOISE_Q[31:0]</obj_property>
+      <obj_property name="ObjectShortName">NOISE_Q[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_U0" type="array">
+      <obj_property name="ElementShortName">EXP2_U0[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_U0[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_U1" type="array">
+      <obj_property name="ElementShortName">EXP2_U1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_U1[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_U2" type="array">
+      <obj_property name="ElementShortName">EXP2_U2[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_U2[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_U3" type="array">
+      <obj_property name="ElementShortName">EXP2_U3[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_U3[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_U4" type="array">
+      <obj_property name="ElementShortName">EXP2_U4[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_U4[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_U5" type="array">
+      <obj_property name="ElementShortName">EXP2_U5[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_U5[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_U6" type="array">
+      <obj_property name="ElementShortName">EXP2_U6[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_U6[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_U7" type="array">
+      <obj_property name="ElementShortName">EXP2_U7[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_U7[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_C0" type="array">
+      <obj_property name="ElementShortName">EXP2_C0[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_C0[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_C1" type="array">
+      <obj_property name="ElementShortName">EXP2_C1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_C1[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_C2" type="array">
+      <obj_property name="ElementShortName">EXP2_C2[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_C2[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_C3" type="array">
+      <obj_property name="ElementShortName">EXP2_C3[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_C3[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_C4" type="array">
+      <obj_property name="ElementShortName">EXP2_C4[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_C4[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_C5" type="array">
+      <obj_property name="ElementShortName">EXP2_C5[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_C5[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_C6" type="array">
+      <obj_property name="ElementShortName">EXP2_C6[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_C6[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_bf_top/EXP2_C7" type="array">
+      <obj_property name="ElementShortName">EXP2_C7[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXP2_C7[31:0]</obj_property>
+   </wvobject>
+</wave_config>

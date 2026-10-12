@@ -1,0 +1,31 @@
+#-----------------------------------------------------------
+# xsim v2018.3 (64-bit)
+# SW Build 2405991 on Thu Dec  6 23:38:27 MST 2018
+# IP Build 2404404 on Fri Dec  7 01:43:56 MST 2018
+# Start of session at: Fri Sep 18 11:57:24 2026
+# Process ID: 5016
+# Current directory: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital
+# Command line: xsim.exe -source {xsim.dir/topsnap_v41/xsim_script.tcl}
+# Log file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/xsim.log
+# Journal file: C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital\xsim.jou
+#-----------------------------------------------------------
+start_gui
+source xsim.dir/topsnap_v41/xsim_script.tcl
+# set_param project.enableReportConfiguration 0
+# load_feature core
+# current_fileset
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'E:/Vivado_2018.3/Vivado/2018.3/data/ip'.
+# xsim {topsnap_v41} -autoloadwcfg
+Vivado Simulator 2018.3
+Time resolution is 1 ps
+add_wave {{/tb_bf_top/clk}} {{/tb_bf_top/start}} {{/tb_bf_top/h_waddr}} {{/tb_bf_top/users_flat}} {{/tb_bf_top/codes_flat}} {{/tb_bf_top/y_valid}} {{/tb_bf_top/busy}} {{/tb_bf_top/done}} 
+run all
+BFTOP cycles=10420 (104.20 us @100MHz)
+V41_CYCLES_FULL 10420
+BFTOP users 7 9 4 1 2 3 0 15
+BFTOP codes 4 6 106 38 23 66 45 86
+BFTOP PASS
+$finish called at time : 289625 ns : File "C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/sim/tb_bf_top.v" Line 133
+run: Time (s): cpu = 00:00:01 ; elapsed = 00:00:05 . Memory (MB): peak = 823.895 ; gain = 0.000

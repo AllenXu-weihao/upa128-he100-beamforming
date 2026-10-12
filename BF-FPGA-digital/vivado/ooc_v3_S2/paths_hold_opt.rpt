@@ -1,0 +1,212 @@
+Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
+| Date              : Tue Sep 15 12:36:16 2026
+| Host              : DESKTOP-D2C814G running 64-bit major release  (build 9200)
+| Command           : report_timing -delay_type min -max_paths 5 -nworst 1 -sort_by slack -input_pins -file C:/Users/123/Desktop/boshufuxing/BF-FPGA-digital/vivado/ooc_v3_S2/paths_hold_opt.rpt
+| Design            : bf_s2_kernel
+| Device            : xcvu13p-fhga2104
+| Speed File        : -3  PRODUCTION 1.23 10-29-2018
+| Temperature Grade : E
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.064ns  (arrival time - required time)
+  Source:                 G_TR[0].u_tr/dleak_reg[0][0][33]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            G_TR[0].u_tr/G_U[0].G_D[0].u_d/divisor_reg[33]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.110ns  (logic 0.056ns (50.909%)  route 0.054ns (49.091%))
+  Logic Levels:           1  (CARRY8=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=361406, unset)       0.000     0.000    G_TR[0].u_tr/clk
+                         FDRE                                         r  G_TR[0].u_tr/dleak_reg[0][0][33]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.038     0.038 r  G_TR[0].u_tr/dleak_reg[0][0][33]/Q
+                         net (fo=1, unplaced)         0.047     0.085    G_TR[0].u_tr/G_U[0].G_D[0].u_d/leakage[33]
+                                                                      r  G_TR[0].u_tr/G_U[0].G_D[0].u_d/divisor_reg[39]_i_1/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_O[1])
+                                                      0.018     0.103 r  G_TR[0].u_tr/G_U[0].G_D[0].u_d/divisor_reg[39]_i_1/O[1]
+                         net (fo=2, unplaced)         0.007     0.110    G_TR[0].u_tr/G_U[0].G_D[0].u_d/den0[33]
+                         FDCE                                         r  G_TR[0].u_tr/G_U[0].G_D[0].u_d/divisor_reg[33]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=361406, unset)       0.000     0.000    G_TR[0].u_tr/G_U[0].G_D[0].u_d/clk
+                         FDCE                                         r  G_TR[0].u_tr/G_U[0].G_D[0].u_d/divisor_reg[33]/C
+                         clock pessimism              0.000     0.000    
+                         FDCE (Hold_FDCE_C_D)         0.046     0.046    G_TR[0].u_tr/G_U[0].G_D[0].u_d/divisor_reg[33]
+  -------------------------------------------------------------------
+                         required time                         -0.046    
+                         arrival time                           0.110    
+  -------------------------------------------------------------------
+                         slack                                  0.064    
+
+Slack (MET) :             0.064ns  (arrival time - required time)
+  Source:                 G_TR[0].u_tr/dleak_reg[0][0][41]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            G_TR[0].u_tr/G_U[0].G_D[0].u_d/divisor_reg[41]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.110ns  (logic 0.056ns (50.909%)  route 0.054ns (49.091%))
+  Logic Levels:           1  (CARRY8=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=361406, unset)       0.000     0.000    G_TR[0].u_tr/clk
+                         FDRE                                         r  G_TR[0].u_tr/dleak_reg[0][0][41]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.038     0.038 r  G_TR[0].u_tr/dleak_reg[0][0][41]/Q
+                         net (fo=1, unplaced)         0.047     0.085    G_TR[0].u_tr/G_U[0].G_D[0].u_d/leakage[41]
+                                                                      r  G_TR[0].u_tr/G_U[0].G_D[0].u_d/divisor_reg[47]_i_2/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_O[1])
+                                                      0.018     0.103 r  G_TR[0].u_tr/G_U[0].G_D[0].u_d/divisor_reg[47]_i_2/O[1]
+                         net (fo=2, unplaced)         0.007     0.110    G_TR[0].u_tr/G_U[0].G_D[0].u_d/den0[41]
+                         FDCE                                         r  G_TR[0].u_tr/G_U[0].G_D[0].u_d/divisor_reg[41]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=361406, unset)       0.000     0.000    G_TR[0].u_tr/G_U[0].G_D[0].u_d/clk
+                         FDCE                                         r  G_TR[0].u_tr/G_U[0].G_D[0].u_d/divisor_reg[41]/C
+                         clock pessimism              0.000     0.000    
+                         FDCE (Hold_FDCE_C_D)         0.046     0.046    G_TR[0].u_tr/G_U[0].G_D[0].u_d/divisor_reg[41]
+  -------------------------------------------------------------------
+                         required time                         -0.046    
+                         arrival time                           0.110    
+  -------------------------------------------------------------------
+                         slack                                  0.064    
+
+Slack (MET) :             0.064ns  (arrival time - required time)
+  Source:                 G_TR[0].u_tr/dleak_reg[0][10][33]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            G_TR[0].u_tr/G_U[0].G_D[10].u_d/divisor_reg[33]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.110ns  (logic 0.056ns (50.909%)  route 0.054ns (49.091%))
+  Logic Levels:           1  (CARRY8=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=361406, unset)       0.000     0.000    G_TR[0].u_tr/clk
+                         FDRE                                         r  G_TR[0].u_tr/dleak_reg[0][10][33]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.038     0.038 r  G_TR[0].u_tr/dleak_reg[0][10][33]/Q
+                         net (fo=1, unplaced)         0.047     0.085    G_TR[0].u_tr/G_U[0].G_D[10].u_d/leakage[33]
+                                                                      r  G_TR[0].u_tr/G_U[0].G_D[10].u_d/divisor_reg[39]_i_1__9/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_O[1])
+                                                      0.018     0.103 r  G_TR[0].u_tr/G_U[0].G_D[10].u_d/divisor_reg[39]_i_1__9/O[1]
+                         net (fo=2, unplaced)         0.007     0.110    G_TR[0].u_tr/G_U[0].G_D[10].u_d/den0[33]
+                         FDCE                                         r  G_TR[0].u_tr/G_U[0].G_D[10].u_d/divisor_reg[33]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=361406, unset)       0.000     0.000    G_TR[0].u_tr/G_U[0].G_D[10].u_d/clk
+                         FDCE                                         r  G_TR[0].u_tr/G_U[0].G_D[10].u_d/divisor_reg[33]/C
+                         clock pessimism              0.000     0.000    
+                         FDCE (Hold_FDCE_C_D)         0.046     0.046    G_TR[0].u_tr/G_U[0].G_D[10].u_d/divisor_reg[33]
+  -------------------------------------------------------------------
+                         required time                         -0.046    
+                         arrival time                           0.110    
+  -------------------------------------------------------------------
+                         slack                                  0.064    
+
+Slack (MET) :             0.064ns  (arrival time - required time)
+  Source:                 G_TR[0].u_tr/dleak_reg[0][10][41]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            G_TR[0].u_tr/G_U[0].G_D[10].u_d/divisor_reg[41]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.110ns  (logic 0.056ns (50.909%)  route 0.054ns (49.091%))
+  Logic Levels:           1  (CARRY8=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=361406, unset)       0.000     0.000    G_TR[0].u_tr/clk
+                         FDRE                                         r  G_TR[0].u_tr/dleak_reg[0][10][41]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.038     0.038 r  G_TR[0].u_tr/dleak_reg[0][10][41]/Q
+                         net (fo=1, unplaced)         0.047     0.085    G_TR[0].u_tr/G_U[0].G_D[10].u_d/leakage[41]
+                                                                      r  G_TR[0].u_tr/G_U[0].G_D[10].u_d/divisor_reg[47]_i_2__9/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_O[1])
+                                                      0.018     0.103 r  G_TR[0].u_tr/G_U[0].G_D[10].u_d/divisor_reg[47]_i_2__9/O[1]
+                         net (fo=2, unplaced)         0.007     0.110    G_TR[0].u_tr/G_U[0].G_D[10].u_d/den0[41]
+                         FDCE                                         r  G_TR[0].u_tr/G_U[0].G_D[10].u_d/divisor_reg[41]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=361406, unset)       0.000     0.000    G_TR[0].u_tr/G_U[0].G_D[10].u_d/clk
+                         FDCE                                         r  G_TR[0].u_tr/G_U[0].G_D[10].u_d/divisor_reg[41]/C
+                         clock pessimism              0.000     0.000    
+                         FDCE (Hold_FDCE_C_D)         0.046     0.046    G_TR[0].u_tr/G_U[0].G_D[10].u_d/divisor_reg[41]
+  -------------------------------------------------------------------
+                         required time                         -0.046    
+                         arrival time                           0.110    
+  -------------------------------------------------------------------
+                         slack                                  0.064    
+
+Slack (MET) :             0.064ns  (arrival time - required time)
+  Source:                 G_TR[0].u_tr/dleak_reg[0][11][33]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            G_TR[0].u_tr/G_U[0].G_D[11].u_d/divisor_reg[33]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.110ns  (logic 0.056ns (50.909%)  route 0.054ns (49.091%))
+  Logic Levels:           1  (CARRY8=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=361406, unset)       0.000     0.000    G_TR[0].u_tr/clk
+                         FDRE                                         r  G_TR[0].u_tr/dleak_reg[0][11][33]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.038     0.038 r  G_TR[0].u_tr/dleak_reg[0][11][33]/Q
+                         net (fo=1, unplaced)         0.047     0.085    G_TR[0].u_tr/G_U[0].G_D[11].u_d/leakage[33]
+                                                                      r  G_TR[0].u_tr/G_U[0].G_D[11].u_d/divisor_reg[39]_i_1__10/S[1]
+                         CARRY8 (Prop_CARRY8_S[1]_O[1])
+                                                      0.018     0.103 r  G_TR[0].u_tr/G_U[0].G_D[11].u_d/divisor_reg[39]_i_1__10/O[1]
+                         net (fo=2, unplaced)         0.007     0.110    G_TR[0].u_tr/G_U[0].G_D[11].u_d/den0[33]
+                         FDCE                                         r  G_TR[0].u_tr/G_U[0].G_D[11].u_d/divisor_reg[33]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=361406, unset)       0.000     0.000    G_TR[0].u_tr/G_U[0].G_D[11].u_d/clk
+                         FDCE                                         r  G_TR[0].u_tr/G_U[0].G_D[11].u_d/divisor_reg[33]/C
+                         clock pessimism              0.000     0.000    
+                         FDCE (Hold_FDCE_C_D)         0.046     0.046    G_TR[0].u_tr/G_U[0].G_D[11].u_d/divisor_reg[33]
+  -------------------------------------------------------------------
+                         required time                         -0.046    
+                         arrival time                           0.110    
+  -------------------------------------------------------------------
+                         slack                                  0.064    
+
+
+
+
