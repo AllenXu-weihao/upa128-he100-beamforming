@@ -1,0 +1,38 @@
+[
+  {
+    "it_time": 2,
+    "samples": 1179648,
+    "min": -3,
+    "max": 3,
+    "negative_rail": 0,
+    "positive_rail": 0,
+    "rail_rate": 0.0
+  },
+  {
+    "it_time": 4,
+    "samples": 1179648,
+    "min": -5,
+    "max": 5,
+    "negative_rail": 0,
+    "positive_rail": 0,
+    "rail_rate": 0.0
+  },
+  {
+    "it_time": 6,
+    "samples": 1179648,
+    "min": -8,
+    "max": 7,
+    "negative_rail": 1,
+    "positive_rail": 110,
+    "rail_rate": 9.409586588541667e-05
+  },
+  {
+    "it_time": 8,
+    "samples": 1179648,
+    "min": -8,
+    "max": 7,
+    "negative_rail": 457,
+    "positive_rail": 1155,
+    "rail_rate": 0.0013665093315972222
+  }
+]

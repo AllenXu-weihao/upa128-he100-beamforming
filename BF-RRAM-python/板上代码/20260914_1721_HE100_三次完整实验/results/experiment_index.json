@@ -1,0 +1,230 @@
+{
+  "generated_at": "2026-09-14T17:22:44.010057",
+  "record_count": 32,
+  "records": [
+    {
+      "stage": "results",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_03/05_final_results/final_comparison.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_03/05_final_results",
+      "modified_at": "2026-09-14T17:20:46.299998",
+      "bytes": 3943
+    },
+    {
+      "stage": "results",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_03/04_slnr/selection.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_03/04_slnr",
+      "modified_at": "2026-09-14T17:20:46.291998",
+      "bytes": 3943
+    },
+    {
+      "stage": "results",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_02/05_final_results/final_comparison.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_02/05_final_results",
+      "modified_at": "2026-09-14T17:20:30.903998",
+      "bytes": 3953
+    },
+    {
+      "stage": "results",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_02/04_slnr/selection.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_02/04_slnr",
+      "modified_at": "2026-09-14T17:20:30.895998",
+      "bytes": 3953
+    },
+    {
+      "stage": "results",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_01/05_final_results/final_comparison.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_01/05_final_results",
+      "modified_at": "2026-09-14T17:20:15.315998",
+      "bytes": 3965
+    },
+    {
+      "stage": "results",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_01/04_slnr/selection.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_01/04_slnr",
+      "modified_at": "2026-09-14T17:20:15.311998",
+      "bytes": 3965
+    },
+    {
+      "stage": "results",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/01_weight/20260914_165022_571136_full_resident_program_c480/04_compare/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/01_weight/20260914_165022_571136_full_resident_program_c480/04_compare",
+      "modified_at": "2026-09-14T17:14:37.383998",
+      "bytes": 5494
+    },
+    {
+      "stage": "results",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/00_backfilled/20260914_161501_final_confirmation/05_final_results/final_comparison.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/00_backfilled/20260914_161501_final_confirmation/05_final_results",
+      "modified_at": "2026-09-14T16:16:36.288000",
+      "bytes": 1541
+    },
+    {
+      "stage": "results",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/00_backfilled/20260914_161500_full_pipeline_original/05_final_results/final_comparison.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/00_backfilled/20260914_161500_full_pipeline_original/05_final_results",
+      "modified_at": "2026-09-14T16:16:36.288000",
+      "bytes": 1492
+    },
+    {
+      "stage": "region_calibration",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/region_calibration/20260911_085318_049761_matched_input_probe/adaptive_stability_20260911_085955_697589/final_confirmation/result.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/region_calibration/20260911_085318_049761_matched_input_probe/adaptive_stability_20260911_085955_697589/final_confirmation",
+      "modified_at": "2026-09-11T09:04:16.027963",
+      "bytes": 1007
+    },
+    {
+      "stage": "region_calibration",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/region_calibration/20260911_085318_049761_matched_input_probe/adaptive_stability_20260911_085955_697589/result.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/region_calibration/20260911_085318_049761_matched_input_probe/adaptive_stability_20260911_085955_697589",
+      "modified_at": "2026-09-11T09:00:38.307963",
+      "bytes": 2995
+    },
+    {
+      "stage": "region_calibration",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/region_calibration/20260911_085318_049761_matched_input_probe/adaptive_20260911_085746_025782/result.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/region_calibration/20260911_085318_049761_matched_input_probe/adaptive_20260911_085746_025782",
+      "modified_at": "2026-09-11T08:58:02.207963",
+      "bytes": 1419
+    },
+    {
+      "stage": "region_calibration",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/region_calibration/20260911_085318_049761_matched_input_probe/result.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/region_calibration/20260911_085318_049761_matched_input_probe",
+      "modified_at": "2026-09-11T08:54:55.087964",
+      "bytes": 1659
+    },
+    {
+      "stage": "region_calibration",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/region_calibration/20260911_084906_211219_independent_umi/result.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/region_calibration/20260911_084906_211219_independent_umi",
+      "modified_at": "2026-09-11T08:50:10.471964",
+      "bytes": 1652
+    },
+    {
+      "stage": "full_resident_adaptive",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/full_resident_adaptive/20260911_053048_894349_margin0.250/converged_supplement_20260911_055129_502372/result.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/full_resident_adaptive/20260911_053048_894349_margin0.250/converged_supplement_20260911_055129_502372",
+      "modified_at": "2026-09-11T05:51:33.527968",
+      "bytes": 811
+    },
+    {
+      "stage": "full_resident_adaptive",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/full_resident_adaptive/20260911_053048_894349_margin0.250/result.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/full_resident_adaptive/20260911_053048_894349_margin0.250",
+      "modified_at": "2026-09-11T05:44:33.875968",
+      "bytes": 1472
+    },
+    {
+      "stage": "full_pipeline",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/full_pipeline/20260911_041250_256326_endpoint_full128/05_adaptive_slnr/20260911_051346_384641_margin0.250/result.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/full_pipeline/20260911_041250_256326_endpoint_full128/05_adaptive_slnr/20260911_051346_384641_margin0.250",
+      "modified_at": "2026-09-11T05:26:14.775969",
+      "bytes": 1373
+    },
+    {
+      "stage": "full_pipeline",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/full_pipeline/20260911_041250_256326_endpoint_full128/04_slnr/selection.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/full_pipeline/20260911_041250_256326_endpoint_full128/04_slnr",
+      "modified_at": "2026-09-11T04:37:57.807970",
+      "bytes": 1094
+    },
+    {
+      "stage": "stage2_readout",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_040206_586543_random_cal/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_040206_586543_random_cal",
+      "modified_at": "2026-09-11T04:03:24.859971",
+      "bytes": 316
+    },
+    {
+      "stage": "stage2_readout",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_040014_875081_large_cal/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_040014_875081_large_cal",
+      "modified_at": "2026-09-11T04:00:47.115971",
+      "bytes": 8608
+    },
+    {
+      "stage": "stage2_readout",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_035651_263930_antipodal/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_035651_263930_antipodal",
+      "modified_at": "2026-09-11T03:57:30.539971",
+      "bytes": 931
+    },
+    {
+      "stage": "stage2_readout",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_035227_307656_complex64/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_035227_307656_complex64",
+      "modified_at": "2026-09-11T03:52:48.351971",
+      "bytes": 1116
+    },
+    {
+      "stage": "stage2_readout",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_034907_327318_adc_rails/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_034907_327318_adc_rails",
+      "modified_at": "2026-09-11T03:49:10.127971",
+      "bytes": 3557
+    },
+    {
+      "stage": "stage2_readout",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_034405_468433_seg_sweep/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_034405_468433_seg_sweep",
+      "modified_at": "2026-09-11T03:44:17.715972",
+      "bytes": 3075
+    },
+    {
+      "stage": "stage2_readout",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_034206_879641_it9_12/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_034206_879641_it9_12",
+      "modified_at": "2026-09-11T03:42:09.987972",
+      "bytes": 8988
+    },
+    {
+      "stage": "stage2_readout",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_033903_657629_it_sweep/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260911_033903_657629_it_sweep",
+      "modified_at": "2026-09-11T03:39:11.239972",
+      "bytes": 67409
+    },
+    {
+      "stage": "stage2_readout",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/ret_mode_inspection/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/ret_mode_inspection",
+      "modified_at": "2026-09-11T03:35:51.839972",
+      "bytes": 1544
+    },
+    {
+      "stage": "stage2_readout",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260910_105826_006927/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/stage2_readout/20260910_105826_006927",
+      "modified_at": "2026-09-10T10:58:28.275997",
+      "bytes": 4491
+    },
+    {
+      "stage": "weight_actually",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/weight_actually/20260910_101825_882097_chip1_endpoint_Nt128_Nc128_W2_c480/04_target_vs_actual/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/weight_actually/20260910_101825_882097_chip1_endpoint_Nt128_Nc128_W2_c480/04_target_vs_actual",
+      "modified_at": "2026-09-10T10:43:11.671998",
+      "bytes": 2267
+    },
+    {
+      "stage": "weight_actually",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/weight_actually/20260910_095427_939348_chip1_endpoint_Nt128_Nc128_W2_c240/04_target_vs_actual/report.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/weight_actually/20260910_095427_939348_chip1_endpoint_Nt128_Nc128_W2_c240/04_target_vs_actual",
+      "modified_at": "2026-09-10T10:08:04.663999",
+      "bytes": 2263
+    },
+    {
+      "stage": "weight_actually",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/weight_actually/20260910_093329_chip1_n128_w2_program/04_target_vs_actual/verification.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/weight_actually/20260910_093329_chip1_n128_w2_program/04_target_vs_actual",
+      "modified_at": "2026-09-10T09:35:08.888000",
+      "bytes": 8634
+    },
+    {
+      "stage": "experiments",
+      "report": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/experiments/rram_mvm_accuracy/01_weight/20260910_081745_chip1_n128_w2_program/verification.json",
+      "run_directory": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/experiments/rram_mvm_accuracy/01_weight/20260910_081745_chip1_n128_w2_program",
+      "modified_at": "2026-09-10T08:19:28.327983",
+      "bytes": 7549
+    }
+  ]
+}

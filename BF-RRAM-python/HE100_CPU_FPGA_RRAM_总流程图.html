@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HE-100 波束赋形：CPU / FPGA / RRAM 总流程图</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1020; --panel:#111a30; --line:#94a3b8; --text:#e8eefc; --muted:#aab7ce; --cpu:#2563eb; --fpga:#7c3aed; --rram:#059669; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:radial-gradient(circle at 20% 0,#182446 0,var(--bg) 38%); color:var(--text); font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; }
+    header { padding:28px 30px 10px; max-width:1600px; margin:auto; }
+    h1 { margin:0 0 8px; font-size:clamp(22px,3vw,38px); }
+    .sub { color:var(--muted); line-height:1.7; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-top:15px; }
+    button { border:1px solid #415171; background:#17233e; color:var(--text); border-radius:8px; padding:7px 13px; cursor:pointer; }
+    button:hover { background:#223252; }
+    .viewport { overflow:auto; padding:18px 24px 38px; }
+    #diagram { width:1480px; margin:auto; transform-origin:top center; transition:transform .15s ease; }
+    .lanes { display:grid; grid-template-columns:1.12fr .95fr .92fr; gap:20px; align-items:stretch; }
+    .lane { border:2px solid; border-radius:18px; padding:18px; min-height:620px; background:rgba(17,26,48,.88); box-shadow:0 18px 48px #0006; }
+    .cpu { border-color:var(--cpu); } .fpga { border-color:var(--fpga); } .rram { border-color:var(--rram); }
+    .lane h2 { margin:0 0 5px; font-size:24px; }
+    .role { color:var(--muted); font-size:14px; margin-bottom:17px; }
+    .step { position:relative; border:1px solid #415171; border-left:6px solid; border-radius:12px; padding:12px 14px; margin:0 0 24px; background:#15213b; line-height:1.55; }
+    .cpu .step { border-left-color:var(--cpu); } .fpga .step { border-left-color:var(--fpga); } .rram .step { border-left-color:var(--rram); }
+    .step:not(:last-child)::after { content:"↓"; position:absolute; left:50%; bottom:-25px; color:var(--line); font-size:20px; }
+    .tag { display:inline-block; font:700 12px ui-monospace,monospace; padding:2px 7px; border-radius:99px; background:#273651; margin-bottom:5px; }
+    .bridge { margin:20px 0; border:1px dashed #60708e; border-radius:14px; padding:15px 18px; background:#101a30; }
+    .bridge h3 { margin:0 0 10px; }
+    .calls { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .call { text-align:center; padding:10px; border-radius:9px; background:#1b2946; font-family:ui-monospace,Consolas,monospace; }
+    .result { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+    .card { border-radius:12px; padding:15px; background:#131e35; border-top:4px solid; line-height:1.6; }
+    .card:nth-child(1){border-color:var(--cpu)} .card:nth-child(2){border-color:var(--fpga)} .card:nth-child(3){border-color:var(--rram)}
+    .warn { margin-top:14px; padding:13px 16px; border-left:5px solid #f59e0b; background:#39290f; color:#fde7b0; border-radius:8px; }
+    code { color:#bfdbfe; }
+    @media(max-width:900px){ #diagram{width:1120px}.lanes{grid-template-columns:1fr 1fr 1fr}.calls{grid-template-columns:1fr 1fr} }
+    @media print { body{background:white;color:#111}.viewport{overflow:visible}#diagram{transform:none!important}.lane,.bridge,.card{background:white;box-shadow:none;color:#111}.toolbar{display:none}.sub,.role{color:#444} }
+  </style>
+</head>
+<body>
+<header>
+  <h1>HE-100 波束赋形异构执行总流程</h1>
+  <div class="sub">基于板上 <code>BF_Memristor.py</code>、<code>sdk_array_newsystem.py</code>、<code>base_api.py</code> 的真实调用链。蓝色为 ARM CPU，紫色为 FPGA PL/驱动，绿色为 RRAM。</div>
+  <div class="toolbar"><button onclick="zoom(-.1)">缩小</button><button onclick="zoom(.1)">放大</button><button onclick="resetZoom()">恢复 100%</button><button onclick="window.print()">打印 / 导出 PDF</button><span id="z" class="sub">100%</span></div>
+</header>
+<main class="viewport">
+  <div id="diagram">
+    <section class="lanes">
+      <div class="lane cpu">
+        <h2>ARM CPU</h2><div class="role">Python 3.8.15 + NumPy：算法和任务调度</div>
+        <div class="step"><span class="tag">CPU-1</span><br>生成 UMi 信道 <b>H</b> 和 DFT 码本 <b>F</b></div>
+        <div class="step"><span class="tag">CPU-2</span><br>复数量化：<b>H → Hr/Hi</b>，<b>F → Fr/Fi</b><br>计算 Sh、Scb</div>
+        <div class="step"><span class="tag">CPU-3</span><br>调用 <code>set_weight_int4</code>，安排 Fr/Fi 阵列地址</div>
+        <div class="step"><span class="tag">CPU-4</span><br>调用四次实数 <code>calculate</code>；切片时由 NumPy 累加各 tile</div>
+        <div class="step"><span class="tag">CPU-5</span><br>复数重组：<br>mac_r = HrFr − HiFi<br>mac_i = HrFi + HiFr</div>
+        <div class="step"><span class="tag">CPU-6</span><br>|HF|²、noise_int、Q16 SLNR、初选8用户、assign_codes、<b>swap_pass=1</b></div>
+        <div class="step"><span class="tag">CPU-7</span><br>sum-rate、打印及 NPY/CSV/PNG 输出</div>
+      </div>
+      <div class="lane fpga">
+        <h2>FPGA PL + 底层驱动</h2><div class="role">RRAM 控制器、外围时序与数据搬运</div>
+        <div class="step"><span class="tag">PL-1</span><br>PYNQ MMIO：控制区 <code>0xA0000000</code><br>BRAM 窗口 <code>0xB0010000</code></div>
+        <div class="step"><span class="tag">PL-2</span><br>片选 <code>chip_id=1</code>、行列地址、操作码和状态控制</div>
+        <div class="step"><span class="tag">PL-3</span><br>产生 SET / RESET / FORM / READ 写权重流程，<code>prog_cycle=40</code></div>
+        <div class="step"><span class="tag">PL-4</span><br>配置积分时间、WL 前后沿、控制延迟；接收 int8 输入和 <code>expand_mode=1</code></div>
+        <div class="step"><span class="tag">PL-5</span><br>驱动 DAC、WL/BL/SL，启动阵列积分并采集 ADC</div>
+        <div class="step"><span class="tag">PL-6</span><br>通过驱动返回每列 int32 结果给 ARM</div>
+      </div>
+      <div class="lane rram">
+        <h2>RRAM 阵列</h2><div class="role">int4 权重物理存储 + 模拟点积</div>
+        <div class="step"><span class="tag">RRAM-1</span><br>2T2R/差分电导保存 Fr：<br>行 0…Nt−1，值域 −8…7</div>
+        <div class="step"><span class="tag">RRAM-2</span><br>另一窗口保存 Fi：<br>行 Nt…2Nt−1，值域 −8…7</div>
+        <div class="step"><span class="tag">RRAM-3</span><br>输入映射为行电压；电导阵列并行产生列电流</div>
+        <div class="step"><span class="tag">RRAM-4</span><br>完成实数模拟 MVM：<br>HrFr、HiFi、HrFi 或 HiFr</div>
+        <div class="step"><span class="tag">RRAM-5</span><br>列电流由外围 ADC 量化后交回 FPGA</div>
+      </div>
+    </section>
+
+    <section class="bridge">
+      <h3>复数 H×F 被拆成四次 RRAM 实数 MVM</h3>
+      <div class="calls"><div class="call">Hr @ Fr</div><div class="call">Hi @ Fi</div><div class="call">Hr @ Fi</div><div class="call">Hi @ Fr</div></div>
+    </section>
+
+    <section class="result">
+      <div class="card"><b>CPU 做算法</b><br>生成、量化、复数组合、平方、SLNR、码字分配和 swap。</div>
+      <div class="card"><b>FPGA 做控制</b><br>地址、时序、输入输出、DAC/ADC 和 RRAM 操作控制。</div>
+      <div class="card"><b>RRAM 做乘加</b><br>保存 int4 权重，利用电导和列电流完成模拟实数点积。</div>
+    </section>
+    <div class="warn"><b>证据边界：</b><code>ElememDev_CalcArray()</code> 位于闭源 <code>libBaseApi.so</code>。位展开、符号处理和移位累加的逐拍归属无法仅凭现有 Python 精确拆开，应标为“FPGA PL 与底层 C 驱动协同”；不能直接宣称全部在 PL。</div>
+  </div>
+</main>
+<script>
+  let scale=1; const d=document.getElementById('diagram'), z=document.getElementById('z');
+  function render(){ d.style.transform=`scale(${scale})`; d.style.marginBottom=`${(scale-1)*760}px`; z.textContent=Math.round(scale*100)+'%'; }
+  function zoom(v){ scale=Math.max(.5,Math.min(1.5,scale+v)); render(); }
+  function resetZoom(){ scale=1; render(); }
+</script>
+</body>
+</html>

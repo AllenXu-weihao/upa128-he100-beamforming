@@ -1,0 +1,94 @@
+{
+  "Fr0": {
+    "cell_error_rate": 0.079345703125,
+    "pair_error_rate": 0.1507568359375,
+    "readback_count": 3,
+    "individual_reads": [
+      {
+        "read_index": 1,
+        "cell_error_rate": 0.090576171875,
+        "pair_error_rate": 0.171630859375
+      },
+      {
+        "read_index": 2,
+        "cell_error_rate": 0.09161376953125,
+        "pair_error_rate": 0.1727294921875
+      },
+      {
+        "read_index": 3,
+        "cell_error_rate": 0.0914306640625,
+        "pair_error_rate": 0.17431640625
+      }
+    ]
+  },
+  "Fi0": {
+    "cell_error_rate": 0.0709228515625,
+    "pair_error_rate": 0.1353759765625,
+    "readback_count": 3,
+    "individual_reads": [
+      {
+        "read_index": 1,
+        "cell_error_rate": 0.08209228515625,
+        "pair_error_rate": 0.1553955078125
+      },
+      {
+        "read_index": 2,
+        "cell_error_rate": 0.08331298828125,
+        "pair_error_rate": 0.1566162109375
+      },
+      {
+        "read_index": 3,
+        "cell_error_rate": 0.0845947265625,
+        "pair_error_rate": 0.160400390625
+      }
+    ]
+  },
+  "Fr1": {
+    "cell_error_rate": 0.093505859375,
+    "pair_error_rate": 0.1781005859375,
+    "readback_count": 3,
+    "individual_reads": [
+      {
+        "read_index": 1,
+        "cell_error_rate": 0.105712890625,
+        "pair_error_rate": 0.19873046875
+      },
+      {
+        "read_index": 2,
+        "cell_error_rate": 0.10528564453125,
+        "pair_error_rate": 0.1971435546875
+      },
+      {
+        "read_index": 3,
+        "cell_error_rate": 0.1060791015625,
+        "pair_error_rate": 0.19970703125
+      }
+    ]
+  },
+  "Fi1": {
+    "cell_error_rate": 0.07208251953125,
+    "pair_error_rate": 0.1380615234375,
+    "readback_count": 3,
+    "individual_reads": [
+      {
+        "read_index": 1,
+        "cell_error_rate": 0.0821533203125,
+        "pair_error_rate": 0.1566162109375
+      },
+      {
+        "read_index": 2,
+        "cell_error_rate": 0.08502197265625,
+        "pair_error_rate": 0.16162109375
+      },
+      {
+        "read_index": 3,
+        "cell_error_rate": 0.08380126953125,
+        "pair_error_rate": 0.159912109375
+      }
+    ]
+  },
+  "worst_pair_error_rate": 0.1781005859375,
+  "maximum_allowed_pair_error_rate": 0.1,
+  "weight_preflight_pass": false,
+  "continued_despite_warning": true
+}

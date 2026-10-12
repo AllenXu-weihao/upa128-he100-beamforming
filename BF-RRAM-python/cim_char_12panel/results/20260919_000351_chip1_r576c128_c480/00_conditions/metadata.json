@@ -1,0 +1,21 @@
+{
+  "chip_id": 1,
+  "addr": [
+    0,
+    0,
+    576,
+    128
+  ],
+  "prog_cycle": 480,
+  "operating": {
+    "it_time": 8,
+    "peak": 32
+  },
+  "row_chunk_frozen": 8,
+  "adc_cal_en": 0,
+  "seed": 20260923,
+  "no_program": false,
+  "phase": "all",
+  "started_at": "2026-09-19T00:03:51.564570",
+  "note": "full chip_id=1 576x128 random ternary; overwrites 20260915 codebook"
+}

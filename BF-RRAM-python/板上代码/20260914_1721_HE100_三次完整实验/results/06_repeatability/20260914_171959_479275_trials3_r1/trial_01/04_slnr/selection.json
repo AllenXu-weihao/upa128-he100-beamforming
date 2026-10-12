@@ -1,0 +1,164 @@
+{
+  "primary_metric": "sum_rate_bps_per_hz",
+  "cpu_gold_sum_rate_bps_per_hz": 38.22172951149455,
+  "rram_sum_rate_bps_per_hz": 35.858004211175285,
+  "sum_rate_signed_error_bps_per_hz": -2.363725300319267,
+  "sum_rate_absolute_error_bps_per_hz": 2.363725300319267,
+  "sum_rate_signed_error_pct": -6.184244749072424,
+  "sum_rate_relative_error_pct": 6.184244749072424,
+  "sum_rate_degradation_pct": 6.184244749072424,
+  "sum_rate_tolerance_pct": 5.0,
+  "sum_rate_close_to_gold": false,
+  "sum_rate_performance_pass": false,
+  "sum_rate_pass": false,
+  "final_acceptance": "FAIL",
+  "final_acceptance_basis": "sum_rate_degradation_not_over_tolerance",
+  "pair_overlap": 4,
+  "pair_total": 8,
+  "exact_pair_match": false,
+  "pair_match_role": "diagnostic_only_not_final_acceptance",
+  "trial": 1,
+  "completed_at": "2026-09-14T17:20:15.308627",
+  "cpu_users": [
+    14,
+    13,
+    15,
+    5,
+    7,
+    8,
+    0,
+    12
+  ],
+  "cpu_codes": [
+    52,
+    124,
+    13,
+    50,
+    79,
+    108,
+    22,
+    0
+  ],
+  "cpu_slnr_score": 44.832206540313074,
+  "rram_users": [
+    14,
+    8,
+    5,
+    15,
+    7,
+    4,
+    1,
+    6
+  ],
+  "rram_codes": [
+    52,
+    109,
+    50,
+    13,
+    79,
+    81,
+    23,
+    43
+  ],
+  "rram_slnr_score": 39.74547847170629,
+  "mvm_metrics": {
+    "complex_nrmse": 0.22048998983354443,
+    "complex_correlation": 0.9770925181832709,
+    "power_correlation": 0.9985969925145255,
+    "top1_code_agreement": 0.9375
+  },
+  "weight_preflight": {
+    "Fr0": {
+      "cell_error_rate": 0.079345703125,
+      "pair_error_rate": 0.1507568359375,
+      "readback_count": 3,
+      "individual_reads": [
+        {
+          "read_index": 1,
+          "cell_error_rate": 0.090576171875,
+          "pair_error_rate": 0.171630859375
+        },
+        {
+          "read_index": 2,
+          "cell_error_rate": 0.09161376953125,
+          "pair_error_rate": 0.1727294921875
+        },
+        {
+          "read_index": 3,
+          "cell_error_rate": 0.0914306640625,
+          "pair_error_rate": 0.17431640625
+        }
+      ]
+    },
+    "Fi0": {
+      "cell_error_rate": 0.0709228515625,
+      "pair_error_rate": 0.1353759765625,
+      "readback_count": 3,
+      "individual_reads": [
+        {
+          "read_index": 1,
+          "cell_error_rate": 0.08209228515625,
+          "pair_error_rate": 0.1553955078125
+        },
+        {
+          "read_index": 2,
+          "cell_error_rate": 0.08331298828125,
+          "pair_error_rate": 0.1566162109375
+        },
+        {
+          "read_index": 3,
+          "cell_error_rate": 0.0845947265625,
+          "pair_error_rate": 0.160400390625
+        }
+      ]
+    },
+    "Fr1": {
+      "cell_error_rate": 0.093505859375,
+      "pair_error_rate": 0.1781005859375,
+      "readback_count": 3,
+      "individual_reads": [
+        {
+          "read_index": 1,
+          "cell_error_rate": 0.105712890625,
+          "pair_error_rate": 0.19873046875
+        },
+        {
+          "read_index": 2,
+          "cell_error_rate": 0.10528564453125,
+          "pair_error_rate": 0.1971435546875
+        },
+        {
+          "read_index": 3,
+          "cell_error_rate": 0.1060791015625,
+          "pair_error_rate": 0.19970703125
+        }
+      ]
+    },
+    "Fi1": {
+      "cell_error_rate": 0.07208251953125,
+      "pair_error_rate": 0.1380615234375,
+      "readback_count": 3,
+      "individual_reads": [
+        {
+          "read_index": 1,
+          "cell_error_rate": 0.0821533203125,
+          "pair_error_rate": 0.1566162109375
+        },
+        {
+          "read_index": 2,
+          "cell_error_rate": 0.08502197265625,
+          "pair_error_rate": 0.16162109375
+        },
+        {
+          "read_index": 3,
+          "cell_error_rate": 0.08380126953125,
+          "pair_error_rate": 0.159912109375
+        }
+      ]
+    },
+    "worst_pair_error_rate": 0.1781005859375,
+    "maximum_allowed_pair_error_rate": 0.1,
+    "weight_preflight_pass": false,
+    "continued_despite_warning": true
+  }
+}

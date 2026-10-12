@@ -1,0 +1,2 @@
+trial_count,all_trials_pass,rram_sum_rate_mean_bps_per_hz,rram_sum_rate_std_bps_per_hz,rram_sum_rate_min_bps_per_hz,rram_sum_rate_max_bps_per_hz,cpu_reference_sum_rate_bps_per_hz,pair_overlaps,completed_at
+3,False,36.88909774720523,1.372607721506751,35.858004211175285,38.828973313524116,38.22172951149455,"[4, 6, 1]",2026-09-14T17:20:46.312520

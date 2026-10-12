@@ -1,0 +1,78 @@
+{
+  "sum_rate_bps_per_hz": 37.57396774305803,
+  "beamformer_frobenius_power": 8.000000000000004,
+  "per_stream": [
+    {
+      "stream": 1,
+      "user_zero_based": 14,
+      "code_zero_based": 52,
+      "signal_power": 1.0034302967107162e-10,
+      "interference_power": 5.0575770408599275e-12,
+      "sinr": 9.918042387739703,
+      "rate_bps_per_hz": 3.448642298152581
+    },
+    {
+      "stream": 2,
+      "user_zero_based": 8,
+      "code_zero_based": 109,
+      "signal_power": 1.4760935185101072e-10,
+      "interference_power": 6.314434230906708e-12,
+      "sinr": 12.977697667326211,
+      "rate_bps_per_hz": 3.8050548420476944
+    },
+    {
+      "stream": 3,
+      "user_zero_based": 5,
+      "code_zero_based": 50,
+      "signal_power": 1.3458280536604708e-09,
+      "interference_power": 1.432649026702938e-11,
+      "sinr": 69.4221971916587,
+      "rate_bps_per_hz": 6.137958335267316
+    },
+    {
+      "stream": 4,
+      "user_zero_based": 15,
+      "code_zero_based": 13,
+      "signal_power": 4.097294477475605e-09,
+      "interference_power": 8.547521592213959e-12,
+      "sinr": 301.11299613007094,
+      "rate_bps_per_hz": 8.238944436234227
+    },
+    {
+      "stream": 5,
+      "user_zero_based": 7,
+      "code_zero_based": 79,
+      "signal_power": 6.842749602649138e-10,
+      "interference_power": 7.495819846990215e-12,
+      "sinr": 54.50017256528684,
+      "rate_bps_per_hz": 5.794420352092385
+    },
+    {
+      "stream": 6,
+      "user_zero_based": 4,
+      "code_zero_based": 81,
+      "signal_power": 3.7469426928962057e-10,
+      "interference_power": 2.0302228757784648e-11,
+      "sinr": 14.773919460995135,
+      "rate_bps_per_hz": 3.9794692765353914
+    },
+    {
+      "stream": 7,
+      "user_zero_based": 0,
+      "code_zero_based": 22,
+      "signal_power": 1.5851994088264938e-10,
+      "interference_power": 5.9580220492377515e-12,
+      "sinr": 14.387796515802398,
+      "rate_bps_per_hz": 3.943714751938675
+    },
+    {
+      "stream": 8,
+      "user_zero_based": 13,
+      "code_zero_based": 124,
+      "signal_power": 1.9347021354381325e-11,
+      "interference_power": 2.0115284434056095e-13,
+      "sinr": 3.677583640725873,
+      "rate_bps_per_hz": 2.225763450789754
+    }
+  ]
+}

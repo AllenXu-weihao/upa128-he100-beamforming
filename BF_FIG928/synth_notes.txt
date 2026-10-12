@@ -1,0 +1,7 @@
+codebook |F| alphabet = {1, sqrt(2)}; this fit has no exact zeros
+K=1 code 40  DFT-rho=1.0000  s=(1+0j)  |x| levels [1.4142]
+K=2 codes (24, 40)  s=((1+1j), (1+1j))  |x| levels [1.4142, 3.1623]
+a  K=1 CPU codebook NRMSE=0.0000  CPU
+b  K=2 CPU search NRMSE=0.0000  CPU
+c  K=8 QPSK RRAM mapped NRMSE=0.1466  RRAM mapped
+d  K=8 16QAM F_eff@s NRMSE=0.1313  F_eff recon

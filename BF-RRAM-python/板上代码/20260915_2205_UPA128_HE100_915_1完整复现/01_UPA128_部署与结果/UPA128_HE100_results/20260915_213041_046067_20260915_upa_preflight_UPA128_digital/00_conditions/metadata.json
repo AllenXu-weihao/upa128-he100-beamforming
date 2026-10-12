@@ -1,0 +1,110 @@
+{
+  "status": "complete",
+  "started_at": "2026-09-15T21:30:41.053697",
+  "version": "UPA128_HE100_20260915",
+  "run_label": "20260915_upa_preflight",
+  "mode": "digital",
+  "script_sha256": "9f0f3b33175023a49f932d785fa7e1d6f05e395c2fbf2011cd065a3e1a2ced28",
+  "expected_matlab_sha256": "d2d22da9c931788983d36720a1f66d47e4442c1418dbf66930cd78e213316d09",
+  "actual_adjacent_matlab_sha256": "d2d22da9c931788983d36720a1f66d47e4442c1418dbf66930cd78e213316d09",
+  "chip_id": 1,
+  "query_addresses": {
+    "Fr0": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "Fi0": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "Fr1": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "Fi1": [
+      384,
+      0,
+      128,
+      128
+    ]
+  },
+  "precoder_addresses": {
+    "Wr0": [
+      512,
+      0,
+      8,
+      128
+    ],
+    "Wi0": [
+      520,
+      0,
+      8,
+      128
+    ],
+    "Wr1": [
+      528,
+      0,
+      8,
+      128
+    ],
+    "Wi1": [
+      536,
+      0,
+      8,
+      128
+    ]
+  },
+  "parameters": {
+    "execute": false,
+    "run_label": "20260915_upa_preflight",
+    "output_root": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/UPA128_20260915/UPA128_HE100_results",
+    "codebook_cache": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/UPA128_20260915/UPA128_ADCB_cache_20260915.npz",
+    "refit_codebook": false,
+    "chip_id": 1,
+    "prog_cycle": 480,
+    "max_program_attempts": 3,
+    "weight_readbacks": 3,
+    "positive_threshold": 10,
+    "zero_threshold": 5,
+    "grade_a_tolerance": 1,
+    "grade_b_tolerance": 2,
+    "max_logical_fail_rate": 0.01,
+    "max_clear_wrong_rate": 0.001,
+    "max_weight_nrmse": 0.03,
+    "min_grade_b_rate": 0.99,
+    "it_time": 8,
+    "seg_h": 8,
+    "read_repeats": 2,
+    "batch_size": 128,
+    "query_trials": 3,
+    "calibration_train_samples": 160,
+    "calibration_validation_samples": 80,
+    "calibration_amplitudes": [
+      8,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      120
+    ],
+    "pilot_block_repeats": 8,
+    "precoding_trials": 3,
+    "precoding_amplitudes": [
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "seed": 20260915
+  },
+  "completed_at": "2026-09-15T21:30:45.500014"
+}

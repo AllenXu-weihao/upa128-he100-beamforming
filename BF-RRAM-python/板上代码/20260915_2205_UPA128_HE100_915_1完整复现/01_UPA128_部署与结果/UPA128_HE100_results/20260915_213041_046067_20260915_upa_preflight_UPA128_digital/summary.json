@@ -1,0 +1,69 @@
+{
+  "status": "digital_complete",
+  "digital_reference": {
+    "version": "UPA128_HE100_20260915",
+    "matlab_source_sha256": "d2d22da9c931788983d36720a1f66d47e4442c1418dbf66930cd78e213316d09",
+    "configuration": {
+      "horizontal": 16,
+      "vertical": 8,
+      "antennas": 128,
+      "codewords": 128,
+      "visible_codewords": 93,
+      "candidate_users": 16,
+      "selected_streams": 8,
+      "carrier_hz": 3500000000.0,
+      "bandwidth_hz": 20000000.0,
+      "noise_w": 6.324555320336759e-13,
+      "p_stream_w": 0.125
+    },
+    "channel_scale": 9.135452693597153e-07,
+    "channel_quantization_nrmse": 0.009431658373382768,
+    "raw_mac_bits": 16,
+    "noise_power_q14": 99330,
+    "slnr_score": 34.08333339799286,
+    "slnr_saturation_count": 0,
+    "selected_users_zero_based": [
+      1,
+      3,
+      12,
+      5,
+      10,
+      2,
+      15,
+      14
+    ],
+    "selected_users_one_based": [
+      2,
+      4,
+      13,
+      6,
+      11,
+      3,
+      16,
+      15
+    ],
+    "selected_codes_zero_based": [
+      43,
+      57,
+      55,
+      66,
+      77,
+      51,
+      76,
+      70
+    ],
+    "selected_codes_one_based": [
+      44,
+      58,
+      56,
+      67,
+      78,
+      52,
+      77,
+      71
+    ],
+    "sum_rate_bps_per_hz": 32.95346172175752,
+    "qpsk_symbol_matrix_rank": 2
+  },
+  "hardware_executed": false
+}

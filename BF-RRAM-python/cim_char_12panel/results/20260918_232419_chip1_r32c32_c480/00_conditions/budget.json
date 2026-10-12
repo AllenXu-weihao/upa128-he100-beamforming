@@ -1,0 +1,24 @@
+{
+  "set_weight_int4": 1,
+  "get_weight_int4": 4,
+  "calculate": {
+    "B1_it_time": 8,
+    "B3_adc_vs_it": 4,
+    "B4_amplitude": 10,
+    "C_train_antipodal": 16,
+    "C_val_antipodal": 16,
+    "C_val_unipolar": 8
+  },
+  "calculate_total": 62,
+  "sessions": 1,
+  "wall_clock_min": "10-20",
+  "row_chunk_frozen": 8,
+  "notes": [
+    "Phase A writes once (32x32 at rows 544:576, prog_cycle=480).",
+    "ROW_CHUNK=8 is frozen inside SDK calls, not a figure axis.",
+    "B and C are --no-program.",
+    "Weights are random ternary, not Fr/Fi codebook."
+  ],
+  "probe_rows": 8,
+  "rows": 32
+}

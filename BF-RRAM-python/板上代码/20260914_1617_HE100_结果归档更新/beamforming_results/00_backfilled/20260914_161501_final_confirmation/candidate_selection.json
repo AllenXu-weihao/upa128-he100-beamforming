@@ -1,0 +1,83 @@
+{
+  "users": [
+    14,
+    8,
+    5,
+    15,
+    7,
+    4,
+    2,
+    6
+  ],
+  "codes": [
+    52,
+    109,
+    50,
+    13,
+    79,
+    81,
+    0,
+    43
+  ],
+  "score": 43.35855336399925,
+  "same_as_previous_round": true,
+  "two_consecutive_stable_rounds": true,
+  "nearest_gap": 0.9518591868377868,
+  "gap_requirement_met": true,
+  "exact_cpu_pair_overlap": 4,
+  "metrics": {
+    "complex_nrmse": 0.18509187634802363,
+    "complex_correlation": 0.9829869272291146,
+    "power_correlation": 0.9995897063341074,
+    "top1_code_agreement": 1.0
+  },
+  "physical_repeat_counts_per_user": [
+    2,
+    2,
+    12,
+    2,
+    12,
+    12,
+    10,
+    12,
+    12,
+    2,
+    2,
+    2,
+    6,
+    6,
+    12,
+    12
+  ],
+  "active_users": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    14,
+    15
+  ],
+  "cpu_users": [
+    14,
+    13,
+    15,
+    5,
+    7,
+    8,
+    0,
+    12
+  ],
+  "cpu_codes": [
+    52,
+    124,
+    13,
+    50,
+    79,
+    108,
+    22,
+    0
+  ],
+  "completed_at": "2026-09-11T09:04:16.000834"
+}

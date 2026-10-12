@@ -1,0 +1,93 @@
+{
+  "Fr0": {
+    "cell_error_rate": 0.07635498046875,
+    "pair_error_rate": 0.14599609375,
+    "readback_count": 3,
+    "individual_reads": [
+      {
+        "read_index": 1,
+        "cell_error_rate": 0.0865478515625,
+        "pair_error_rate": 0.1644287109375
+      },
+      {
+        "read_index": 2,
+        "cell_error_rate": 0.08880615234375,
+        "pair_error_rate": 0.1695556640625
+      },
+      {
+        "read_index": 3,
+        "cell_error_rate": 0.0899658203125,
+        "pair_error_rate": 0.1707763671875
+      }
+    ]
+  },
+  "Fi0": {
+    "cell_error_rate": 0.0687255859375,
+    "pair_error_rate": 0.1314697265625,
+    "readback_count": 3,
+    "individual_reads": [
+      {
+        "read_index": 1,
+        "cell_error_rate": 0.08135986328125,
+        "pair_error_rate": 0.1561279296875
+      },
+      {
+        "read_index": 2,
+        "cell_error_rate": 0.0821533203125,
+        "pair_error_rate": 0.1563720703125
+      },
+      {
+        "read_index": 3,
+        "cell_error_rate": 0.080078125,
+        "pair_error_rate": 0.1527099609375
+      }
+    ]
+  },
+  "Fr1": {
+    "cell_error_rate": 0.0830078125,
+    "pair_error_rate": 0.15673828125,
+    "readback_count": 3,
+    "individual_reads": [
+      {
+        "read_index": 1,
+        "cell_error_rate": 0.09832763671875,
+        "pair_error_rate": 0.1849365234375
+      },
+      {
+        "read_index": 2,
+        "cell_error_rate": 0.096435546875,
+        "pair_error_rate": 0.181640625
+      },
+      {
+        "read_index": 3,
+        "cell_error_rate": 0.09698486328125,
+        "pair_error_rate": 0.1834716796875
+      }
+    ]
+  },
+  "Fi1": {
+    "cell_error_rate": 0.05230712890625,
+    "pair_error_rate": 0.1009521484375,
+    "readback_count": 3,
+    "individual_reads": [
+      {
+        "read_index": 1,
+        "cell_error_rate": 0.0653076171875,
+        "pair_error_rate": 0.123046875
+      },
+      {
+        "read_index": 2,
+        "cell_error_rate": 0.06817626953125,
+        "pair_error_rate": 0.1317138671875
+      },
+      {
+        "read_index": 3,
+        "cell_error_rate": 0.0692138671875,
+        "pair_error_rate": 0.1322021484375
+      }
+    ]
+  },
+  "worst_pair_error_rate": 0.15673828125,
+  "maximum_allowed_pair_error_rate": 0.1,
+  "weight_preflight_pass": false
+}

@@ -1,0 +1,22 @@
+{
+  "before_total_power_normalization": {
+    "complex_nrmse": 0.13423639143438823,
+    "complex_correlation": 0.9910434249751319,
+    "max_absolute_error": 7.850531995984077
+  },
+  "after_total_power_normalization": {
+    "complex_nrmse": 0.13396485249625326,
+    "complex_correlation": 0.9910434249751305,
+    "max_absolute_error": 0.03766722115011878
+  },
+  "stream_input_amplitudes": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16
+  ]
+}

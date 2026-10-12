@@ -1,0 +1,21 @@
+{
+  "chip_id": 1,
+  "addr": [
+    0,
+    0,
+    64,
+    128
+  ],
+  "prog_cycle": 480,
+  "operating": {
+    "it_time": 8,
+    "peak": 32
+  },
+  "row_chunk_frozen": 8,
+  "adc_cal_en": 0,
+  "seed": 20260923,
+  "no_program": false,
+  "phase": "all",
+  "started_at": "2026-09-19T10:19:59.282818",
+  "note": "64x64 pairs (addr [0,0,64,128]), random ternary, one write"
+}

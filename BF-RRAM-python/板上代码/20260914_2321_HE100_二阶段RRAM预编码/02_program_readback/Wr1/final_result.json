@@ -1,0 +1,33 @@
+{
+  "key": "Wr1",
+  "addr": [
+    528,
+    0,
+    8,
+    128
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "mapping_success_pct_reported_by_sdk": null,
+      "cell_error_rate": 0.0400390625,
+      "pair_error_rate": 0.078125
+    },
+    {
+      "attempt": 2,
+      "mapping_success_pct_reported_by_sdk": null,
+      "cell_error_rate": 0.03125,
+      "pair_error_rate": 0.060546875
+    },
+    {
+      "attempt": 3,
+      "mapping_success_pct_reported_by_sdk": null,
+      "cell_error_rate": 0.01953125,
+      "pair_error_rate": 0.0390625
+    }
+  ],
+  "final_pair_error_rate": 0.0390625,
+  "target_pair_error_rate": 0.05,
+  "hard_pair_error_rate": 0.1,
+  "pass": true
+}

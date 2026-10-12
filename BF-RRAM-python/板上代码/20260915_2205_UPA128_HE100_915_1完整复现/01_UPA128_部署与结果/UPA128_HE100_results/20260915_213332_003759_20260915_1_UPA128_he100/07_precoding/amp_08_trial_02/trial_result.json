@@ -1,0 +1,23 @@
+{
+  "nominal_amplitude": 8,
+  "trial": 2,
+  "stream_input_amplitudes": [
+    7,
+    8,
+    7,
+    7,
+    7,
+    6,
+    7,
+    6
+  ],
+  "matched_cpu_sum_rate_bps_per_hz": 32.178431913070725,
+  "rram_sum_rate_bps_per_hz": 31.17023556193949,
+  "beamformer_metrics_after_total_power": {
+    "complex_nrmse": 0.16305246506088342,
+    "complex_correlation": 0.9867920539997108,
+    "max_absolute_error": 0.07182469151953118
+  },
+  "direct_matlab_qpsk_payload_metrics": null,
+  "rram_beamformer_frobenius_power": 8.000000000000005
+}

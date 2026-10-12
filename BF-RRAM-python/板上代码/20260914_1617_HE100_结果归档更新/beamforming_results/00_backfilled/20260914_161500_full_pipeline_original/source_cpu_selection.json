@@ -1,0 +1,65 @@
+{
+  "rram": {
+    "users_zero_based": [
+      14,
+      8,
+      5,
+      15,
+      7,
+      4,
+      0,
+      12
+    ],
+    "codes_zero_based": [
+      52,
+      109,
+      50,
+      13,
+      79,
+      81,
+      22,
+      0
+    ],
+    "slnr_score": 42.68535358437853,
+    "sum_rate_bps_per_hz": 39.33179162295214
+  },
+  "cpu": {
+    "users_zero_based": [
+      14,
+      13,
+      15,
+      5,
+      7,
+      8,
+      0,
+      12
+    ],
+    "codes_zero_based": [
+      52,
+      124,
+      13,
+      50,
+      79,
+      108,
+      22,
+      0
+    ],
+    "slnr_score": 44.832206540313074,
+    "sum_rate_bps_per_hz": 38.22172951149455
+  },
+  "same_users": false,
+  "same_codes": false,
+  "full_metrics": {
+    "complex_nrmse": 0.17210972467075994,
+    "complex_correlation": 0.987508057227742,
+    "power_correlation": 0.9995897036937046,
+    "top1_code_agreement": 1.0
+  },
+  "weight_only_metrics": {
+    "complex_nrmse": 0.041735002587967106,
+    "complex_correlation": 0.9991719967550046,
+    "power_correlation": 0.9999757697768774,
+    "top1_code_agreement": 1.0
+  },
+  "noise_int": 2848
+}

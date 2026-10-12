@@ -1,0 +1,26 @@
+{
+  "set_weight_int4": 1,
+  "get_weight_int4": 4,
+  "calculate": {
+    "B1_it_time": 576,
+    "B3_adc_vs_it": 288,
+    "B4_amplitude": 720,
+    "C_train_antipodal": 288,
+    "C_val_antipodal": 288,
+    "C_val_unipolar": 144
+  },
+  "calculate_total": 2304,
+  "sessions": 1,
+  "wall_clock_min": "40-90",
+  "row_chunk_frozen": 8,
+  "notes": [
+    "Phase A writes once (full chip 576x128, prog_cycle=480).",
+    "ROW_CHUNK=8 is frozen inside SDK calls, not a figure axis.",
+    "B and C are --no-program.",
+    "Weights are random ternary; this overwrites the 20260915 codebook."
+  ],
+  "probe_rows": 576,
+  "rows": 576,
+  "cols": 128,
+  "pairs": 64
+}

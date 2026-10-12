@@ -1,0 +1,31 @@
+{
+  "trial": 2,
+  "started_at": "2026-09-14T17:20:15.334976",
+  "chip_id": 1,
+  "program_weights": false,
+  "read_repeats_per_mvm": 1,
+  "weight_readback_count": 3,
+  "seg_h": 8,
+  "it_time": 8,
+  "antipodal": true,
+  "calibration": {
+    "Fr0": {
+      "slope": 0.5086227063996486,
+      "intercept": 0.11668262221057533
+    },
+    "Fi0": {
+      "slope": 0.49425227211564465,
+      "intercept": 0.5973327954497268
+    },
+    "Fr1": {
+      "slope": 0.5105863288634572,
+      "intercept": 0.6093899736921333
+    },
+    "Fi1": {
+      "slope": 0.5115208478658451,
+      "intercept": 0.3981329403746306
+    }
+  },
+  "source_run": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/full_pipeline/20260911_041250_256326_endpoint_full128",
+  "calibration_run": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/region_calibration/20260911_085318_049761_matched_input_probe"
+}

@@ -1,0 +1,21 @@
+{
+  "chip_id": 1,
+  "addr": [
+    544,
+    0,
+    32,
+    32
+  ],
+  "prog_cycle": 480,
+  "operating": {
+    "it_time": 8,
+    "peak": 32
+  },
+  "row_chunk_frozen": 8,
+  "adc_cal_en": 0,
+  "seed": 20260923,
+  "no_program": false,
+  "phase": "all",
+  "started_at": "2026-09-18T23:24:19.260072",
+  "note": "random ternary endpoints; no codebook / user / Fr labels"
+}

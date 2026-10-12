@@ -1,0 +1,20 @@
+{
+  "nominal_amplitude": 32,
+  "trial": 2,
+  "stream_input_amplitudes": [
+    31,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    31
+  ],
+  "matched_quantized_input_sum_rate_bps_per_hz": 38.800493340475995,
+  "rram_measured_sum_rate_bps_per_hz": 37.4614515470842,
+  "beamformer_nrmse_before_power_normalization": 0.13721999249023806,
+  "beamformer_nrmse_after_power_normalization": 0.1374153113996196,
+  "beamformer_correlation_after_power_normalization": 0.9905802576359569,
+  "rram_total_beamformer_power": 7.9999999999999964
+}

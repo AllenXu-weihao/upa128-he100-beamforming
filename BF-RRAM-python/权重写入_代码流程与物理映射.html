@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HE-100权重写入：代码流程与物理映射</title>
+<style>
+body{margin:0;background:#0f172a;color:#e5e7eb;font-family:"Microsoft YaHei",system-ui,sans-serif}header,main{max-width:1500px;margin:auto;padding:24px}h1{margin:0 0 8px;font-size:30px}h2{font-size:20px}.muted{color:#aab4c5;line-height:1.7}.toolbar{display:flex;gap:8px;margin:14px 0}button{background:#1e293b;color:#e5e7eb;border:1px solid #475569;border-radius:7px;padding:7px 12px}.view{overflow:auto}.diagram{width:1420px;transform-origin:top left}.chain{display:grid;grid-template-columns:repeat(7,1fr);gap:24px;align-items:center}.node{min-height:132px;border:1px solid #475569;border-radius:10px;padding:13px;background:#172033;position:relative;line-height:1.55}.node:not(:last-child):after{content:"→";position:absolute;right:-22px;top:48px;color:#94a3b8;font-size:24px}.alg{border-top:5px solid #3b82f6}.dig{border-top:5px solid #8b5cf6}.phy{border-top:5px solid #10b981}.tag{font:700 12px Consolas,monospace;color:#bfdbfe}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.small{font-size:13px;padding:7px;background:#202c42;border-radius:6px}.section{margin-top:28px;border-top:1px solid #334155;padding-top:15px}.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.card{background:#172033;border:1px solid #475569;border-radius:10px;padding:14px;line-height:1.65}.formula{font-family:Cambria Math,serif;font-size:19px;color:#dbeafe}.warn{border-left:5px solid #f59e0b;background:#32250f;padding:13px 16px;margin-top:18px;line-height:1.6}@media(max-width:800px){.diagram{width:1200px}}@media print{body{background:#fff;color:#111}.diagram{transform:none!important}.node,.card{background:#fff;color:#111}.toolbar{display:none}}
+</style>
+</head>
+<body><header><h1>HE-100波束赋形：权重写入代码流程与物理意义</h1><div class="muted">范围只到码本写入与读回，不包含MVM、SLNR、用户选择和sum-rate。</div><div class="toolbar"><button onclick="zoom(-.1)">缩小</button><button onclick="zoom(.1)">放大</button><button onclick="resetZ()">100%</button><button onclick="print()">打印/PDF</button><span id="z" class="muted">100%</span></div></header>
+<main class="view"><div class="diagram" id="d">
+<div class="chain">
+ <div class="node alg"><span class="tag">算法</span><h2>DFT码本 F</h2><div>128×128复矩阵</div><div>行=天线<br>列=候选方向</div></div>
+ <div class="node alg"><span class="tag">Python</span><h2>2 bit量化</h2><div><code>quantize_complex</code></div><div>Scb=1/√128</div></div>
+ <div class="node dig"><span class="tag">数字矩阵</span><h2>Fr 与 Fi</h2><div class="split"><div class="small">Fr<br>−1/0/+1</div><div class="small">Fi<br>−1/0/+1</div></div></div>
+ <div class="node dig"><span class="tag">地址</span><h2>两个窗口</h2><div>Fr: rows 0–127</div><div>Fi: rows 128–255</div><div>cols 0–127</div></div>
+ <div class="node dig"><span class="tag">SDK</span><h2>int4接口</h2><div>内部执行 q+8</div><div>−1/0/+1 → 7/8/9</div></div>
+ <div class="node phy"><span class="tag">器件映射</span><h2>2T2R编程</h2><div>SET/RESET/FORM</div><div>40轮目标校验</div></div>
+ <div class="node phy"><span class="tag">物理矩阵</span><h2>差分电导</h2><div class="formula">w ∝ Gpos − Gneg</div><div>非易失保存码本</div></div>
+</div>
+
+<div class="section"><h2>一个权重的三条物理分支</h2><div class="cols">
+ <div class="card"><b>q = −1 → 目标7</b><br>POS侧置高阻，调节NEG侧，使差分读出为负。</div>
+ <div class="card"><b>q = 0 → 目标8</b><br>两侧差分接近零。这里的偏置与稳定性是首要检查点。</div>
+ <div class="card"><b>q = +1 → 目标9</b><br>NEG侧置高阻，调节POS侧，使差分读出为正。</div>
+</div></div>
+
+<div class="section"><h2>代码调用链</h2><div class="cols">
+ <div class="card"><span class="tag">BF_Memristor.py</span><br><code>F = exp(-jπnu)/√Nt</code><br><code>quantize_complex(F, 2)</code><br>产生Fr、Fi、Scb。</div>
+ <div class="card"><span class="tag">store_codebook</span><br><code>set_weight_int4(Fr, addr_fr)</code><br><code>set_weight_int4(Fi, addr_fi)</code><br>写全部候选码字。</div>
+ <div class="card"><span class="tag">SDK / BaseAPI</span><br><code>weight += 8</code><br><code>ElememDev_BlockProgram</code><br>转换为器件脉冲与差分电导。</div>
+</div></div>
+
+<div class="section"><h2>为什么现在写全部128列</h2><div class="card">信道H决定哪8个用户和码字更合适，但DFT候选码本F本身与本次随机信道无关。先把128个空间方向全部存入RRAM，随后计算完整HF功率图，SLNR才从128列中选出8列。写入阶段尚不能只写最终8列。</div></div>
+<div class="warn"><b>通过条件：</b>SDK映射计数100%只是第一层证据；还需Fr/Fi逐点读回准确率100%、连续三次读回稳定率100%，并检查目标7和9相对目标8是否对称。通过后才进入MVM阶段。</div>
+</div></main>
+<script>let s=1,d=document.getElementById('d'),z=document.getElementById('z');function r(){d.style.transform=`scale(${s})`;z.textContent=Math.round(s*100)+'%'}function zoom(x){s=Math.max(.5,Math.min(1.5,s+x));r()}function resetZ(){s=1;r()}</script></body></html>

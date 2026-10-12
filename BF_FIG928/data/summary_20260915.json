@@ -1,0 +1,761 @@
+{
+  "status": "complete",
+  "completed_at": "2026-09-15T22:05:22.227998",
+  "run_label": "20260915_1",
+  "version": "UPA128_HE100_20260915",
+  "digital_reference": {
+    "version": "UPA128_HE100_20260915",
+    "matlab_source_sha256": "d2d22da9c931788983d36720a1f66d47e4442c1418dbf66930cd78e213316d09",
+    "configuration": {
+      "horizontal": 16,
+      "vertical": 8,
+      "antennas": 128,
+      "codewords": 128,
+      "visible_codewords": 93,
+      "candidate_users": 16,
+      "selected_streams": 8,
+      "carrier_hz": 3500000000.0,
+      "bandwidth_hz": 20000000.0,
+      "noise_w": 6.324555320336759e-13,
+      "p_stream_w": 0.125
+    },
+    "channel_scale": 9.135452693597153e-07,
+    "channel_quantization_nrmse": 0.009431658373382768,
+    "raw_mac_bits": 16,
+    "noise_power_q14": 99330,
+    "slnr_score": 34.08333339799286,
+    "slnr_saturation_count": 0,
+    "selected_users_zero_based": [
+      1,
+      3,
+      12,
+      5,
+      10,
+      2,
+      15,
+      14
+    ],
+    "selected_users_one_based": [
+      2,
+      4,
+      13,
+      6,
+      11,
+      3,
+      16,
+      15
+    ],
+    "selected_codes_zero_based": [
+      43,
+      57,
+      55,
+      66,
+      77,
+      51,
+      76,
+      70
+    ],
+    "selected_codes_one_based": [
+      44,
+      58,
+      56,
+      67,
+      78,
+      52,
+      77,
+      71
+    ],
+    "sum_rate_bps_per_hz": 32.95346172175752,
+    "qpsk_symbol_matrix_rank": 2
+  },
+  "rram_query": {
+    "selected_users_zero_based": [
+      1,
+      5,
+      12,
+      10,
+      3,
+      15,
+      2,
+      11
+    ],
+    "selected_codes_zero_based": [
+      43,
+      66,
+      55,
+      77,
+      57,
+      76,
+      51,
+      68
+    ],
+    "matrix_metrics_vs_digital": {
+      "complex_nrmse": 0.1554542117129766,
+      "complex_correlation": 0.9878596508808887,
+      "max_absolute_error": 556.9074520020182
+    },
+    "slnr_score": 31.777248700636008
+  },
+  "query_weight_program": {
+    "Fr0": {
+      "key": "Fr0",
+      "addr": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "audit": {
+            "audit_version": "endpoint_differential_mvm_v1_20260915",
+            "decode_rule": {
+              "positive": "d > +10",
+              "zero": "abs(d) < 5",
+              "negative": "d < -10",
+              "boundaries": "equal-to-threshold values are uncertain"
+            },
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0,
+            "logical_fail_rate": 0.0,
+            "continuous_weight_mae": 0.0038492838541666664,
+            "continuous_weight_nrmse": 0.019764235376052368,
+            "grade_a_rate": 0.9989013671875,
+            "grade_b_rate": 0.9998779296875,
+            "exact_cell_error_rate": 0.02850341796875,
+            "exact_pair_error_rate_diagnostic": 0.0565185546875
+          },
+          "pass": true
+        }
+      ],
+      "final_audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.0,
+        "continuous_weight_mae": 0.0038492838541666664,
+        "continuous_weight_nrmse": 0.019764235376052368,
+        "grade_a_rate": 0.9989013671875,
+        "grade_b_rate": 0.9998779296875,
+        "exact_cell_error_rate": 0.02850341796875,
+        "exact_pair_error_rate_diagnostic": 0.0565185546875
+      },
+      "pass": true
+    },
+    "Fi0": {
+      "key": "Fi0",
+      "addr": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "audit": {
+            "audit_version": "endpoint_differential_mvm_v1_20260915",
+            "decode_rule": {
+              "positive": "d > +10",
+              "zero": "abs(d) < 5",
+              "negative": "d < -10",
+              "boundaries": "equal-to-threshold values are uncertain"
+            },
+            "logical_correct_rate": 0.999755859375,
+            "uncertain_rate": 0.000244140625,
+            "clear_wrong_rate": 0.0,
+            "logical_fail_rate": 0.000244140625,
+            "continuous_weight_mae": 0.0035970052083333327,
+            "continuous_weight_nrmse": 0.0202181911289129,
+            "grade_a_rate": 0.9986572265625,
+            "grade_b_rate": 0.99951171875,
+            "exact_cell_error_rate": 0.026123046875,
+            "exact_pair_error_rate_diagnostic": 0.051513671875
+          },
+          "pass": true
+        }
+      ],
+      "final_audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 0.999755859375,
+        "uncertain_rate": 0.000244140625,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.000244140625,
+        "continuous_weight_mae": 0.0035970052083333327,
+        "continuous_weight_nrmse": 0.0202181911289129,
+        "grade_a_rate": 0.9986572265625,
+        "grade_b_rate": 0.99951171875,
+        "exact_cell_error_rate": 0.026123046875,
+        "exact_pair_error_rate_diagnostic": 0.051513671875
+      },
+      "pass": true
+    },
+    "Fr1": {
+      "key": "Fr1",
+      "addr": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "audit": {
+            "audit_version": "endpoint_differential_mvm_v1_20260915",
+            "decode_rule": {
+              "positive": "d > +10",
+              "zero": "abs(d) < 5",
+              "negative": "d < -10",
+              "boundaries": "equal-to-threshold values are uncertain"
+            },
+            "logical_correct_rate": 0.9998779296875,
+            "uncertain_rate": 0.0001220703125,
+            "clear_wrong_rate": 0.0,
+            "logical_fail_rate": 0.0001220703125,
+            "continuous_weight_mae": 0.004044596354166666,
+            "continuous_weight_nrmse": 0.020776437460145892,
+            "grade_a_rate": 0.9989013671875,
+            "grade_b_rate": 0.999755859375,
+            "exact_cell_error_rate": 0.02996826171875,
+            "exact_pair_error_rate_diagnostic": 0.0589599609375
+          },
+          "pass": true
+        }
+      ],
+      "final_audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 0.9998779296875,
+        "uncertain_rate": 0.0001220703125,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.0001220703125,
+        "continuous_weight_mae": 0.004044596354166666,
+        "continuous_weight_nrmse": 0.020776437460145892,
+        "grade_a_rate": 0.9989013671875,
+        "grade_b_rate": 0.999755859375,
+        "exact_cell_error_rate": 0.02996826171875,
+        "exact_pair_error_rate_diagnostic": 0.0589599609375
+      },
+      "pass": true
+    },
+    "Fi1": {
+      "key": "Fi1",
+      "addr": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "audit": {
+            "audit_version": "endpoint_differential_mvm_v1_20260915",
+            "decode_rule": {
+              "positive": "d > +10",
+              "zero": "abs(d) < 5",
+              "negative": "d < -10",
+              "boundaries": "equal-to-threshold values are uncertain"
+            },
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0,
+            "logical_fail_rate": 0.0,
+            "continuous_weight_mae": 0.004337565104166666,
+            "continuous_weight_nrmse": 0.021040635288254325,
+            "grade_a_rate": 0.99853515625,
+            "grade_b_rate": 0.9998779296875,
+            "exact_cell_error_rate": 0.03253173828125,
+            "exact_pair_error_rate_diagnostic": 0.0634765625
+          },
+          "pass": true
+        }
+      ],
+      "final_audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.0,
+        "continuous_weight_mae": 0.004337565104166666,
+        "continuous_weight_nrmse": 0.021040635288254325,
+        "grade_a_rate": 0.99853515625,
+        "grade_b_rate": 0.9998779296875,
+        "exact_cell_error_rate": 0.03253173828125,
+        "exact_pair_error_rate_diagnostic": 0.0634765625
+      },
+      "pass": true
+    }
+  },
+  "query_calibration": {
+    "Fr0": {
+      "complex_nrmse": 0.1619148764120797,
+      "complex_correlation": 0.9868671081841588,
+      "max_absolute_error": 672.4710723513999,
+      "slope_min": 0.0,
+      "slope_max": 0.5310859043420358,
+      "slope_median": 0.504398739393772,
+      "intercept_min": -19.6017420758558,
+      "intercept_max": 16.360559568746606,
+      "validation_samples": 80
+    },
+    "Fi0": {
+      "complex_nrmse": 0.16008373521446798,
+      "complex_correlation": 0.9871194643651471,
+      "max_absolute_error": 526.5702681949302,
+      "slope_min": 0.0,
+      "slope_max": 0.5291509260969297,
+      "slope_median": 0.5030344613878968,
+      "intercept_min": -15.351738324048469,
+      "intercept_max": 14.601384750008762,
+      "validation_samples": 80
+    },
+    "Fr1": {
+      "complex_nrmse": 0.15372134568944992,
+      "complex_correlation": 0.9881192741878488,
+      "max_absolute_error": 442.9755315514267,
+      "slope_min": 0.0,
+      "slope_max": 0.5255556382517832,
+      "slope_median": 0.4958455006524518,
+      "intercept_min": -13.563388326686486,
+      "intercept_max": 11.780431086904084,
+      "validation_samples": 80
+    },
+    "Fi1": {
+      "complex_nrmse": 0.15236746699188317,
+      "complex_correlation": 0.9883326616627767,
+      "max_absolute_error": 491.6103242572279,
+      "slope_min": 0.0,
+      "slope_max": 0.5258029411418871,
+      "slope_median": 0.49167682929259227,
+      "intercept_min": -12.29918704257414,
+      "intercept_max": 11.799193761648569,
+      "validation_samples": 80
+    }
+  },
+  "precoder_weight_program": {
+    "Wr0": {
+      "key": "Wr0",
+      "addr": [
+        512,
+        0,
+        8,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "audit": {
+            "audit_version": "endpoint_differential_mvm_v1_20260915",
+            "decode_rule": {
+              "positive": "d > +10",
+              "zero": "abs(d) < 5",
+              "negative": "d < -10",
+              "boundaries": "equal-to-threshold values are uncertain"
+            },
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0,
+            "logical_fail_rate": 0.0,
+            "continuous_weight_mae": 0.004557291666666666,
+            "continuous_weight_nrmse": 0.019720265943665383,
+            "grade_a_rate": 1.0,
+            "grade_b_rate": 1.0,
+            "exact_cell_error_rate": 0.0341796875,
+            "exact_pair_error_rate_diagnostic": 0.068359375
+          },
+          "pass": true
+        }
+      ],
+      "final_audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.0,
+        "continuous_weight_mae": 0.004557291666666666,
+        "continuous_weight_nrmse": 0.019720265943665383,
+        "grade_a_rate": 1.0,
+        "grade_b_rate": 1.0,
+        "exact_cell_error_rate": 0.0341796875,
+        "exact_pair_error_rate_diagnostic": 0.068359375
+      },
+      "pass": true
+    },
+    "Wi0": {
+      "key": "Wi0",
+      "addr": [
+        520,
+        0,
+        8,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "audit": {
+            "audit_version": "endpoint_differential_mvm_v1_20260915",
+            "decode_rule": {
+              "positive": "d > +10",
+              "zero": "abs(d) < 5",
+              "negative": "d < -10",
+              "boundaries": "equal-to-threshold values are uncertain"
+            },
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0,
+            "logical_fail_rate": 0.0,
+            "continuous_weight_mae": 0.004557291666666666,
+            "continuous_weight_nrmse": 0.020816659994661323,
+            "grade_a_rate": 0.99609375,
+            "grade_b_rate": 1.0,
+            "exact_cell_error_rate": 0.0322265625,
+            "exact_pair_error_rate_diagnostic": 0.064453125
+          },
+          "pass": true
+        }
+      ],
+      "final_audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.0,
+        "continuous_weight_mae": 0.004557291666666666,
+        "continuous_weight_nrmse": 0.020816659994661323,
+        "grade_a_rate": 0.99609375,
+        "grade_b_rate": 1.0,
+        "exact_cell_error_rate": 0.0322265625,
+        "exact_pair_error_rate_diagnostic": 0.064453125
+      },
+      "pass": true
+    },
+    "Wr1": {
+      "key": "Wr1",
+      "addr": [
+        528,
+        0,
+        8,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "audit": {
+            "audit_version": "endpoint_differential_mvm_v1_20260915",
+            "decode_rule": {
+              "positive": "d > +10",
+              "zero": "abs(d) < 5",
+              "negative": "d < -10",
+              "boundaries": "equal-to-threshold values are uncertain"
+            },
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0,
+            "logical_fail_rate": 0.0,
+            "continuous_weight_mae": 0.0023437499999999995,
+            "continuous_weight_nrmse": 0.014142135623730947,
+            "grade_a_rate": 1.0,
+            "grade_b_rate": 1.0,
+            "exact_cell_error_rate": 0.017578125,
+            "exact_pair_error_rate_diagnostic": 0.03515625
+          },
+          "pass": true
+        }
+      ],
+      "final_audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.0,
+        "continuous_weight_mae": 0.0023437499999999995,
+        "continuous_weight_nrmse": 0.014142135623730947,
+        "grade_a_rate": 1.0,
+        "grade_b_rate": 1.0,
+        "exact_cell_error_rate": 0.017578125,
+        "exact_pair_error_rate_diagnostic": 0.03515625
+      },
+      "pass": true
+    },
+    "Wi1": {
+      "key": "Wi1",
+      "addr": [
+        536,
+        0,
+        8,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "audit": {
+            "audit_version": "endpoint_differential_mvm_v1_20260915",
+            "decode_rule": {
+              "positive": "d > +10",
+              "zero": "abs(d) < 5",
+              "negative": "d < -10",
+              "boundaries": "equal-to-threshold values are uncertain"
+            },
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0,
+            "logical_fail_rate": 0.0,
+            "continuous_weight_mae": 0.0027343749999999994,
+            "continuous_weight_nrmse": 0.015275252316519465,
+            "grade_a_rate": 1.0,
+            "grade_b_rate": 1.0,
+            "exact_cell_error_rate": 0.0205078125,
+            "exact_pair_error_rate_diagnostic": 0.041015625
+          },
+          "pass": true
+        }
+      ],
+      "final_audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.0,
+        "continuous_weight_mae": 0.0027343749999999994,
+        "continuous_weight_nrmse": 0.015275252316519465,
+        "grade_a_rate": 1.0,
+        "grade_b_rate": 1.0,
+        "exact_cell_error_rate": 0.0205078125,
+        "exact_pair_error_rate_diagnostic": 0.041015625
+      },
+      "pass": true
+    }
+  },
+  "precoder_calibration": {
+    "Wr0": {
+      "complex_nrmse": 0.1375363666716832,
+      "complex_correlation": 0.9905243529807318,
+      "max_absolute_error": 127.55384166190885,
+      "slope_min": 0.4175295166641718,
+      "slope_max": 0.5439067277542644,
+      "slope_median": 0.5068074668115095,
+      "intercept_min": -3.129637445122296,
+      "intercept_max": 2.716031682893991,
+      "validation_samples": 80
+    },
+    "Wi0": {
+      "complex_nrmse": 0.13507976250824036,
+      "complex_correlation": 0.9908712933861913,
+      "max_absolute_error": 138.56959293009083,
+      "slope_min": 0.4631133837535634,
+      "slope_max": 0.5533695685683707,
+      "slope_median": 0.5110681080948382,
+      "intercept_min": -4.290814445484549,
+      "intercept_max": 3.2577407946923103,
+      "validation_samples": 80
+    },
+    "Wr1": {
+      "complex_nrmse": 0.12311814120176606,
+      "complex_correlation": 0.9923927967421049,
+      "max_absolute_error": 117.71811968970309,
+      "slope_min": 0.4438046442348702,
+      "slope_max": 0.5394928066555946,
+      "slope_median": 0.5023558182993071,
+      "intercept_min": -2.443704348549905,
+      "intercept_max": 2.4390279786836886,
+      "validation_samples": 80
+    },
+    "Wi1": {
+      "complex_nrmse": 0.12739570184676546,
+      "complex_correlation": 0.9918665108918053,
+      "max_absolute_error": 129.80494283302477,
+      "slope_min": 0.4302489121664961,
+      "slope_max": 0.5363935011646932,
+      "slope_median": 0.5008464887573287,
+      "intercept_min": -2.3024857845424807,
+      "intercept_max": 4.107365775629637,
+      "validation_samples": 80
+    }
+  },
+  "rram_selection_cpu_ideal_sum_rate_bps_per_hz": 32.2091485016594,
+  "amplitudes": [
+    {
+      "nominal_amplitude": 8,
+      "stream_input_amplitudes": [
+        7,
+        8,
+        7,
+        7,
+        7,
+        6,
+        7,
+        6
+      ],
+      "matched_cpu_sum_rate_bps_per_hz": 32.178431913070725,
+      "rram_rate_mean_bps_per_hz": 31.135987217214886,
+      "rram_rate_std_bps_per_hz": 0.03007609142678164,
+      "rram_rate_min_bps_per_hz": 31.09701939415068,
+      "rram_rate_max_bps_per_hz": 31.17023556193949,
+      "beamformer_nrmse_mean": 0.16288446530226366,
+      "beamformer_nrmse_std": 0.001483013311623987
+    },
+    {
+      "nominal_amplitude": 16,
+      "stream_input_amplitudes": [
+        13,
+        16,
+        13,
+        13,
+        13,
+        11,
+        13,
+        11
+      ],
+      "matched_cpu_sum_rate_bps_per_hz": 32.204299008088206,
+      "rram_rate_mean_bps_per_hz": 31.34898321635899,
+      "rram_rate_std_bps_per_hz": 0.05084201527706624,
+      "rram_rate_min_bps_per_hz": 31.291558575441627,
+      "rram_rate_max_bps_per_hz": 31.415167843095563,
+      "beamformer_nrmse_mean": 0.14798478985369434,
+      "beamformer_nrmse_std": 0.0016463923361308762
+    },
+    {
+      "nominal_amplitude": 24,
+      "stream_input_amplitudes": [
+        20,
+        24,
+        20,
+        20,
+        20,
+        17,
+        20,
+        17
+      ],
+      "matched_cpu_sum_rate_bps_per_hz": 32.196787709873625,
+      "rram_rate_mean_bps_per_hz": 31.287037378539427,
+      "rram_rate_std_bps_per_hz": 0.05154183223802236,
+      "rram_rate_min_bps_per_hz": 31.214546232014218,
+      "rram_rate_max_bps_per_hz": 31.32988719000747,
+      "beamformer_nrmse_mean": 0.14028744221333833,
+      "beamformer_nrmse_std": 0.000748179193796224
+    },
+    {
+      "nominal_amplitude": 32,
+      "stream_input_amplitudes": [
+        26,
+        32,
+        26,
+        26,
+        26,
+        23,
+        26,
+        23
+      ],
+      "matched_cpu_sum_rate_bps_per_hz": 32.21592225734166,
+      "rram_rate_mean_bps_per_hz": 31.455429653447514,
+      "rram_rate_std_bps_per_hz": 0.1457629647446835,
+      "rram_rate_min_bps_per_hz": 31.32951857403649,
+      "rram_rate_max_bps_per_hz": 31.659736043514467,
+      "beamformer_nrmse_mean": 0.14491851478501352,
+      "beamformer_nrmse_std": 0.0003300335293845331
+    },
+    {
+      "nominal_amplitude": 48,
+      "stream_input_amplitudes": [
+        39,
+        48,
+        39,
+        39,
+        39,
+        34,
+        39,
+        34
+      ],
+      "matched_cpu_sum_rate_bps_per_hz": 32.212409956583976,
+      "rram_rate_mean_bps_per_hz": 31.232412788566577,
+      "rram_rate_std_bps_per_hz": 0.11037933375560662,
+      "rram_rate_min_bps_per_hz": 31.086437053332304,
+      "rram_rate_max_bps_per_hz": 31.35329334375298,
+      "beamformer_nrmse_mean": 0.13949541725418943,
+      "beamformer_nrmse_std": 0.0007062263298536491
+    }
+  ],
+  "recommended_amplitude_by_minimum_nrmse": {
+    "nominal_amplitude": 48,
+    "stream_input_amplitudes": [
+      39,
+      48,
+      39,
+      39,
+      39,
+      34,
+      39,
+      34
+    ],
+    "matched_cpu_sum_rate_bps_per_hz": 32.212409956583976,
+    "rram_rate_mean_bps_per_hz": 31.232412788566577,
+    "rram_rate_std_bps_per_hz": 0.11037933375560662,
+    "rram_rate_min_bps_per_hz": 31.086437053332304,
+    "rram_rate_max_bps_per_hz": 31.35329334375298,
+    "beamformer_nrmse_mean": 0.13949541725418943,
+    "beamformer_nrmse_std": 0.0007062263298536491
+  },
+  "qpsk_payload_rank": 2,
+  "identification_pilot_rank": 8,
+  "interpretation": "Sum-rate uses F_eff identified by a full-rank Hadamard pilot; the MATLAB QPSK sequence is measured as payload but is not used to invert all eight precoder columns because its row rank is below 8."
+}

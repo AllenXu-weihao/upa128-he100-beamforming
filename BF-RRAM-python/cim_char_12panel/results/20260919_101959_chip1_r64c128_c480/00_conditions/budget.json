@@ -1,0 +1,22 @@
+{
+  "set_weight_int4": 1,
+  "get_weight_int4": 4,
+  "calculate": {
+    "B1_it_time": 64,
+    "C_train_antipodal": 32,
+    "C_val_antipodal": 32
+  },
+  "calculate_total": 128,
+  "sessions": 1,
+  "wall_clock_min": "8-20",
+  "row_chunk_frozen": 8,
+  "notes": [
+    "Phase A writes once (64x64 pairs = 64x128 cells, prog_cycle=480).",
+    "ROW_CHUNK=8 frozen. Fig.2 is Pearson r vs it_time only.",
+    "B and C are --no-program after the one write."
+  ],
+  "probe_rows": 64,
+  "rows": 64,
+  "cols": 128,
+  "pairs": 64
+}

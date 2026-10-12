@@ -1,0 +1,2 @@
+final_acceptance,sum_rate_pass,cpu_gold_sum_rate_bps_per_hz,rram_sum_rate_bps_per_hz,sum_rate_signed_error_bps_per_hz,sum_rate_absolute_error_bps_per_hz,sum_rate_signed_error_pct,sum_rate_relative_error_pct,sum_rate_degradation_pct,sum_rate_tolerance_pct,sum_rate_close_to_gold,sum_rate_performance_pass,pair_overlap,pair_total,exact_pair_match
+FAIL,False,38.22172951149455,35.858004211175285,-2.363725300319267,2.363725300319267,-6.184244749072424,6.184244749072424,6.184244749072424,5.0,False,False,4,8,False

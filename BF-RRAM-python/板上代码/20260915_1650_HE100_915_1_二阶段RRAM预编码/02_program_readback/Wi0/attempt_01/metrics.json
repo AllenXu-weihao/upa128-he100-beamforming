@@ -1,0 +1,46 @@
+{
+  "attempt": 1,
+  "mapping_success_pct_reported_by_sdk": null,
+  "audit": {
+    "audit_version": "endpoint_differential_mvm_v1_20260915",
+    "decode_rule": {
+      "positive": "d > +10",
+      "zero": "abs(d) < 5",
+      "negative": "d < -10",
+      "boundaries": "equal-to-threshold values are uncertain"
+    },
+    "logical_correct_rate": 1.0,
+    "uncertain_rate": 0.0,
+    "clear_wrong_rate": 0.0,
+    "logical_fail_rate": 0.0,
+    "continuous_weight_mae": 0.004557291666666666,
+    "continuous_weight_nrmse": 0.021864038412667368,
+    "grade_a_tolerance_codes": 1,
+    "grade_a_rate": 0.998046875,
+    "grade_b_tolerance_codes": 2,
+    "grade_b_rate": 1.0,
+    "exact_cell_error_rate": 0.033203125,
+    "exact_pair_error_rate": 0.06640625,
+    "classes": {
+      "pos": {
+        "target_count": 171,
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0
+      },
+      "zero": {
+        "target_count": 168,
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0
+      },
+      "neg": {
+        "target_count": 173,
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0
+      }
+    }
+  },
+  "pass": true
+}

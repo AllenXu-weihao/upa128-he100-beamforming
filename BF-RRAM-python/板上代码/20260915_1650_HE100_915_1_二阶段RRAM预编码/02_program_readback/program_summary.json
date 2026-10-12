@@ -1,0 +1,431 @@
+{
+  "audit_version": "endpoint_differential_mvm_v1_20260915",
+  "tiles": {
+    "Wr0": {
+      "key": "Wr0",
+      "addr": [
+        512,
+        0,
+        8,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "audit": {
+            "audit_version": "endpoint_differential_mvm_v1_20260915",
+            "decode_rule": {
+              "positive": "d > +10",
+              "zero": "abs(d) < 5",
+              "negative": "d < -10",
+              "boundaries": "equal-to-threshold values are uncertain"
+            },
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0,
+            "logical_fail_rate": 0.0,
+            "continuous_weight_mae": 0.0036458333333333325,
+            "continuous_weight_nrmse": 0.019687480773953943,
+            "grade_a_tolerance_codes": 1,
+            "grade_a_rate": 0.998046875,
+            "grade_b_tolerance_codes": 2,
+            "grade_b_rate": 1.0,
+            "exact_cell_error_rate": 0.02734375,
+            "exact_pair_error_rate": 0.052734375,
+            "classes": {
+              "pos": {
+                "target_count": 174,
+                "logical_correct_rate": 1.0,
+                "uncertain_rate": 0.0,
+                "clear_wrong_rate": 0.0
+              },
+              "zero": {
+                "target_count": 168,
+                "logical_correct_rate": 1.0,
+                "uncertain_rate": 0.0,
+                "clear_wrong_rate": 0.0
+              },
+              "neg": {
+                "target_count": 170,
+                "logical_correct_rate": 1.0,
+                "uncertain_rate": 0.0,
+                "clear_wrong_rate": 0.0
+              }
+            }
+          },
+          "pass": true
+        }
+      ],
+      "final_audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.0,
+        "continuous_weight_mae": 0.0036458333333333325,
+        "continuous_weight_nrmse": 0.019687480773953943,
+        "grade_a_tolerance_codes": 1,
+        "grade_a_rate": 0.998046875,
+        "grade_b_tolerance_codes": 2,
+        "grade_b_rate": 1.0,
+        "exact_cell_error_rate": 0.02734375,
+        "exact_pair_error_rate": 0.052734375,
+        "classes": {
+          "pos": {
+            "target_count": 174,
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0
+          },
+          "zero": {
+            "target_count": 168,
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0
+          },
+          "neg": {
+            "target_count": 170,
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0
+          }
+        }
+      },
+      "acceptance": {
+        "max_logical_fail_rate": 0.01,
+        "max_clear_wrong_rate": 0.001,
+        "max_weight_nrmse": 0.03,
+        "min_grade_b_rate": 0.99
+      },
+      "pass": true
+    },
+    "Wi0": {
+      "key": "Wi0",
+      "addr": [
+        520,
+        0,
+        8,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "audit": {
+            "audit_version": "endpoint_differential_mvm_v1_20260915",
+            "decode_rule": {
+              "positive": "d > +10",
+              "zero": "abs(d) < 5",
+              "negative": "d < -10",
+              "boundaries": "equal-to-threshold values are uncertain"
+            },
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0,
+            "logical_fail_rate": 0.0,
+            "continuous_weight_mae": 0.004557291666666666,
+            "continuous_weight_nrmse": 0.021864038412667368,
+            "grade_a_tolerance_codes": 1,
+            "grade_a_rate": 0.998046875,
+            "grade_b_tolerance_codes": 2,
+            "grade_b_rate": 1.0,
+            "exact_cell_error_rate": 0.033203125,
+            "exact_pair_error_rate": 0.06640625,
+            "classes": {
+              "pos": {
+                "target_count": 171,
+                "logical_correct_rate": 1.0,
+                "uncertain_rate": 0.0,
+                "clear_wrong_rate": 0.0
+              },
+              "zero": {
+                "target_count": 168,
+                "logical_correct_rate": 1.0,
+                "uncertain_rate": 0.0,
+                "clear_wrong_rate": 0.0
+              },
+              "neg": {
+                "target_count": 173,
+                "logical_correct_rate": 1.0,
+                "uncertain_rate": 0.0,
+                "clear_wrong_rate": 0.0
+              }
+            }
+          },
+          "pass": true
+        }
+      ],
+      "final_audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.0,
+        "continuous_weight_mae": 0.004557291666666666,
+        "continuous_weight_nrmse": 0.021864038412667368,
+        "grade_a_tolerance_codes": 1,
+        "grade_a_rate": 0.998046875,
+        "grade_b_tolerance_codes": 2,
+        "grade_b_rate": 1.0,
+        "exact_cell_error_rate": 0.033203125,
+        "exact_pair_error_rate": 0.06640625,
+        "classes": {
+          "pos": {
+            "target_count": 171,
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0
+          },
+          "zero": {
+            "target_count": 168,
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0
+          },
+          "neg": {
+            "target_count": 173,
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0
+          }
+        }
+      },
+      "acceptance": {
+        "max_logical_fail_rate": 0.01,
+        "max_clear_wrong_rate": 0.001,
+        "max_weight_nrmse": 0.03,
+        "min_grade_b_rate": 0.99
+      },
+      "pass": true
+    },
+    "Wr1": {
+      "key": "Wr1",
+      "addr": [
+        528,
+        0,
+        8,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "audit": {
+            "audit_version": "endpoint_differential_mvm_v1_20260915",
+            "decode_rule": {
+              "positive": "d > +10",
+              "zero": "abs(d) < 5",
+              "negative": "d < -10",
+              "boundaries": "equal-to-threshold values are uncertain"
+            },
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0,
+            "logical_fail_rate": 0.0,
+            "continuous_weight_mae": 0.002994791666666666,
+            "continuous_weight_nrmse": 0.017238260432509367,
+            "grade_a_tolerance_codes": 1,
+            "grade_a_rate": 1.0,
+            "grade_b_tolerance_codes": 2,
+            "grade_b_rate": 1.0,
+            "exact_cell_error_rate": 0.0224609375,
+            "exact_pair_error_rate": 0.044921875,
+            "classes": {
+              "pos": {
+                "target_count": 170,
+                "logical_correct_rate": 1.0,
+                "uncertain_rate": 0.0,
+                "clear_wrong_rate": 0.0
+              },
+              "zero": {
+                "target_count": 168,
+                "logical_correct_rate": 1.0,
+                "uncertain_rate": 0.0,
+                "clear_wrong_rate": 0.0
+              },
+              "neg": {
+                "target_count": 174,
+                "logical_correct_rate": 1.0,
+                "uncertain_rate": 0.0,
+                "clear_wrong_rate": 0.0
+              }
+            }
+          },
+          "pass": true
+        }
+      ],
+      "final_audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.0,
+        "continuous_weight_mae": 0.002994791666666666,
+        "continuous_weight_nrmse": 0.017238260432509367,
+        "grade_a_tolerance_codes": 1,
+        "grade_a_rate": 1.0,
+        "grade_b_tolerance_codes": 2,
+        "grade_b_rate": 1.0,
+        "exact_cell_error_rate": 0.0224609375,
+        "exact_pair_error_rate": 0.044921875,
+        "classes": {
+          "pos": {
+            "target_count": 170,
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0
+          },
+          "zero": {
+            "target_count": 168,
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0
+          },
+          "neg": {
+            "target_count": 174,
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0
+          }
+        }
+      },
+      "acceptance": {
+        "max_logical_fail_rate": 0.01,
+        "max_clear_wrong_rate": 0.001,
+        "max_weight_nrmse": 0.03,
+        "min_grade_b_rate": 0.99
+      },
+      "pass": true
+    },
+    "Wi1": {
+      "key": "Wi1",
+      "addr": [
+        536,
+        0,
+        8,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "audit": {
+            "audit_version": "endpoint_differential_mvm_v1_20260915",
+            "decode_rule": {
+              "positive": "d > +10",
+              "zero": "abs(d) < 5",
+              "negative": "d < -10",
+              "boundaries": "equal-to-threshold values are uncertain"
+            },
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0,
+            "logical_fail_rate": 0.0,
+            "continuous_weight_mae": 0.0027343749999999994,
+            "continuous_weight_nrmse": 0.016471728186725407,
+            "grade_a_tolerance_codes": 1,
+            "grade_a_rate": 1.0,
+            "grade_b_tolerance_codes": 2,
+            "grade_b_rate": 1.0,
+            "exact_cell_error_rate": 0.0205078125,
+            "exact_pair_error_rate": 0.041015625,
+            "classes": {
+              "pos": {
+                "target_count": 173,
+                "logical_correct_rate": 1.0,
+                "uncertain_rate": 0.0,
+                "clear_wrong_rate": 0.0
+              },
+              "zero": {
+                "target_count": 168,
+                "logical_correct_rate": 1.0,
+                "uncertain_rate": 0.0,
+                "clear_wrong_rate": 0.0
+              },
+              "neg": {
+                "target_count": 171,
+                "logical_correct_rate": 1.0,
+                "uncertain_rate": 0.0,
+                "clear_wrong_rate": 0.0
+              }
+            }
+          },
+          "pass": true
+        }
+      ],
+      "final_audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.0,
+        "continuous_weight_mae": 0.0027343749999999994,
+        "continuous_weight_nrmse": 0.016471728186725407,
+        "grade_a_tolerance_codes": 1,
+        "grade_a_rate": 1.0,
+        "grade_b_tolerance_codes": 2,
+        "grade_b_rate": 1.0,
+        "exact_cell_error_rate": 0.0205078125,
+        "exact_pair_error_rate": 0.041015625,
+        "classes": {
+          "pos": {
+            "target_count": 173,
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0
+          },
+          "zero": {
+            "target_count": 168,
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0
+          },
+          "neg": {
+            "target_count": 171,
+            "logical_correct_rate": 1.0,
+            "uncertain_rate": 0.0,
+            "clear_wrong_rate": 0.0
+          }
+        }
+      },
+      "acceptance": {
+        "max_logical_fail_rate": 0.01,
+        "max_clear_wrong_rate": 0.001,
+        "max_weight_nrmse": 0.03,
+        "min_grade_b_rate": 0.99
+      },
+      "pass": true
+    }
+  },
+  "worst_logical_fail_rate": 0.0,
+  "worst_clear_wrong_rate": 0.0,
+  "worst_continuous_weight_nrmse": 0.021864038412667368,
+  "minimum_grade_b_rate": 1.0,
+  "worst_exact_pair_error_rate_diagnostic": 0.06640625,
+  "pass": true
+}

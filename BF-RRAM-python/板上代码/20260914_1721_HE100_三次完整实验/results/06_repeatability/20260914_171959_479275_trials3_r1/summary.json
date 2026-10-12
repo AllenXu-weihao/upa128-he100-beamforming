@@ -1,0 +1,15 @@
+{
+  "trial_count": 3,
+  "all_trials_pass": false,
+  "rram_sum_rate_mean_bps_per_hz": 36.88909774720523,
+  "rram_sum_rate_std_bps_per_hz": 1.372607721506751,
+  "rram_sum_rate_min_bps_per_hz": 35.858004211175285,
+  "rram_sum_rate_max_bps_per_hz": 38.828973313524116,
+  "cpu_reference_sum_rate_bps_per_hz": 38.22172951149455,
+  "pair_overlaps": [
+    4,
+    6,
+    1
+  ],
+  "completed_at": "2026-09-14T17:20:46.312520"
+}

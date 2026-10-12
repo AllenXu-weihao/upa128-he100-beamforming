@@ -1,0 +1,10 @@
+{
+  "slope": 0.48102375157239596,
+  "intercept": -0.18887416901073445,
+  "gold": "X @ random ternary target, not get_weight_int4",
+  "val_nrmse_antipodal": 0.18254904010898806,
+  "val_nrmse_unipolar": 0.3776132335399546,
+  "repeat_std_antipodal": 10.67431640625,
+  "repeat_std_unipolar": 14.662109375,
+  "calculate": 40
+}

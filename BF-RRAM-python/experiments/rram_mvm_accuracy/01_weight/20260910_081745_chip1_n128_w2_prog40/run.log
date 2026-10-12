@@ -1,0 +1,518 @@
+{
+  "status": "started",
+  "mode": "program",
+  "script_sha256": "43b8f4f0c955d4d690a880dbdf7dbb185ae2ec883678eeef6ffe211d89920625",
+  "chip_id": 1,
+  "nt": 128,
+  "nc": 128,
+  "nb_w": 2,
+  "scale": 0.08838834764831843,
+  "prog_cycle": 40,
+  "read_repeats": 3,
+  "addr_fr": [
+    0,
+    0,
+    128,
+    128
+  ],
+  "addr_fi": [
+    128,
+    0,
+    128,
+    128
+  ],
+  "physical_interface": "int4 [-8,7]",
+  "logical_to_sdk_target": "target_adc = q + 8; -1/0/+1 -> 7/8/9",
+  "logical_cell": "2T2R differential conductance",
+  "effective_weight": "proportional to G_POS - G_NEG",
+  "sdk_weight_read_conditions": {
+    "integration_time": 63,
+    "wl_pre": 40,
+    "wl_after": 80,
+    "ctrl_delay": 1,
+    "acc_times": 1
+  },
+  "programming_note": "BlockProgram electrical pulse details are controlled by libBaseApi.so/FPGA; Python exposes prog_cycle only",
+  "started_at": "2026-09-10T08:17:45.309567"
+}
+Connecting SDKArray...
+libBaseApi version:19
+初始化
+选片
+Programming Fr once...
+weight.shape = (128, 128)
+cell_total_num:16384
+program cycle : 0 / 40, Progress at 1.23 %program cycle : 1 / 40, Progress at 2.47 %program cycle : 1 / 40, Progress at 3.70 %program cycle : 2 / 40, Progress at 4.94 %program cycle : 2 / 40, Progress at 6.17 %program cycle : 3 / 40, Progress at 7.41 %program cycle : 3 / 40, Progress at 8.64 %program cycle : 4 / 40, Progress at 9.88 %program cycle : 4 / 40, Progress at 11.11 %program cycle : 5 / 40, Progress at 12.35 %program cycle : 5 / 40, Progress at 13.58 %program cycle : 6 / 40, Progress at 14.81 %program cycle : 6 / 40, Progress at 16.05 %program cycle : 7 / 40, Progress at 17.28 %program cycle : 7 / 40, Progress at 18.52 %program cycle : 8 / 40, Progress at 19.75 %program cycle : 8 / 40, Progress at 20.99 %program cycle : 9 / 40, Progress at 22.22 %program cycle : 9 / 40, Progress at 23.46 %program cycle : 10 / 40, Progress at 24.69 %program cycle : 10 / 40, Progress at 25.93 %program cycle : 11 / 40, Progress at 27.16 %program cycle : 11 / 40, Progress at 28.40 %program cycle : 12 / 40, Progress at 29.63 %program cycle : 12 / 40, Progress at 30.86 %program cycle : 13 / 40, Progress at 32.10 %program cycle : 13 / 40, Progress at 33.33 %program cycle : 14 / 40, Progress at 34.57 %program cycle : 14 / 40, Progress at 35.80 %program cycle : 15 / 40, Progress at 37.04 %program cycle : 15 / 40, Progress at 38.27 %program cycle : 16 / 40, Progress at 39.51 %program cycle : 16 / 40, Progress at 40.74 %program cycle : 17 / 40, Progress at 41.98 %program cycle : 17 / 40, Progress at 43.21 %program cycle : 18 / 40, Progress at 44.44 %program cycle : 18 / 40, Progress at 45.68 %program cycle : 19 / 40, Progress at 46.91 %program cycle : 19 / 40, Progress at 48.15 %program cycle : 20 / 40, Progress at 49.38 %program cycle : 20 / 40, Progress at 50.62 %program cycle : 21 / 40, Progress at 51.85 %program cycle : 21 / 40, Progress at 53.09 %program cycle : 22 / 40, Progress at 54.32 %program cycle : 22 / 40, Progress at 55.56 %program cycle : 23 / 40, Progress at 56.79 %program cycle : 23 / 40, Progress at 58.02 %program cycle : 24 / 40, Progress at 59.26 %program cycle : 24 / 40, Progress at 60.49 %program cycle : 25 / 40, Progress at 61.73 %program cycle : 25 / 40, Progress at 62.96 %program cycle : 26 / 40, Progress at 64.20 %program cycle : 26 / 40, Progress at 65.43 %program cycle : 27 / 40, Progress at 66.67 %program cycle : 27 / 40, Progress at 67.90 %program cycle : 28 / 40, Progress at 69.14 %program cycle : 28 / 40, Progress at 70.37 %program cycle : 29 / 40, Progress at 71.60 %program cycle : 29 / 40, Progress at 72.84 %program cycle : 30 / 40, Progress at 74.07 %program cycle : 30 / 40, Progress at 75.31 %program cycle : 31 / 40, Progress at 76.54 %program cycle : 31 / 40, Progress at 77.78 %program cycle : 32 / 40, Progress at 79.01 %program cycle : 32 / 40, Progress at 80.25 %program cycle : 33 / 40, Progress at 81.48 %program cycle : 33 / 40, Progress at 82.72 %program cycle : 34 / 40, Progress at 83.95 %program cycle : 34 / 40, Progress at 85.19 %program cycle : 35 / 40, Progress at 86.42 %program cycle : 35 / 40, Progress at 87.65 %program cycle : 36 / 40, Progress at 88.89 %program cycle : 36 / 40, Progress at 90.12 %program cycle : 37 / 40, Progress at 91.36 %program cycle : 37 / 40, Progress at 92.59 %program cycle : 38 / 40, Progress at 93.83 %program cycle : 38 / 40, Progress at 95.06 %program cycle : 39 / 40, Progress at 96.30 %program cycle : 39 / 40, Progress at 97.53 %program cycle : 40 / 40, Progress at 98.77 %program cycle : 40 / 40, Progress at 100.00 %
+Total time used: 0:00:50
+Mapping success rate: 16384 / 16384, 100.0000 %
+Programming Fi once...
+weight.shape = (128, 128)
+cell_total_num:16384
+program cycle : 0 / 40, Progress at 1.23 %program cycle : 1 / 40, Progress at 2.47 %program cycle : 1 / 40, Progress at 3.70 %program cycle : 2 / 40, Progress at 4.94 %program cycle : 2 / 40, Progress at 6.17 %program cycle : 3 / 40, Progress at 7.41 %program cycle : 3 / 40, Progress at 8.64 %program cycle : 4 / 40, Progress at 9.88 %program cycle : 4 / 40, Progress at 11.11 %program cycle : 5 / 40, Progress at 12.35 %program cycle : 5 / 40, Progress at 13.58 %program cycle : 6 / 40, Progress at 14.81 %program cycle : 6 / 40, Progress at 16.05 %program cycle : 7 / 40, Progress at 17.28 %program cycle : 7 / 40, Progress at 18.52 %program cycle : 8 / 40, Progress at 19.75 %program cycle : 8 / 40, Progress at 20.99 %program cycle : 9 / 40, Progress at 22.22 %program cycle : 9 / 40, Progress at 23.46 %program cycle : 10 / 40, Progress at 24.69 %program cycle : 10 / 40, Progress at 25.93 %program cycle : 11 / 40, Progress at 27.16 %program cycle : 11 / 40, Progress at 28.40 %program cycle : 12 / 40, Progress at 29.63 %program cycle : 12 / 40, Progress at 30.86 %program cycle : 13 / 40, Progress at 32.10 %program cycle : 13 / 40, Progress at 33.33 %program cycle : 14 / 40, Progress at 34.57 %program cycle : 14 / 40, Progress at 35.80 %program cycle : 15 / 40, Progress at 37.04 %program cycle : 15 / 40, Progress at 38.27 %program cycle : 16 / 40, Progress at 39.51 %program cycle : 16 / 40, Progress at 40.74 %program cycle : 17 / 40, Progress at 41.98 %program cycle : 17 / 40, Progress at 43.21 %program cycle : 18 / 40, Progress at 44.44 %program cycle : 18 / 40, Progress at 45.68 %program cycle : 19 / 40, Progress at 46.91 %program cycle : 19 / 40, Progress at 48.15 %program cycle : 20 / 40, Progress at 49.38 %program cycle : 20 / 40, Progress at 50.62 %program cycle : 21 / 40, Progress at 51.85 %program cycle : 21 / 40, Progress at 53.09 %program cycle : 22 / 40, Progress at 54.32 %program cycle : 22 / 40, Progress at 55.56 %program cycle : 23 / 40, Progress at 56.79 %program cycle : 23 / 40, Progress at 58.02 %program cycle : 24 / 40, Progress at 59.26 %program cycle : 24 / 40, Progress at 60.49 %program cycle : 25 / 40, Progress at 61.73 %program cycle : 25 / 40, Progress at 62.96 %program cycle : 26 / 40, Progress at 64.20 %program cycle : 26 / 40, Progress at 65.43 %program cycle : 27 / 40, Progress at 66.67 %program cycle : 27 / 40, Progress at 67.90 %program cycle : 28 / 40, Progress at 69.14 %program cycle : 28 / 40, Progress at 70.37 %program cycle : 29 / 40, Progress at 71.60 %program cycle : 29 / 40, Progress at 72.84 %program cycle : 30 / 40, Progress at 74.07 %program cycle : 30 / 40, Progress at 75.31 %program cycle : 31 / 40, Progress at 76.54 %program cycle : 31 / 40, Progress at 77.78 %program cycle : 32 / 40, Progress at 79.01 %program cycle : 32 / 40, Progress at 80.25 %program cycle : 33 / 40, Progress at 81.48 %program cycle : 33 / 40, Progress at 82.72 %program cycle : 34 / 40, Progress at 83.95 %program cycle : 34 / 40, Progress at 85.19 %program cycle : 35 / 40, Progress at 86.42 %program cycle : 35 / 40, Progress at 87.65 %program cycle : 36 / 40, Progress at 88.89 %program cycle : 36 / 40, Progress at 90.12 %program cycle : 37 / 40, Progress at 91.36 %program cycle : 37 / 40, Progress at 92.59 %program cycle : 38 / 40, Progress at 93.83 %program cycle : 38 / 40, Progress at 95.06 %program cycle : 39 / 40, Progress at 96.30 %program cycle : 39 / 40, Progress at 97.53 %program cycle : 40 / 40, Progress at 98.77 %program cycle : 40 / 40, Progress at 100.00 %
+Total time used: 0:00:49
+Mapping success rate: 16384 / 16384, 100.0000 %
+Reading each region 3 times...
+{
+  "mapping_sdk": {
+    "Fr": null,
+    "Fr_seconds": 50.02726125717163,
+    "Fi": null,
+    "Fi_seconds": 49.25490117073059
+  },
+  "Fr": {
+    "cells": 16384,
+    "exact_cells": 13071,
+    "exact_rate": 0.79779052734375,
+    "mismatch_cells": 3313,
+    "stable_read_cells": 11491,
+    "stable_read_rate": 0.70135498046875,
+    "mae": 0.22735595703125,
+    "max_abs_error": 6,
+    "target_histogram": {
+      "-7": 0,
+      "-6": 0,
+      "-5": 0,
+      "-4": 0,
+      "-3": 0,
+      "-2": 0,
+      "-1": 5440,
+      "0": 5376,
+      "1": 5568,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    },
+    "read_histogram": {
+      "-7": 1,
+      "-6": 5,
+      "-5": 4,
+      "-4": 37,
+      "-3": 88,
+      "-2": 874,
+      "-1": 4221,
+      "0": 5594,
+      "1": 4655,
+      "2": 780,
+      "3": 89,
+      "4": 23,
+      "5": 11,
+      "6": 2
+    },
+    "confusion_target_to_read": {
+      "-7": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "-6": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "-5": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "-4": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "-3": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "-2": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "-1": {
+        "-7": 1,
+        "-6": 5,
+        "-5": 4,
+        "-4": 37,
+        "-3": 86,
+        "-2": 873,
+        "-1": 4135,
+        "0": 297,
+        "1": 2,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "0": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 1,
+        "-2": 1,
+        "-1": 82,
+        "0": 4774,
+        "1": 491,
+        "2": 21,
+        "3": 2,
+        "4": 1,
+        "5": 2,
+        "6": 1
+      },
+      "1": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 1,
+        "-2": 0,
+        "-1": 4,
+        "0": 523,
+        "1": 4162,
+        "2": 759,
+        "3": 87,
+        "4": 22,
+        "5": 9,
+        "6": 1
+      },
+      "2": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "3": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "4": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "5": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "6": {
+        "-7": 0,
+        "-6": 0,
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      }
+    }
+  },
+  "Fi": {
+    "cells": 16384,
+    "exact_cells": 14043,
+    "exact_rate": 0.85711669921875,
+    "mismatch_cells": 2341,
+    "stable_read_cells": 11371,
+    "stable_read_rate": 0.69403076171875,
+    "mae": 0.1497802734375,
+    "max_abs_error": 4,
+    "target_histogram": {
+      "-5": 0,
+      "-4": 0,
+      "-3": 0,
+      "-2": 0,
+      "-1": 5376,
+      "0": 5632,
+      "1": 5376,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "read_histogram": {
+      "-5": 1,
+      "-4": 10,
+      "-3": 34,
+      "-2": 651,
+      "-1": 4530,
+      "0": 5626,
+      "1": 4998,
+      "2": 494,
+      "3": 34,
+      "4": 5,
+      "5": 1
+    },
+    "confusion_target_to_read": {
+      "-5": {
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "-4": {
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "-3": {
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "-2": {
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "-1": {
+        "-5": 1,
+        "-4": 10,
+        "-3": 34,
+        "-2": 651,
+        "-1": 4479,
+        "0": 201,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "0": {
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 50,
+        "0": 5070,
+        "1": 504,
+        "2": 8,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "1": {
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 1,
+        "0": 355,
+        "1": 4494,
+        "2": 486,
+        "3": 34,
+        "4": 5,
+        "5": 1
+      },
+      "2": {
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "3": {
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "4": {
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "5": {
+        "-5": 0,
+        "-4": 0,
+        "-3": 0,
+        "-2": 0,
+        "-1": 0,
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    }
+  },
+  "combined": {
+    "cells": 32768,
+    "exact_cells": 27114,
+    "exact_rate": 0.82745361328125,
+    "pass_exact": false
+  }
+}
+OUTPUT_DIR=/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/experiments/rram_mvm_accuracy/01_weight/20260910_081745_chip1_n128_w2_program

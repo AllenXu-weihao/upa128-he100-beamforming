@@ -1,0 +1,9 @@
+{
+  "logical_correct_rate": 1.0,
+  "uncertain_rate": 0.0,
+  "logical_fail_rate": 0.0,
+  "continuous_mae": 0.0027343749999999994,
+  "continuous_nrmse": 0.016725184201709157,
+  "exact_cell_error_rate": 0.0203857421875,
+  "pair_error_rate": 0.040771484375
+}

@@ -1,0 +1,27 @@
+{
+  "key": "Wi0",
+  "addr": [
+    520,
+    0,
+    8,
+    128
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "mapping_success_pct_reported_by_sdk": null,
+      "cell_error_rate": 0.033203125,
+      "pair_error_rate": 0.06640625
+    },
+    {
+      "attempt": 2,
+      "mapping_success_pct_reported_by_sdk": null,
+      "cell_error_rate": 0.0234375,
+      "pair_error_rate": 0.046875
+    }
+  ],
+  "final_pair_error_rate": 0.046875,
+  "target_pair_error_rate": 0.05,
+  "hard_pair_error_rate": 0.1,
+  "pass": true
+}

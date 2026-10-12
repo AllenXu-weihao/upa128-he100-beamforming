@@ -1,0 +1,164 @@
+{
+  "primary_metric": "sum_rate_bps_per_hz",
+  "cpu_gold_sum_rate_bps_per_hz": 38.22172951149455,
+  "rram_sum_rate_bps_per_hz": 38.828973313524116,
+  "sum_rate_signed_error_bps_per_hz": 0.607243802029565,
+  "sum_rate_absolute_error_bps_per_hz": 0.607243802029565,
+  "sum_rate_signed_error_pct": 1.5887397294435524,
+  "sum_rate_relative_error_pct": 1.5887397294435524,
+  "sum_rate_degradation_pct": 0.0,
+  "sum_rate_tolerance_pct": 5.0,
+  "sum_rate_close_to_gold": true,
+  "sum_rate_performance_pass": true,
+  "sum_rate_pass": true,
+  "final_acceptance": "PASS",
+  "final_acceptance_basis": "sum_rate_degradation_not_over_tolerance",
+  "pair_overlap": 6,
+  "pair_total": 8,
+  "exact_pair_match": false,
+  "pair_match_role": "diagnostic_only_not_final_acceptance",
+  "trial": 2,
+  "completed_at": "2026-09-14T17:20:30.893094",
+  "cpu_users": [
+    14,
+    13,
+    15,
+    5,
+    7,
+    8,
+    0,
+    12
+  ],
+  "cpu_codes": [
+    52,
+    124,
+    13,
+    50,
+    79,
+    108,
+    22,
+    0
+  ],
+  "cpu_slnr_score": 44.832206540313074,
+  "rram_users": [
+    14,
+    8,
+    5,
+    15,
+    7,
+    4,
+    0,
+    13
+  ],
+  "rram_codes": [
+    52,
+    109,
+    50,
+    13,
+    79,
+    81,
+    22,
+    124
+  ],
+  "rram_slnr_score": 39.46947880850981,
+  "mvm_metrics": {
+    "complex_nrmse": 0.20827001282480104,
+    "complex_correlation": 0.9789947976184246,
+    "power_correlation": 0.9988185774323926,
+    "top1_code_agreement": 0.9375
+  },
+  "weight_preflight": {
+    "Fr0": {
+      "cell_error_rate": 0.07684326171875,
+      "pair_error_rate": 0.1483154296875,
+      "readback_count": 3,
+      "individual_reads": [
+        {
+          "read_index": 1,
+          "cell_error_rate": 0.09039306640625,
+          "pair_error_rate": 0.172119140625
+        },
+        {
+          "read_index": 2,
+          "cell_error_rate": 0.08819580078125,
+          "pair_error_rate": 0.1678466796875
+        },
+        {
+          "read_index": 3,
+          "cell_error_rate": 0.0911865234375,
+          "pair_error_rate": 0.1746826171875
+        }
+      ]
+    },
+    "Fi0": {
+      "cell_error_rate": 0.071533203125,
+      "pair_error_rate": 0.13720703125,
+      "readback_count": 3,
+      "individual_reads": [
+        {
+          "read_index": 1,
+          "cell_error_rate": 0.08453369140625,
+          "pair_error_rate": 0.1610107421875
+        },
+        {
+          "read_index": 2,
+          "cell_error_rate": 0.082763671875,
+          "pair_error_rate": 0.15771484375
+        },
+        {
+          "read_index": 3,
+          "cell_error_rate": 0.0811767578125,
+          "pair_error_rate": 0.15576171875
+        }
+      ]
+    },
+    "Fr1": {
+      "cell_error_rate": 0.08929443359375,
+      "pair_error_rate": 0.1673583984375,
+      "readback_count": 3,
+      "individual_reads": [
+        {
+          "read_index": 1,
+          "cell_error_rate": 0.10333251953125,
+          "pair_error_rate": 0.1927490234375
+        },
+        {
+          "read_index": 2,
+          "cell_error_rate": 0.10333251953125,
+          "pair_error_rate": 0.193115234375
+        },
+        {
+          "read_index": 3,
+          "cell_error_rate": 0.10162353515625,
+          "pair_error_rate": 0.1907958984375
+        }
+      ]
+    },
+    "Fi1": {
+      "cell_error_rate": 0.069091796875,
+      "pair_error_rate": 0.131591796875,
+      "readback_count": 3,
+      "individual_reads": [
+        {
+          "read_index": 1,
+          "cell_error_rate": 0.08331298828125,
+          "pair_error_rate": 0.1556396484375
+        },
+        {
+          "read_index": 2,
+          "cell_error_rate": 0.0821533203125,
+          "pair_error_rate": 0.154541015625
+        },
+        {
+          "read_index": 3,
+          "cell_error_rate": 0.0816650390625,
+          "pair_error_rate": 0.156005859375
+        }
+      ]
+    },
+    "worst_pair_error_rate": 0.1673583984375,
+    "maximum_allowed_pair_error_rate": 0.1,
+    "weight_preflight_pass": false,
+    "continued_despite_warning": true
+  }
+}

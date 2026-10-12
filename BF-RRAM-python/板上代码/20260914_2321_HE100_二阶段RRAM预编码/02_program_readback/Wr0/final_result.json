@@ -1,0 +1,27 @@
+{
+  "key": "Wr0",
+  "addr": [
+    512,
+    0,
+    8,
+    128
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "mapping_success_pct_reported_by_sdk": null,
+      "cell_error_rate": 0.025390625,
+      "pair_error_rate": 0.05078125
+    },
+    {
+      "attempt": 2,
+      "mapping_success_pct_reported_by_sdk": null,
+      "cell_error_rate": 0.017578125,
+      "pair_error_rate": 0.03515625
+    }
+  ],
+  "final_pair_error_rate": 0.03515625,
+  "target_pair_error_rate": 0.05,
+  "hard_pair_error_rate": 0.1,
+  "pass": true
+}

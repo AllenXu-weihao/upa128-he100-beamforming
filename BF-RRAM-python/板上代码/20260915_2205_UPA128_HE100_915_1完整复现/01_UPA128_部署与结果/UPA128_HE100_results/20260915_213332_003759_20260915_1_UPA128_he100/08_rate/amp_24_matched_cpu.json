@@ -1,0 +1,24 @@
+{
+  "sum_rate_bps_per_hz": 32.196787709873625,
+  "beamformer_frobenius_power": 8.000000000000002,
+  "users_zero_based": [
+    1,
+    5,
+    12,
+    10,
+    3,
+    15,
+    2,
+    11
+  ],
+  "codes_zero_based": [
+    43,
+    66,
+    55,
+    77,
+    57,
+    76,
+    51,
+    68
+  ]
+}

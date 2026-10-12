@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "started_at": "2026-09-14T16:50:22.573207",
+  "chip_id": 1,
+  "source_run": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/full_pipeline/20260911_041250_256326_endpoint_full128",
+  "layout": {
+    "Fr0": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "Fi0": [
+      128,
+      0,
+      128,
+      128
+    ],
+    "Fr1": [
+      256,
+      0,
+      128,
+      128
+    ],
+    "Fi1": [
+      384,
+      0,
+      128,
+      128
+    ]
+  },
+  "prog_cycle": 480,
+  "readback_count": 3,
+  "maximum_pair_error_rate_for_pass": 0.1,
+  "script_sha256": "7f8a3ef5bbee5429f94f362ecc97e85bc78766b6b6f234b3a837f72e15ffc9b1",
+  "completed_at": "2026-09-14T17:14:37.394341",
+  "final_result": "PASS"
+}

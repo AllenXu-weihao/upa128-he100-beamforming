@@ -1,0 +1,164 @@
+{
+  "primary_metric": "sum_rate_bps_per_hz",
+  "cpu_gold_sum_rate_bps_per_hz": 38.22172951149455,
+  "rram_sum_rate_bps_per_hz": 35.98031571691628,
+  "sum_rate_signed_error_bps_per_hz": -2.2414137945782713,
+  "sum_rate_absolute_error_bps_per_hz": 2.2414137945782713,
+  "sum_rate_signed_error_pct": -5.864239591523987,
+  "sum_rate_relative_error_pct": 5.864239591523987,
+  "sum_rate_degradation_pct": 5.864239591523987,
+  "sum_rate_tolerance_pct": 5.0,
+  "sum_rate_close_to_gold": false,
+  "sum_rate_performance_pass": false,
+  "sum_rate_pass": false,
+  "final_acceptance": "FAIL",
+  "final_acceptance_basis": "sum_rate_degradation_not_over_tolerance",
+  "pair_overlap": 1,
+  "pair_total": 8,
+  "exact_pair_match": false,
+  "pair_match_role": "diagnostic_only_not_final_acceptance",
+  "trial": 3,
+  "completed_at": "2026-09-14T17:20:46.291417",
+  "cpu_users": [
+    14,
+    13,
+    15,
+    5,
+    7,
+    8,
+    0,
+    12
+  ],
+  "cpu_codes": [
+    52,
+    124,
+    13,
+    50,
+    79,
+    108,
+    22,
+    0
+  ],
+  "cpu_slnr_score": 44.832206540313074,
+  "rram_users": [
+    6,
+    11,
+    5,
+    15,
+    8,
+    4,
+    1,
+    12
+  ],
+  "rram_codes": [
+    69,
+    51,
+    90,
+    13,
+    109,
+    81,
+    23,
+    9
+  ],
+  "rram_slnr_score": 39.95495873574706,
+  "mvm_metrics": {
+    "complex_nrmse": 0.1972835198397935,
+    "complex_correlation": 0.9809107859849442,
+    "power_correlation": 0.9991449147274833,
+    "top1_code_agreement": 1.0
+  },
+  "weight_preflight": {
+    "Fr0": {
+      "cell_error_rate": 0.08135986328125,
+      "pair_error_rate": 0.155517578125,
+      "readback_count": 3,
+      "individual_reads": [
+        {
+          "read_index": 1,
+          "cell_error_rate": 0.0933837890625,
+          "pair_error_rate": 0.1785888671875
+        },
+        {
+          "read_index": 2,
+          "cell_error_rate": 0.093017578125,
+          "pair_error_rate": 0.174072265625
+        },
+        {
+          "read_index": 3,
+          "cell_error_rate": 0.09283447265625,
+          "pair_error_rate": 0.17626953125
+        }
+      ]
+    },
+    "Fi0": {
+      "cell_error_rate": 0.07318115234375,
+      "pair_error_rate": 0.13916015625,
+      "readback_count": 3,
+      "individual_reads": [
+        {
+          "read_index": 1,
+          "cell_error_rate": 0.0858154296875,
+          "pair_error_rate": 0.163818359375
+        },
+        {
+          "read_index": 2,
+          "cell_error_rate": 0.083984375,
+          "pair_error_rate": 0.159423828125
+        },
+        {
+          "read_index": 3,
+          "cell_error_rate": 0.0841064453125,
+          "pair_error_rate": 0.1591796875
+        }
+      ]
+    },
+    "Fr1": {
+      "cell_error_rate": 0.0904541015625,
+      "pair_error_rate": 0.17236328125,
+      "readback_count": 3,
+      "individual_reads": [
+        {
+          "read_index": 1,
+          "cell_error_rate": 0.1041259765625,
+          "pair_error_rate": 0.19384765625
+        },
+        {
+          "read_index": 2,
+          "cell_error_rate": 0.10430908203125,
+          "pair_error_rate": 0.1937255859375
+        },
+        {
+          "read_index": 3,
+          "cell_error_rate": 0.103759765625,
+          "pair_error_rate": 0.1968994140625
+        }
+      ]
+    },
+    "Fi1": {
+      "cell_error_rate": 0.067626953125,
+      "pair_error_rate": 0.129150390625,
+      "readback_count": 3,
+      "individual_reads": [
+        {
+          "read_index": 1,
+          "cell_error_rate": 0.08172607421875,
+          "pair_error_rate": 0.1544189453125
+        },
+        {
+          "read_index": 2,
+          "cell_error_rate": 0.083984375,
+          "pair_error_rate": 0.1591796875
+        },
+        {
+          "read_index": 3,
+          "cell_error_rate": 0.0831298828125,
+          "pair_error_rate": 0.1563720703125
+        }
+      ]
+    },
+    "worst_pair_error_rate": 0.17236328125,
+    "maximum_allowed_pair_error_rate": 0.1,
+    "weight_preflight_pass": false,
+    "continued_despite_warning": true
+  }
+}

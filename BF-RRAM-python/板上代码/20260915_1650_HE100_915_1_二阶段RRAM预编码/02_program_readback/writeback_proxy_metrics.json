@@ -1,0 +1,12 @@
+{
+  "scope": "CPU proxy from get_weight_int4 endpoint differences",
+  "caveat": "not a direct conductance or analog MVM measurement",
+  "matrix_metrics": {
+    "complex_nrmse": 0.018621821486336697,
+    "complex_correlation": 0.9998269696257824,
+    "max_absolute_error": 0.009927394127359143
+  },
+  "target_total_power_sum_rate_bps_per_hz": 38.82551980374066,
+  "writeback_proxy_sum_rate_bps_per_hz": 38.67100798667471,
+  "loss_bps_per_hz": -0.15451181706595207
+}

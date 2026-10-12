@@ -1,0 +1,27 @@
+{
+  "key": "Wi1",
+  "addr": [
+    536,
+    0,
+    8,
+    128
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "mapping_success_pct_reported_by_sdk": null,
+      "cell_error_rate": 0.0322265625,
+      "pair_error_rate": 0.064453125
+    },
+    {
+      "attempt": 2,
+      "mapping_success_pct_reported_by_sdk": null,
+      "cell_error_rate": 0.0224609375,
+      "pair_error_rate": 0.044921875
+    }
+  ],
+  "final_pair_error_rate": 0.044921875,
+  "target_pair_error_rate": 0.05,
+  "hard_pair_error_rate": 0.1,
+  "pass": true
+}

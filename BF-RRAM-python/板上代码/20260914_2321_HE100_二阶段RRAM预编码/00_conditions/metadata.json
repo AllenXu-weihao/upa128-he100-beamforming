@@ -1,0 +1,99 @@
+{
+  "status": "complete",
+  "started_at": "2026-09-14T23:16:40.280613",
+  "chip_id": 1,
+  "source": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/full_pipeline/20260911_041250_256326_endpoint_full128",
+  "selection_source": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/06_repeatability/20260914_171959_479275_trials3_r1/trial_02",
+  "users_zero_based": [
+    14,
+    8,
+    5,
+    15,
+    7,
+    4,
+    0,
+    13
+  ],
+  "codes_zero_based": [
+    52,
+    109,
+    50,
+    13,
+    79,
+    81,
+    22,
+    124
+  ],
+  "cpu_users_zero_based": [
+    14,
+    13,
+    15,
+    5,
+    7,
+    8,
+    0,
+    12
+  ],
+  "cpu_codes_zero_based": [
+    52,
+    124,
+    13,
+    50,
+    79,
+    108,
+    22,
+    0
+  ],
+  "addresses": {
+    "Wr0": [
+      512,
+      0,
+      8,
+      128
+    ],
+    "Wi0": [
+      520,
+      0,
+      8,
+      128
+    ],
+    "Wr1": [
+      528,
+      0,
+      8,
+      128
+    ],
+    "Wi1": [
+      536,
+      0,
+      8,
+      128
+    ]
+  },
+  "original_full_codebook_rows_preserved": [
+    0,
+    511
+  ],
+  "new_precoder_rows": [
+    512,
+    543
+  ],
+  "parameters": {
+    "execute": true,
+    "chip_id": 1,
+    "prog_cycle": 480,
+    "max_program_attempts": 3,
+    "weight_readbacks": 3,
+    "target_pair_error": 0.05,
+    "hard_pair_error": 0.1,
+    "it_time": 8,
+    "read_repeats": 2,
+    "pilot_block_repeats": 8,
+    "trials_per_amplitude": 3,
+    "amplitudes": "8,16,24,32,48",
+    "seed": 20260914
+  },
+  "script_sha256": "5a113c718ba30da3ec9f99e6bd1fc427fb62c0c969d94c4720b720809111f6f3",
+  "completed_at": "2026-09-14T23:21:21.669686",
+  "result_summary": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/results/07_rram_precoding/20260914_231640_278205_trial02_fixed_rram_precoding/summary.json"
+}

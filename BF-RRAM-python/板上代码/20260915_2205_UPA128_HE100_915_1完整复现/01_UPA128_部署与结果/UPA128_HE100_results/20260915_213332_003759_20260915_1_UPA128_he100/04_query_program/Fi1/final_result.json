@@ -1,0 +1,55 @@
+{
+  "key": "Fi1",
+  "addr": [
+    384,
+    0,
+    128,
+    128
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "mapping_success_pct_reported_by_sdk": null,
+      "audit": {
+        "audit_version": "endpoint_differential_mvm_v1_20260915",
+        "decode_rule": {
+          "positive": "d > +10",
+          "zero": "abs(d) < 5",
+          "negative": "d < -10",
+          "boundaries": "equal-to-threshold values are uncertain"
+        },
+        "logical_correct_rate": 1.0,
+        "uncertain_rate": 0.0,
+        "clear_wrong_rate": 0.0,
+        "logical_fail_rate": 0.0,
+        "continuous_weight_mae": 0.004337565104166666,
+        "continuous_weight_nrmse": 0.021040635288254325,
+        "grade_a_rate": 0.99853515625,
+        "grade_b_rate": 0.9998779296875,
+        "exact_cell_error_rate": 0.03253173828125,
+        "exact_pair_error_rate_diagnostic": 0.0634765625
+      },
+      "pass": true
+    }
+  ],
+  "final_audit": {
+    "audit_version": "endpoint_differential_mvm_v1_20260915",
+    "decode_rule": {
+      "positive": "d > +10",
+      "zero": "abs(d) < 5",
+      "negative": "d < -10",
+      "boundaries": "equal-to-threshold values are uncertain"
+    },
+    "logical_correct_rate": 1.0,
+    "uncertain_rate": 0.0,
+    "clear_wrong_rate": 0.0,
+    "logical_fail_rate": 0.0,
+    "continuous_weight_mae": 0.004337565104166666,
+    "continuous_weight_nrmse": 0.021040635288254325,
+    "grade_a_rate": 0.99853515625,
+    "grade_b_rate": 0.9998779296875,
+    "exact_cell_error_rate": 0.03253173828125,
+    "exact_pair_error_rate_diagnostic": 0.0634765625
+  },
+  "pass": true
+}

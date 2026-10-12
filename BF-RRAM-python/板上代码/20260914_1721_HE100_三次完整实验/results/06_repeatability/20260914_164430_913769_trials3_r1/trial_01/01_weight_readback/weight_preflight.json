@@ -1,0 +1,21 @@
+{
+  "Fr0": {
+    "cell_error_rate": 0.22076416015625,
+    "pair_error_rate": 0.3768310546875
+  },
+  "Fi0": {
+    "cell_error_rate": 0.2183837890625,
+    "pair_error_rate": 0.37060546875
+  },
+  "Fr1": {
+    "cell_error_rate": 0.3294677734375,
+    "pair_error_rate": 0.5367431640625
+  },
+  "Fi1": {
+    "cell_error_rate": 0.3214111328125,
+    "pair_error_rate": 0.520263671875
+  },
+  "worst_pair_error_rate": 0.5367431640625,
+  "maximum_allowed_pair_error_rate": 0.1,
+  "weight_preflight_pass": false
+}

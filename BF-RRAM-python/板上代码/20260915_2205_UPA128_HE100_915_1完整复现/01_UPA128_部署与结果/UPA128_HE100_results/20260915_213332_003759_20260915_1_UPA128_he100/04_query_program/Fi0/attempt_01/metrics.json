@@ -1,0 +1,24 @@
+{
+  "attempt": 1,
+  "mapping_success_pct_reported_by_sdk": null,
+  "audit": {
+    "audit_version": "endpoint_differential_mvm_v1_20260915",
+    "decode_rule": {
+      "positive": "d > +10",
+      "zero": "abs(d) < 5",
+      "negative": "d < -10",
+      "boundaries": "equal-to-threshold values are uncertain"
+    },
+    "logical_correct_rate": 0.999755859375,
+    "uncertain_rate": 0.000244140625,
+    "clear_wrong_rate": 0.0,
+    "logical_fail_rate": 0.000244140625,
+    "continuous_weight_mae": 0.0035970052083333327,
+    "continuous_weight_nrmse": 0.0202181911289129,
+    "grade_a_rate": 0.9986572265625,
+    "grade_b_rate": 0.99951171875,
+    "exact_cell_error_rate": 0.026123046875,
+    "exact_pair_error_rate_diagnostic": 0.051513671875
+  },
+  "pass": true
+}

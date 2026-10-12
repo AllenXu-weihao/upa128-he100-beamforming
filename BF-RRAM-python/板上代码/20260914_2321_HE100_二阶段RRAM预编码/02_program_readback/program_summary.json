@@ -1,0 +1,120 @@
+{
+  "tiles": {
+    "Wr0": {
+      "key": "Wr0",
+      "addr": [
+        512,
+        0,
+        8,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "cell_error_rate": 0.025390625,
+          "pair_error_rate": 0.05078125
+        },
+        {
+          "attempt": 2,
+          "mapping_success_pct_reported_by_sdk": null,
+          "cell_error_rate": 0.017578125,
+          "pair_error_rate": 0.03515625
+        }
+      ],
+      "final_pair_error_rate": 0.03515625,
+      "target_pair_error_rate": 0.05,
+      "hard_pair_error_rate": 0.1,
+      "pass": true
+    },
+    "Wi0": {
+      "key": "Wi0",
+      "addr": [
+        520,
+        0,
+        8,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "cell_error_rate": 0.033203125,
+          "pair_error_rate": 0.06640625
+        },
+        {
+          "attempt": 2,
+          "mapping_success_pct_reported_by_sdk": null,
+          "cell_error_rate": 0.0234375,
+          "pair_error_rate": 0.046875
+        }
+      ],
+      "final_pair_error_rate": 0.046875,
+      "target_pair_error_rate": 0.05,
+      "hard_pair_error_rate": 0.1,
+      "pass": true
+    },
+    "Wr1": {
+      "key": "Wr1",
+      "addr": [
+        528,
+        0,
+        8,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "cell_error_rate": 0.0400390625,
+          "pair_error_rate": 0.078125
+        },
+        {
+          "attempt": 2,
+          "mapping_success_pct_reported_by_sdk": null,
+          "cell_error_rate": 0.03125,
+          "pair_error_rate": 0.060546875
+        },
+        {
+          "attempt": 3,
+          "mapping_success_pct_reported_by_sdk": null,
+          "cell_error_rate": 0.01953125,
+          "pair_error_rate": 0.0390625
+        }
+      ],
+      "final_pair_error_rate": 0.0390625,
+      "target_pair_error_rate": 0.05,
+      "hard_pair_error_rate": 0.1,
+      "pass": true
+    },
+    "Wi1": {
+      "key": "Wi1",
+      "addr": [
+        536,
+        0,
+        8,
+        128
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "mapping_success_pct_reported_by_sdk": null,
+          "cell_error_rate": 0.0322265625,
+          "pair_error_rate": 0.064453125
+        },
+        {
+          "attempt": 2,
+          "mapping_success_pct_reported_by_sdk": null,
+          "cell_error_rate": 0.0224609375,
+          "pair_error_rate": 0.044921875
+        }
+      ],
+      "final_pair_error_rate": 0.044921875,
+      "target_pair_error_rate": 0.05,
+      "hard_pair_error_rate": 0.1,
+      "pass": true
+    }
+  },
+  "worst_pair_error_rate": 0.046875,
+  "pass": true
+}

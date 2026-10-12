@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "started_at": "2026-09-14T17:19:59.481189",
+  "source_run": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/full_pipeline/20260911_041250_256326_endpoint_full128",
+  "calibration_run": "/root/He-100_Demo/Simple_MVM/boshushuxing/beamforming/region_calibration/20260911_085318_049761_matched_input_probe",
+  "chip_id": 1,
+  "trials": 3,
+  "read_repeats_per_mvm": 1,
+  "weight_readback_count_per_trial": 3,
+  "continue_on_weight_warning": true,
+  "seg_h": 8,
+  "it_time": 8,
+  "antipodal": true,
+  "program_weights": false,
+  "sum_rate_tolerance_pct": 5.0,
+  "script_sha256": "8e972c82bb5f2e2346662e84d14eac4a2f0c93523b063f4000b8e9ae1c4b98b4",
+  "completed_at": "2026-09-14T17:20:46.312520"
+}

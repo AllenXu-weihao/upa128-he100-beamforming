@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "mode": "program",
+  "script_sha256": "43b8f4f0c955d4d690a880dbdf7dbb185ae2ec883678eeef6ffe211d89920625",
+  "chip_id": 1,
+  "nt": 128,
+  "nc": 128,
+  "nb_w": 2,
+  "scale": 0.08838834764831843,
+  "prog_cycle": 40,
+  "read_repeats": 3,
+  "addr_fr": [
+    0,
+    0,
+    128,
+    128
+  ],
+  "addr_fi": [
+    128,
+    0,
+    128,
+    128
+  ],
+  "physical_interface": "int4 [-8,7]",
+  "logical_to_sdk_target": "target_adc = q + 8; -1/0/+1 -> 7/8/9",
+  "logical_cell": "2T2R differential conductance",
+  "effective_weight": "proportional to G_POS - G_NEG",
+  "sdk_weight_read_conditions": {
+    "integration_time": 63,
+    "wl_pre": 40,
+    "wl_after": 80,
+    "ctrl_delay": 1,
+    "acc_times": 1
+  },
+  "programming_note": "BlockProgram electrical pulse details are controlled by libBaseApi.so/FPGA; Python exposes prog_cycle only",
+  "started_at": "2026-09-10T08:17:45.309567",
+  "completed_at": "2026-09-10T08:19:28.333622",
+  "combined_exact_rate": 0.82745361328125,
+  "pass_exact": false
+}

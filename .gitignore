@@ -1,0 +1,22 @@
+# not this CIM-beamforming backup
+.obsidian/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# 10GB+ FPGA / Vivado trees stay local
+BF-FPGA-digital/
+bf_ooc_100mhz/
+
+# papers are not this repo
+literature/
+
+# secrets / local env
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
